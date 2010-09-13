@@ -1,1 +1,33 @@
-Welcome to the merb_upload wiki!
+h2. CarrierWave
+
+Classier solution for file uploads in Ruby for Rack, Rails, Merb and Sinatra
+
+h3. CarrierWave on Heroku
+
+Heroku has a read-only filesystem, so uploads must be stored on S3 and cannot be cached in the _public_ directory. You can work around the caching limitation by setting the _cache_dir_ in your _Uploader_ classes to the _tmp_ directory:
+
+<pre><code>
+class AvatarUploader < CarrierWave::Uploader::Base
+  def cache_dir
+    "#{Rails.root}/tmp/uploads"
+  end
+end
+</code></pre>
+
+Note that this technique will disable the feature of making uploads work across form redisplays.
+
+See the "Heroku documentation":http://docs.heroku.com/constraints#read-only-filesystem for more detail.
+
+h3. Testing with Machinist
+
+Whereas other gems such as Paperclip allow you to sham mounted uploaders as Strings, CarrierWave requires actual files. Here is an example _blueprints.rb_ file:
+
+<pre><code>
+Sham.image { File.open("#{Rails.root}/test/fixtures/files/rails.png") }
+
+User.blueprint do
+  avatar { Sham.image }
+end
+</code></pre>
+
+See the "Machinist gem":http://github.com/notahat/machinist for more detail.

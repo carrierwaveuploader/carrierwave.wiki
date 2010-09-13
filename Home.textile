@@ -31,3 +31,7 @@ end
 </code></pre>
 
 See the "Machinist gem":http://github.com/notahat/machinist for more detail.
+
+h3. Other
+
+A <a href="http://nextsprocket.com/tasks/update-carrierwave-to-allow-authenticated-reads-from-s3">NextSprocket task</a> for $10 is availalbe to add authenticated reads from S3 if anyone wants to add that functionality.

@@ -35,3 +35,19 @@ end
 </code></pre>
 
 See the "Machinist gem":http://github.com/notahat/machinist for more detail.
+
+h3. Detecting a new file in a mounted uploader
+
+In some situations, it might be necessary to execute code when a new file has been assigned to a mounted uploader, before saving the model. Currently, dirty attributes methods like _avatar_changed?_ are not supported for attributes of mounted uploaders. Instead, you can use something like the following:
+
+<pre><code>
+class User < ActiveRecord::Base
+  mount_uploader :avatar, AvatarUploader
+
+  def avatar=(obj)
+    super(obj)
+    # Put your callbacks here, e.g.
+    self.moderated = false  
+  end
+end
+</pre></code>

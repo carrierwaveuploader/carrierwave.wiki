@@ -1,8 +1,6 @@
-h2. CarrierWave
+h3. Welcome
 
-Classier solution for file uploads in Ruby for Rack, Rails, Merb and Sinatra
-
-_Please feel free to add more links and/or how-to sections to this page!_
+Please feel free to add more links and/or how-to sections to this page.
 
 h3. Links
 

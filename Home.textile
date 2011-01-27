@@ -2,7 +2,9 @@ h2. CarrierWave
 
 Classier solution for file uploads in Ruby for Rack, Rails, Merb and Sinatra
 
-h3. Helpful links
+_Please feel free to add more links and/or how-to sections to this page!_
+
+h3. Links
 
 "Testing file uploads with Carrierwave":http://infinite-sushi.com/2010/09/testing-file-uploads-with-carrierwave/
 "How to use Delayed Job to handle your Carrierwave processing":http://www.freezzo.com/2011/01/06/how-to-use-delayed-job-to-handle-your-carrierwave-processing/

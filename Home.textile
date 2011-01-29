@@ -94,41 +94,6 @@ The quick and nasty solution is to add the following in an initializer:
 
 A pull request with a suggested method to work around this change would be welcome. 
 
-h3. Implement model.file_column.dirty?
-
-Paperclip has model.file_column.dirty? method that returns true/false depending if the file assigned is saved or needs saving (is dirty). You can implement this in Carrierwave like so:
-
-<pre><code>module CarrierWave::Uploader::Dirty
-   extend ActiveSupport::Concern
-
-   included do
-     after :cache, :dirty!
-     after :store, :clean!
-     after :retrieve_from_store, :clean!
-     after :remove, :clean!
-   end
-
-   module InstanceMethods
-     def initialize(*args)
-       @dirty = false
-       super
-     end
-
-     def dirty?; @dirty; end
-
-     protected
-
-     def dirty!(*args); @dirty = true; end
-     def clean!(*args); @dirty = false; end
-   end
-
- end
-
-class FileUploader < CarrierWave::Uploader::Base
-  include CarrierWave::Uploader::Dirty
-end
-</code></pre>
-
 h3. Testing with Machinist
 
 Whereas other gems such as Paperclip allow you to sham mounted uploaders as Strings, CarrierWave requires actual files. Here is an example _blueprints.rb_ file:
@@ -187,3 +152,8 @@ Now you can use the process _:quality_ in your uploaders:
   end
 end
 </code></pre>
+
+h3. Known Issues
+
+*Uploading a new file over an existing file*
+When re-uploading a file over another existing file it will successfully replace the file in the database. *However*, the actual existing physical file on the remote location (S3, GridFS, Local, etc) will not be removed. It seems that currently the only way to remove a file from the server is to explicitly tell it to be removed by destroying the record, or calling something like <code>user.remove_avatar!</code> to manually remove user's avatar picture.

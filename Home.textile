@@ -98,6 +98,18 @@ Now you can use the process _:quality_ in your uploaders:
 end
 </code></pre>
 
+h4. Random filenames
+
+Here's an example uploader that would allow a random filename in an app with ActiveSupport:
+
+<pre><code>class AvatarUploader < CarrierWave::Uploader::Base
+  def filename
+    @name ||= ActiveSupport::SecureRandom.hex
+    "#{@name}#{File.extname(original_filename).downcase}" if original_filename
+  end
+end
+</code></pre>
+
 h3. Known Issues
 
 h4. Uploading a new file does not automatically remove the existing file and versions

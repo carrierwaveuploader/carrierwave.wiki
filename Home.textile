@@ -100,7 +100,7 @@ end
 
 h3. Known Issues
 
-h4. Uploading a new file to replace an existing file
+h4. Uploading a new file does not automatically remove the existing file and versions
 
 As discussed in "issue 75":https://github.com/jnicklas/carrierwave/issues/issue/75/#comment_721250, when re-uploading a file over another existing file it will successfully replace the file in the database. However, the actual existing physical file on the remote location (S3, GridFS, Local, etc) will not be removed. 
 

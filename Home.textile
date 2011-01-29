@@ -76,6 +76,24 @@ end
 
 A pull request (with tests) that fixed this issue would be most welcome. 
 
+h3. Known limitation in Rails 3: Uploading files from a string no longer works out of the box
+
+Rails 3 no longer provides a StringIO#original_filename method, so uploading files from a string doesn't work.
+
+For example, in Rails 2:
+
+<pre><code>StringIO.new("foobar").original_filename # => "stringio.txt"</code></pre>
+
+And in Rails 3:
+
+<pre><code>StringIO.new("foobar").original_filename NoMethodError: undefined method original_filename for StringIO</code></pre>
+
+The quick and nasty solution is to add the following in an initializer: 
+
+<pre><code>StringIO.class_eval { def original_filename; "stringio.txt"; end }</code></pre>
+
+A pull request with a suggested method to work around this change would be welcome. 
+
 h3. Testing with Machinist
 
 Whereas other gems such as Paperclip allow you to sham mounted uploaders as Strings, CarrierWave requires actual files. Here is an example _blueprints.rb_ file:

@@ -1,6 +1,6 @@
 h3. Welcome
 
-Please feel free to add to this page!
+Please feel free to add more information, helpful links, how-tos, etc to this page. Thank you!
 
 h3. Example applications
 
@@ -17,8 +17,7 @@ Heroku has a read-only filesystem, so uploads must be stored on S3 and cannot be
 
 You can work around this by setting the _cache_dir_ in your _Uploader_ classes to the _tmp_ directory:
 
-<pre><code>
-class AvatarUploader < CarrierWave::Uploader::Base
+<pre><code>class AvatarUploader < CarrierWave::Uploader::Base
   def cache_dir
     "#{Rails.root}/tmp/uploads"
   end
@@ -27,8 +26,7 @@ end
 
 You can also set the _cache_dir_ in an initializer:
 
-<pre><code>
-CarrierWave.configure do |config|
+<pre><code>CarrierWave.configure do |config|
   config.cache_dir = "#{Rails.root}/tmp/uploads"
 end
 </code></pre>
@@ -53,12 +51,36 @@ h3. Mongoid embedded documents files aren't saved when the parent document is sa
 
 There is a known limitation in the support for Mongoid embedded documents as discussed in "issue 81":https://github.com/jnicklas/carrierwave/issues#issue/81. There is a workaround. Simply make the save call on the embedded document itself to save the file. For example, if you have a person that embeds many addresses, and you have an uploader mounted on address, calling save on the address will save the file. Calling save on person will not.
 
+h3. Known limitation in Rails: accepts_nested_attributes doesn't update the mounted uploader
+
+As discussed in "issue 91":https://github.com/jnicklas/carrierwave/issues#issue/91 ActiveRecord calls changed_for_autosave? on each record and even though the image setter is called, record.changed_for_autosave? returns false. You can work around this issue by creating a custom setter like so:
+
+<pre><code>class Image < ActiveRecord::Base
+  mount_uploader :image, ImageUploader
+
+  def image=(val)
+    if !val.is_a?(String) && valid?
+      image_will_change!
+      super
+    end
+  end
+
+end
+</code></pre>
+
+<pre><code>class Person < ActiveRecord::Base
+  has_many :images
+  accepted_nested_attributes_for :images
+end
+</code></pre>
+
+A pull request (with tests) that fixed this issue would be most welcome. 
+
 h3. Testing with Machinist
 
 Whereas other gems such as Paperclip allow you to sham mounted uploaders as Strings, CarrierWave requires actual files. Here is an example _blueprints.rb_ file:
 
-<pre><code>
-Sham.image { File.open("#{Rails.root}/test/fixtures/files/rails.png") }
+<pre><code>Sham.image { File.open("#{Rails.root}/test/fixtures/files/rails.png") }
 
 User.blueprint do
   avatar { Sham.image }
@@ -71,8 +93,7 @@ h3. Detecting a new file in a mounted uploader
 
 In some situations, it might be necessary to execute code when a new file has been assigned to a mounted uploader, before saving the model. Currently, dirty attributes methods like _avatar_changed?_ are not supported for attributes of mounted uploaders. Instead, you can use something like the following:
 
-<pre><code>
-class User < ActiveRecord::Base
+<pre><code>class User < ActiveRecord::Base
   mount_uploader :avatar, AvatarUploader
 
   def avatar=(obj)
@@ -87,8 +108,7 @@ h3. Quality Option
 
 If you want to set the image quality, create a file _config/initializers/carrierwave.rb_ with the following content:
 
-<pre><code>
-module CarrierWave
+<pre><code>module CarrierWave
   module RMagick
 
     def quality(percentage)
@@ -105,8 +125,7 @@ end
 
 Now you can use the process _:quality_ in your uploaders:
 
-<pre><code>
-class AvatarUploader < CarrierWave::Uploader::Base
+<pre><code>class AvatarUploader < CarrierWave::Uploader::Base
   include CarrierWave::RMagick
   
   version :thumb do

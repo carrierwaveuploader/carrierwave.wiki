@@ -33,6 +33,12 @@ Note that these techniques will disable the feature of making uploads work acros
 
 See the "Heroku documentation":http://docs.heroku.com/constraints#read-only-filesystem for more detail.
 
+h3. Rails 2.3.x compatibility plugin
+
+CarrierWave is only compatible with Rails 3 and later as of version 0.5. If you want to use Rails 2, it is recommended that you use the latest gem in the 0.4.X series. You may also consider trying
+"this plugin":http://github.com/gbuesing/carrierwave_rails23_compat which allows CarrierWave
+to be used with a Rails 2.3 app.
+
 h3. Testing with Machinist
 
 Whereas other gems such as Paperclip allow you to sham mounted uploaders as Strings, CarrierWave requires actual files. Here is an example _blueprints.rb_ file:
@@ -82,7 +88,6 @@ module CarrierWave
   end
 end
 </code></pre>
-
 
 Now you can use the process _:quality_ in your uploaders:
 

@@ -1,6 +1,10 @@
 h3. Welcome
 
-Please feel free to add more links and/or how-to sections to this page.
+Please feel free to add to this page!
+
+h3. Example applications
+
+"Rails 2.3.5 example by jnicklas":http://github.com/jnicklas/carrierwave-example-app
 
 h3. Links
 

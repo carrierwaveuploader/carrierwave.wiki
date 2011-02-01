@@ -5,6 +5,7 @@ Please feel free to add more information, helpful links, known issues, how-tos, 
 h4. Example applications
 
 "Rails 2.3.5 example by jnicklas":http://github.com/jnicklas/carrierwave-example-app
+"Carrierwave, DataMapper, & Sinatra starring in 'Imagine the Possibilities' by foysavas":https://gist.github.com/804502
 
 h4. Links
 

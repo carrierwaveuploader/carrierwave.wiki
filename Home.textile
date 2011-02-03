@@ -124,6 +124,18 @@ This issue has been discussed many times, for example, in this "Google Groups th
 
 Any help in fixing the issue would be most welcome. If you have more ideas about how to work around this issue, please document them here. 
 
+added by izit:
+For GridFS there is a very easy fix. MongoDB Ruby driver allows you to specify if the old files should be deleted or not. Default behavior is that GridFS keeps old versions when you store a new version.
+
+File: lib/carrierwave/storage/grid_fs.rb
+line: 64
+
+change: <pre><code>grid.open(@uploader.store_path, 'w', :content_type => file.content_type) do |f|</code></pre>
+to: <pre><code>grid.open(@uploader.store_path, 'w', :content_type => file.content_type,:delete_old=>true) do |f|</code></pre>
+
+That should do the trick for GridFS.
+
+
 h4. Rails' accepts_nested_attributes doesn't update the mounted uploader
 
 As discussed in "issue 91":https://github.com/jnicklas/carrierwave/issues#issue/91 ActiveRecord calls changed_for_autosave? on each record and even though the image setter is called, record.changed_for_autosave? returns false. You can work around this issue by creating a custom setter like so:

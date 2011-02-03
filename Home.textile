@@ -11,6 +11,7 @@ h4. Links
 
 "Testing file uploads with Carrierwave":http://infinite-sushi.com/2010/09/testing-file-uploads-with-carrierwave/
 "How to use Delayed Job to handle your Carrierwave processing":http://www.freezzo.com/2011/01/06/how-to-use-delayed-job-to-handle-your-carrierwave-processing/
+"Using Carrierwave caching on Heroku":http://rickenharp.posterous.com/using-carrierwave-caching-on-heroku
 
 h4. CarrierWave on Heroku
 

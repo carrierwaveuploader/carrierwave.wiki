@@ -134,7 +134,7 @@ change: <pre><code>grid.open(@uploader.store_path, 'w', :content_type => file.co
 to: <pre><code>grid.open(@uploader.store_path, 'w', :content_type => file.content_type,:delete_old=>true) do |f|</code></pre>
 
 That should do the trick for GridFS.
-
+remark by izit: This only works if your store_path stays the same. See "discussion":http://groups.google.com/group/carrierwave/browse_thread/thread/6c8acac210db7174
 
 h4. Rails' accepts_nested_attributes doesn't update the mounted uploader
 

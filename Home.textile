@@ -112,6 +112,14 @@ Here's an example uploader that would allow a random filename in an app with Act
 end
 </code></pre>
 
+h3. Tracking Dirty State
+
+If you want to track the "dirty?" state of the upload column you can check the state of the cache.  
+
+<pre><code>@user.avatar.cached?.present? # means dirty?</pre></code>
+
+A column is said to be dirty if it has been changed but not yet saved to persistence. In our case a file was uploaded (cached) but not yet "saved" to configured storage (filesystem, s3 etc)
+
 h3. Known Issues
 
 h4. Uploading a new file does not automatically remove the existing file and versions
@@ -122,19 +130,7 @@ It seems that currently the only way to remove a file from the server is to expl
 
 This issue has been discussed many times, for example, in this "Google Groups thread":https://groups.google.com/d/topic/carrierwave/bIrKwhDbcXQ/discussion. 
 
-Any help in fixing the issue would be most welcome. If you have more ideas about how to work around this issue, please document them here. 
-
-added by izit:
-For GridFS there is a very easy fix. MongoDB Ruby driver allows you to specify if the old files should be deleted or not. Default behavior is that GridFS keeps old versions when you store a new version.
-
-File: lib/carrierwave/storage/grid_fs.rb
-line: 64
-
-change: <pre><code>grid.open(@uploader.store_path, 'w', :content_type => file.content_type) do |f|</code></pre>
-to: <pre><code>grid.open(@uploader.store_path, 'w', :content_type => file.content_type,:delete_old=>true) do |f|</code></pre>
-
-That should do the trick for GridFS.
-remark by izit: This only works if your store_path stays the same. See "discussion":http://groups.google.com/group/carrierwave/browse_thread/thread/6c8acac210db7174
+Any help in fixing the issue would be most welcome. If you have more ideas about how to work around this issue, please document them here. See this "discussion":http://groups.google.com/group/carrierwave/browse_thread/thread/6c8acac210db7174 for more information regarding GridFS. 
 
 h4. Rails' accepts_nested_attributes doesn't update the mounted uploader
 

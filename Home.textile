@@ -112,7 +112,7 @@ Here's an example uploader that would allow a random filename in an app with Act
 end
 </code></pre>
 
-h3. Tracking Dirty State
+h4. Tracking Dirty State
 
 If you want to track the "dirty?" state of the upload column you can check the state of the cache.  
 

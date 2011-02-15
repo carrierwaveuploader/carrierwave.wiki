@@ -9,6 +9,7 @@ h4. Example applications
 
 h4. Links
 
+"Railscasts - CarrierWave File Uploads":http://railscasts.com/episodes/253-carrierwave-file-uploads
 "Testing file uploads with Carrierwave":http://infinite-sushi.com/2010/09/testing-file-uploads-with-carrierwave/
 "How to use Delayed Job to handle your Carrierwave processing":http://www.freezzo.com/2011/01/06/how-to-use-delayed-job-to-handle-your-carrierwave-processing/
 "Using Carrierwave caching on Heroku":http://rickenharp.posterous.com/using-carrierwave-caching-on-heroku

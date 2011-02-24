@@ -16,6 +16,45 @@ h4. Tutorials
 "Testing file uploads with Carrierwave":http://infinite-sushi.com/2010/09/testing-file-uploads-with-carrierwave/
 "How to use Delayed Job to handle your Carrierwave processing":http://www.freezzo.com/2011/01/06/how-to-use-delayed-job-to-handle-your-carrierwave-processing/
 
+h4. Migrating from the S3 storage provider (v0.5.2) to the Fog storage provider (master branch only):
+
+Old S3 example:
+
+<pre><code>CarrierWave.configure do |config|
+  config.s3_access_key_id = 'xxxxxx'
+  config.s3_secret_access_key = 'xxxxxx'
+  config.s3_bucket = 'name_of_bucket'
+  config.s3_access_policy = :public_read
+  config.s3_headers = {'Cache-Control' => 'max-age=315576000'}
+  config.s3_region = 'eu-west-1
+  config.s3_cnamed = true
+end
+
+class AvatarUploader < CarrierWave::Uploader::Base
+  storage :s3
+end</code></pre>
+
+New Fog example:
+
+<pre><code>CarrierWave.configure do |config|
+  config.fog_credentials = {
+    :provider               => 'AWS', # required
+    :aws_access_key_id      => 'xxxxxx', # required
+    :aws_secret_access_key  => 'yyyyyy, # required
+    :region                 => 'eu-west-1' # optional, defaults to 'us-east-1'
+  }
+  config.fog_directory  = 'name_of_directory' # required
+  config.fog_host       = 'https://assets.example.com' # optional, defaults to the standard S3 url
+  config.fog_public     = false # optional, defaults to true
+  config.fog_attributes = {'Cache-Control' => 'max-age=315576000'} # optional, defaults to {}
+end
+
+class AvatarUploader < CarrierWave::Uploader::Base
+  storage :fog
+end</code></pre>
+
+Please consider migrating to the Fog storage provider when possible. Feedback is very welcome. 
+
 h4. CarrierWave on Heroku
 
 Heroku has a read-only filesystem, so uploads must be stored on S3 and cannot be cached in the _public_ directory. 

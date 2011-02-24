@@ -18,6 +18,8 @@ h4. Tutorials
 
 h4. Migrating the Fog storage provider (not released as a gem yet):
 
+Warning: The fog storage provider is still a work in progress, and may have rough edges!
+
 Old s3 example:
 
 <pre><code>CarrierWave.configure do |config|

@@ -16,9 +16,9 @@ h4. Tutorials
 "Testing file uploads with Carrierwave":http://infinite-sushi.com/2010/09/testing-file-uploads-with-carrierwave/
 "How to use Delayed Job to handle your Carrierwave processing":http://www.freezzo.com/2011/01/06/how-to-use-delayed-job-to-handle-your-carrierwave-processing/
 
-h4. Migrating from the S3 storage provider (v0.5.2) to the Fog storage provider (master branch only):
+h4. Migrating the Fog storage provider (not released as a gem yet):
 
-Old S3 example:
+Old s3 example:
 
 <pre><code>CarrierWave.configure do |config|
   config.s3_access_key_id = 'xxxxxx'
@@ -34,7 +34,7 @@ class AvatarUploader < CarrierWave::Uploader::Base
   storage :s3
 end</code></pre>
 
-New Fog example:
+New fog s3 example:
 
 <pre><code>CarrierWave.configure do |config|
   config.fog_credentials = {
@@ -47,6 +47,35 @@ New Fog example:
   config.fog_host       = 'https://assets.example.com' # optional, defaults to the standard S3 url
   config.fog_public     = false # optional, defaults to true
   config.fog_attributes = {'Cache-Control' => 'max-age=315576000'} # optional, defaults to {}
+end
+
+class AvatarUploader < CarrierWave::Uploader::Base
+  storage :fog
+end</code></pre>
+
+Old cloudfiles example:
+
+<pre><code>CarrierWave.configure do |config|
+  config.cloud_files_username = 'xxxxxx'
+  config.cloud_files_api_key = 'yyyyyyy'
+  config.cloud_files_container = 'name_of_bucket'
+  config.cloud_files_cdn_host = "c000000.cdn.rackspacecloud.com"
+end
+
+class AvatarUploader < CarrierWave::Uploader::Base
+  storage :cloudfiles
+end</code></pre>
+
+New fog cloudfiles example:
+
+<pre><code>CarrierWave.configure do |config|
+  config.fog_credentials = {
+    :provider           => 'Rackspace',
+    :rackspace_username => 'xxxxxx',
+    :rackspace_api_key  => 'yyyyyy'
+  }
+  config.fog_directory = 'name_of_directory'
+  config.fog_host = "c000000.cdn.rackspacecloud.com"
 end
 
 class AvatarUploader < CarrierWave::Uploader::Base

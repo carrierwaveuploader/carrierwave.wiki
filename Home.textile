@@ -23,12 +23,12 @@ Warning: The fog storage provider is still a work in progress, and may have roug
 Old s3 example:
 
 <pre><code>CarrierWave.configure do |config|
-  config.s3_access_key_id = 'xxxxxx'
-  config.s3_secret_access_key = 'xxxxxx'
+  config.s3_access_key_id = 'xxx'
+  config.s3_secret_access_key = 'yyy'
   config.s3_bucket = 'name_of_bucket'
   config.s3_access_policy = :public_read
   config.s3_headers = {'Cache-Control' => 'max-age=315576000'}
-  config.s3_region = 'eu-west-1
+  config.s3_region = 'us-east-1'
   config.s3_cnamed = true
 end
 
@@ -41,13 +41,13 @@ New fog s3 example:
 <pre><code>CarrierWave.configure do |config|
   config.fog_credentials = {
     :provider               => 'AWS',
-    :aws_access_key_id      => 'xxxxxx',
-    :aws_secret_access_key  => 'yyyyyy',
-    :region                 => 'eu-west-1'
+    :aws_access_key_id      => 'xxx',
+    :aws_secret_access_key  => 'yyy',
+    :region                 => 'us-east-1'
   }
-  config.fog_directory  = 'name_of_directory'
+  config.fog_directory  = 'name_of_bucket'
   config.fog_host       = 'https://assets.example.com'
-  config.fog_public     = false
+  config.fog_public     = true
   config.fog_attributes = {'Cache-Control' => 'max-age=315576000'}
 end
 
@@ -58,9 +58,9 @@ end</code></pre>
 Old cloudfiles example:
 
 <pre><code>CarrierWave.configure do |config|
-  config.cloud_files_username = 'xxxxxx'
-  config.cloud_files_api_key = 'yyyyyyy'
-  config.cloud_files_container = 'name_of_bucket'
+  config.cloud_files_username = 'xxx'
+  config.cloud_files_api_key = 'yyy'
+  config.cloud_files_container = 'name_of_container'
   config.cloud_files_cdn_host = "c000000.cdn.rackspacecloud.com"
 end
 
@@ -73,10 +73,10 @@ New fog cloudfiles example:
 <pre><code>CarrierWave.configure do |config|
   config.fog_credentials = {
     :provider           => 'Rackspace',
-    :rackspace_username => 'xxxxxx',
-    :rackspace_api_key  => 'yyyyyy'
+    :rackspace_username => 'xxxxxxxxx',
+    :rackspace_api_key  => 'yyyyyyyyy'
   }
-  config.fog_directory = 'name_of_directory'
+  config.fog_directory = 'name_of_container'
   config.fog_host = "c000000.cdn.rackspacecloud.com"
 end
 

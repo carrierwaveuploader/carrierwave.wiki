@@ -208,6 +208,10 @@ If you want to track the "dirty?" state of the upload column you can check the s
 
 A column is said to be dirty if it has been changed but not yet saved to persistence. In our case a file was uploaded (cached) but not yet "saved" to configured storage (filesystem, s3 etc)
 
+h4. Install image manipulation libraries, then gems
+
+If you are having trouble getting images processed, you may need to install the necessary image manipulation libraries before installing the relevant gems. For example, if you get an error such as "Attachment failed to be processed" ensure that you have imagemagick installed, and then install the gem you'd like to use, such as "rmagick". 
+
 h3. Known Issues
 
 h4. Uploading a new file does not automatically remove the existing file and versions

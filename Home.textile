@@ -200,6 +200,8 @@ Here's an example uploader that would allow a random filename in an app with Act
 end
 </code></pre>
 
+Note that this technique does not work well with multiple versions. See "this Google Groups thread":https://groups.google.com/d/topic/carrierwave/PWb5OYNhiV8/discussion for a discussion with possible workarounds. Pull requests that aim to solve this problem would be welcome. 
+
 h4. Tracking Dirty State
 
 If you want to track the "dirty?" state of the upload column you can check the state of the cache.  

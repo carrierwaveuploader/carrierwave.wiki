@@ -17,6 +17,19 @@ h4. Tutorials
 "How to use Delayed Job to handle your Carrierwave processing":http://www.freezzo.com/2011/01/06/how-to-use-delayed-job-to-handle-your-carrierwave-processing/
 "Migrating from attachment_fu to CarrierWave":http://ruby.simapse.com/2011/03/migrate-attachmentfu-to-carrierwave.html
 
+h4. Getting help
+
+# Remember that this is an open-source project, and the contributions of volunteers have made it possible. Please be polite and provide as much information as possible so that others can help you.
+# If you have a question about CarrierWave, please search the Wiki and Google Group to see if your question has already been answered. If it has not been discussed previously, please post your question to the Google Group.
+# Before reporting an issue, please ensure you are using latest CarrierWave version
+# Check the History.txt file to see if your issue has already been solved but not yet released in the gem verison
+# Search the existing GitHub Issues to make sure your issue hasn't already been reported and/or solved
+# If you found a security bug, do NOT use the GitHub Issue tracker. Please send a private GitHub message to "jnicklas" instead.
+# When reporting an issue, please include the version information for all software involved. This would include (at a minimum) the version of Ruby, Rails, Sinatra, etc that you are using.
+# Include error class, message and backtrace if you are getting an error. Please provide this information in a "Gist on GitHub":https://gist.github.com/ instead of within the issue itself. 
+# try to reproduce the bug in the test suite
+# Try to isolate the bug in a small application and push it to github for review
+
 h4. Migrating the Fog storage provider (not released as a gem yet):
 
 Warning: The fog storage provider is still a work in progress, and may have rough edges!

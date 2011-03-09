@@ -214,6 +214,38 @@ h4. Install image manipulation libraries, then gems
 
 If you are having trouble getting images processed, you may need to install the necessary image manipulation libraries before installing the relevant gems. For example, if you get an error such as "Attachment failed to be processed" ensure that you have imagemagick installed, and then install the gem you'd like to use, such as "rmagick". 
 
+h4. Accessing and storing uploaded file size and content type 
+
+In order to access the content type and file size you need to use the column that you added
+to the database for the uploader.  In the example below I have an assets table with a column
+labeled as asset.  Before the record is saved we ask the uploader for the attributes needed.
+
+<pre><code>class Asset < ActiveRecord::Base
+  before_save :update_asset_attributes
+  mount_uploader :asset, AssetUploader
+  
+  protected
+  
+    def update_asset_attributes
+      self.content_type = asset.file.content_type
+      self.file_size = asset.file.size
+    end
+end
+</code></pre>
+
+<pre><code>class AssetUploader < CarrierWave::Uploader::Base
+   include CarrierWave::RMagick
+   
+   storage :file
+   
+   version :thumb do
+       process :resize_to_limit => [100, 100]
+   end
+end
+</code></pre>
+
+That's it.  Next time you upload an image it will be saved and the content_type and file size will be populated in your table.
+
 h3. Known Issues
 
 h4. Uploading a new file does not automatically remove the existing file and versions

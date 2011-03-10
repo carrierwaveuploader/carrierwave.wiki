@@ -29,9 +29,7 @@ Please remember that this is an open-source project, and the contributions of vo
 
 If you're experienced with Ruby, please try to reproduce the bug in the test suite. If you think you can fix the issue, pull requests with tests are always welcome. Again, remember that this is an open-source project, and the contributions of volunteers have made it possible. Please consider becoming a contributor!
 
-h4. Migrating the Fog storage provider (not released as a gem yet):
-
-Warning: The fog storage provider is still a work in progress, and may have rough edges!
+h4. Migrating the Fog storage provider:
 
 Old s3 example:
 
@@ -223,10 +221,6 @@ If you want to track the "dirty?" state of the upload column you can check the s
 
 A column is said to be dirty if it has been changed but not yet saved to persistence. In our case a file was uploaded (cached) but not yet "saved" to configured storage (filesystem, s3 etc)
 
-h4. Install image manipulation libraries, then gems
-
-If you are having trouble getting images processed, you may need to install the necessary image manipulation libraries before installing the relevant gems. For example, if you get an error such as "Attachment failed to be processed" ensure that you have imagemagick installed, and then install the gem you'd like to use, such as "rmagick". 
-
 h4. Accessing and storing uploaded file size and content type 
 
 In order to access the content type and file size you need to use the column that you added to the database for the uploader.  In the example below I have an assets table with a column labeled as asset.  Before the record is saved we ask the uploader for the attributes needed.
@@ -256,6 +250,10 @@ end
 </code></pre>
 
 That's it.  Next time you upload an image it will be saved and the content_type and file size will be populated in your table.
+
+h4. Install image manipulation libraries, then gems
+
+If you are having trouble getting images processed, you may need to install the necessary image manipulation libraries before installing the relevant gems. For example, if you get an error such as "Attachment failed to be processed" ensure that you have imagemagick installed, and then install the gem you'd like to use, such as "rmagick". 
 
 h3. Known Issues
 
@@ -293,14 +291,6 @@ end
 </code></pre>
 
 Any help fixing this issue would be welcome. 
-
-h4. DataMapper validations issue
-
-If you're having trouble with DataMapper validations, try adding something like:
-
-<pre><code>:auto_validation => false</code></pre>
-
-...to the relevant validation. 
 
 h4. Mongoid embedded documents files aren't saved when the parent document is saved
 

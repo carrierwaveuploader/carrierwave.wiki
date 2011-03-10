@@ -292,6 +292,14 @@ end
 
 Any help fixing this issue would be welcome. 
 
+h4. DataMapper validations issue
+
+If you're having trouble with DataMapper validations, try adding something like:
+
+<pre><code>:auto_validation => false</code></pre>
+
+...to the relevant validation. 
+
 h4. Mongoid embedded documents files aren't saved when the parent document is saved
 
 There is a known limitation in the support for Mongoid embedded documents as discussed in "issue 81":https://github.com/jnicklas/carrierwave/issues#issue/81. There is a workaround. Simply make the save call on the embedded document itself to save the file. For example, if you have a person that embeds many addresses, and you have an uploader mounted on address, calling save on the address will save the file. Calling save on person will not.

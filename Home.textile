@@ -246,3 +246,7 @@ The quick and dirty solution is to add the following in an initializer:
 h4. Install image manipulation libraries first, and then install their associated gems
 
 If you get an error such as "Attachment failed to be processed" ensure that you have installed the relevant image manipulation library before installing the associated gem.
+
+h4. Uploading a new file does not automatically remote the existing file(s)
+
+As discussed in "issue 75":https://github.com/jnicklas/carrierwave/issues/issue/75/ and elsewhere, when uploading a new file over another existing file in a mounted uploader, previously stored files will not be removed. Pull requests that aim to solve this problem are most welcome. 

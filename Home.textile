@@ -1,6 +1,6 @@
 h3. Welcome
 
-Please feel free to add more information, helpful links, known issues, how-tos, etc to this page. Thank you!
+Please feel free to add more information, helpful links, how-tos, etc to this page. Thank you!
 
 h4. Railscast
 
@@ -29,7 +29,7 @@ Please remember that this is an open-source project, and the contributions of vo
 
 If you're experienced with Ruby, please try to reproduce the bug in the test suite. If you think you can fix the issue, pull requests with tests are always welcome. Again, remember that this is an open-source project, and the contributions of volunteers have made it possible. Please consider becoming a contributor!
 
-h4. Migrating the Fog storage provider:
+h4. Migrating to the new Fog storage provider:
 
 Old s3 example:
 
@@ -95,8 +95,6 @@ class AvatarUploader < CarrierWave::Uploader::Base
   storage :fog
 end</code></pre>
 
-Please consider migrating to the Fog storage provider when possible. Feedback is very welcome. 
-
 h4. CarrierWave on Heroku
 
 Heroku has a read-only filesystem, so uploads must be stored on S3 and cannot be cached in the _public_ directory. 
@@ -140,6 +138,23 @@ h4. Rails 2.3.x compatibility plugin
 
 CarrierWave is only compatible with Rails 3 and later as of version 0.5. If you want to use Rails 2, it is recommended that you use the latest gem in the 0.4.X series. You may also consider trying "this plugin":http://github.com/gbuesing/carrierwave_rails23_compat which allows CarrierWave to be used with a Rails 2.3 app.
 
+h4. Storing the uploaded file size and content type
+
+Simply add the relevant attributes to your model and introduce a before_save callback. In the example below, assume we have an assets table and a mounted AssetUploader.
+
+<pre><code>class Asset < ActiveRecord::Base
+  mount_uploader :asset, AssetUploader
+
+  before_save :update_asset_attributes
+  
+  private
+  
+  def update_asset_attributes
+    self.content_type = asset.file.content_type
+    self.file_size = asset.file.size
+  end
+end</code></pre>
+
 h4. Testing with Machinist
 
 Whereas other gems such as Paperclip allow you to sham mounted uploaders as Strings, CarrierWave requires actual files. Here is an example _blueprints.rb_ file:
@@ -148,14 +163,11 @@ Whereas other gems such as Paperclip allow you to sham mounted uploaders as Stri
 
 User.blueprint do
   avatar { Sham.image }
-end
-</code></pre>
-
-See the "Machinist gem":http://github.com/notahat/machinist for more detail.
+end</code></pre>
 
 h4. Detecting a new file in a mounted uploader
 
-In some situations, it might be necessary to execute code when a new file has been assigned to a mounted uploader, before saving the model. Currently, dirty attributes methods like _avatar_changed?_ are not supported for attributes of mounted uploaders. Instead, you can use something like the following:
+In some situations, it might be necessary to execute code when a new file has been assigned to a mounted uploader, before saving the model. 
 
 <pre><code>class User < ActiveRecord::Base
   mount_uploader :avatar, AvatarUploader
@@ -165,10 +177,9 @@ In some situations, it might be necessary to execute code when a new file has be
     # Put your callbacks here, e.g.
     self.moderated = false  
   end
-end
-</pre></code>
+end</pre></code>
 
-h4. Quality Option
+h4. Specify the image quality
 
 If you want to set the image quality, create a file _config/initializers/carrierwave.rb_ with the following content:
 
@@ -184,8 +195,7 @@ If you want to set the image quality, create a file _config/initializers/carrier
     end
 
   end
-end
-</code></pre>
+end</code></pre>
 
 Now you can use the process _:quality_ in your uploaders:
 
@@ -196,8 +206,7 @@ Now you can use the process _:quality_ in your uploaders:
     process :resize_to_fit => [100, 100]
     process :quality => 100 
   end
-end
-</code></pre>
+end</code></pre>
 
 h4. Random filenames
 
@@ -208,8 +217,7 @@ Here's an example uploader that would allow a random filename in an app with Act
     @name ||= ActiveSupport::SecureRandom.hex
     "#{@name}#{File.extname(original_filename).downcase}" if original_filename
   end
-end
-</code></pre>
+end</code></pre>
 
 Note that this technique does not work well with multiple versions. See "this Google Groups thread":https://groups.google.com/d/topic/carrierwave/PWb5OYNhiV8/discussion for a discussion with possible workarounds. You may consider creating a hash based on some attribute of your model that doesn't change, or creating a new attribute that is a random hash set on create that doesn't change and can be used to generate the filename. 
 
@@ -219,105 +227,22 @@ If you want to track the "dirty?" state of the upload column you can check the s
 
 <pre><code>@user.avatar.cached?.present? # means dirty?</pre></code>
 
-A column is said to be dirty if it has been changed but not yet saved to persistence. In our case a file was uploaded (cached) but not yet "saved" to configured storage (filesystem, s3 etc)
+In this example, a column is said to be dirty if it has been changed but not yet saved to persistence. In our case a file was uploaded (cached) but not yet "saved" to configured storage (filesystem, s3 etc)
 
-h4. Accessing and storing uploaded file size and content type 
+h4. Uploading files from a string in Rails 3
 
-In order to access the content type and file size you need to use the column that you added to the database for the uploader.  In the example below I have an assets table with a column labeled as asset.  Before the record is saved we ask the uploader for the attributes needed.
-
-<pre><code>class Asset < ActiveRecord::Base
-  before_save :update_asset_attributes
-  mount_uploader :asset, AssetUploader
-  
-  protected
-  
-    def update_asset_attributes
-      self.content_type = asset.file.content_type
-      self.file_size = asset.file.size
-    end
-end
-</code></pre>
-
-<pre><code>class AssetUploader < CarrierWave::Uploader::Base
-   include CarrierWave::RMagick
-   
-   storage :file
-   
-   version :thumb do
-       process :resize_to_limit => [100, 100]
-   end
-end
-</code></pre>
-
-That's it.  Next time you upload an image it will be saved and the content_type and file size will be populated in your table.
-
-h4. Install image manipulation libraries, then gems
-
-If you are having trouble getting images processed, you may need to install the necessary image manipulation libraries before installing the relevant gems. For example, if you get an error such as "Attachment failed to be processed" ensure that you have imagemagick installed, and then install the gem you'd like to use, such as "rmagick". 
-
-h3. Known Issues
-
-h4. Uploading a new file does not automatically remove the existing file and versions
-
-As discussed in "issue 75":https://github.com/jnicklas/carrierwave/issues/issue/75/#comment_721250, when re-uploading a file over another existing file it will successfully replace the file in the database. However, the actual existing physical file on the remote location (S3, GridFS, Local, etc) will not be removed. 
-
-It seems that currently the only way to remove a file from the server is to explicitly tell it to be removed by destroying the record, or calling something like <code>user.remove_avatar!</code> to manually remove user's avatar picture.
-
-This issue has been discussed many times, for example, in this "Google Groups thread":https://groups.google.com/d/topic/carrierwave/bIrKwhDbcXQ/discussion. 
-
-Any help in fixing the issue would be most welcome. If you have more ideas about how to work around this issue, please document them here. See this "discussion":http://groups.google.com/group/carrierwave/browse_thread/thread/6c8acac210db7174 for more information regarding GridFS. 
-
-h4. Rails' accepts_nested_attributes doesn't update the mounted uploader
-
-As discussed in "issue 91":https://github.com/jnicklas/carrierwave/issues#issue/91 ActiveRecord calls changed_for_autosave? on each record and even though the image setter is called, record.changed_for_autosave? returns false. You can work around this issue by creating a custom setter like so:
-
-<pre><code>class Image < ActiveRecord::Base
-  mount_uploader :image, ImageUploader
-
-  def image=(val)
-    if !val.is_a?(String) && valid?
-      image_will_change!
-      super
-    end
-  end
-
-end
-</code></pre>
-
-<pre><code>class Person < ActiveRecord::Base
-  has_many :images
-  accepted_nested_attributes_for :images
-end
-</code></pre>
-
-Any help fixing this issue would be welcome. 
-
-h4. DataMapper validations issue
-
-If you're having trouble with DataMapper validations, try adding something like:
-
-<pre><code>:auto_validation => false</code></pre>
-
-...to the relevant validation. 
-
-h4. Mongoid embedded documents files aren't saved when the parent document is saved
-
-There is a known limitation in the support for Mongoid embedded documents as discussed in "issue 81":https://github.com/jnicklas/carrierwave/issues#issue/81. There is a workaround. Simply make the save call on the embedded document itself to save the file. For example, if you have a person that embeds many addresses, and you have an uploader mounted on address, calling save on the address will save the file. Calling save on person will not.
-
-h4. Rails 3: Uploading files from a string no longer works out of the box
-
-Rails 3 no longer provides a StringIO#original_filename method, so uploading files from a string doesn't work.
-
-For example, in Rails 2:
+Rails 3 no longer provides a StringIO#original_filename method, so uploading files from a string doesn't work. For example, the following worked in Rails 2:
 
 <pre><code>StringIO.new("foobar").original_filename # => "stringio.txt"</code></pre>
 
-And in Rails 3:
+But in Rails 3, we see this error:
 
 <pre><code>StringIO.new("foobar").original_filename NoMethodError: undefined method original_filename for StringIO</code></pre>
 
-The quick and nasty solution is to add the following in an initializer: 
+The quick and dirty solution is to add the following in an initializer: 
 
 <pre><code>StringIO.class_eval { def original_filename; "stringio.txt"; end }</code></pre>
 
-A pull request with a suggested method to work around this change would be welcome. 
+h4. Install image manipulation libraries first, and then install their associated gems
+
+If you get an error such as "Attachment failed to be processed" ensure that you have installed the relevant image manipulation library before installing the associated gem.

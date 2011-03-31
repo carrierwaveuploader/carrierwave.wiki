@@ -11,11 +11,11 @@ h4. Example applications
 "Rails 2.3.5 example by jnicklas":http://github.com/jnicklas/carrierwave-example-app
 "Carrierwave, DataMapper, & Sinatra starring in 'Imagine the Possibilities' by foysavas":https://gist.github.com/804502
 
-h4. Addons
+h4. Add-ons
 
 "carrierwave_backgrounder":https://github.com/lardawge/carrierwave_backgrounder
 
-h4. Tutorials
+h4. Blog posts
 
 "Testing file uploads with Carrierwave":http://infinite-sushi.com/2010/09/testing-file-uploads-with-carrierwave/
 "How to use Delayed Job to handle your Carrierwave processing":http://www.freezzo.com/2011/01/06/how-to-use-delayed-job-to-handle-your-carrierwave-processing/
@@ -23,6 +23,7 @@ h4. Tutorials
 "File Uploads with Rails 3, Plupload, and CarrierWave":http://neovintage.blogspot.com/2010/06/file-uploads-with-rails-3-plupload-and.html
 "Full Control over Changing (S3) Upload Path Name":http://code.dblock.org/ShowPost.aspx?id=187
 "Adding additional processing support to CarrierWave":http://blog.thefrontiergroup.com.au/2011/03/adding-additional-to-carrierwave/
+"CarrierWave and Ruby 1.9.2 and Other Tips":http://scottw.com/carrierwave-ruby-1-9-2
 
 h4. Getting help
 

@@ -14,6 +14,7 @@ h4. Example applications
 h4. Add-ons
 
 "carrierwave_backgrounder":https://github.com/lardawge/carrierwave_backgrounder
+"CouchDB Support for Carrierwave":https://github.com/shenoudab/carriercouch
 
 h4. Blog posts
 

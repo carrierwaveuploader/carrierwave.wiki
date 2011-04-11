@@ -25,6 +25,7 @@ h4. Blog posts
 "Full Control over Changing (S3) Upload Path Name":http://code.dblock.org/ShowPost.aspx?id=187
 "Adding additional processing support to CarrierWave":http://blog.thefrontiergroup.com.au/2011/03/adding-additional-to-carrierwave/
 "CarrierWave and Ruby 1.9.2 and Other Tips":http://scottw.com/carrierwave-ruby-1-9-2
+"Saving Best Image Geometry":http://code.dblock.org/ShowPost.aspx?id=194
 
 h4. Getting help
 

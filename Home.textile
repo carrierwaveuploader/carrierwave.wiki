@@ -15,6 +15,7 @@ h4. Add-ons
 
 "carrierwave_backgrounder":https://github.com/lardawge/carrierwave_backgrounder
 "CouchDB Support for Carrierwave":https://github.com/shenoudab/carriercouch
+"mm-carrierwave (Mongo Mapper)":http://rubygems.org/gems/mm-carrierwave
 
 h4. Blog posts
 

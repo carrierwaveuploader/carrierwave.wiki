@@ -8,6 +8,7 @@ I had to uninstall the old one and delete my cache as well before the above comm
 
 brew remove imagemagick
 
-`rm -rf `brew --cache imagemagick``
+Remove the cache (rm -rf):
+`brew --cache imagemagick`
 
 `brew install -f imagemagick --disable-openmp`

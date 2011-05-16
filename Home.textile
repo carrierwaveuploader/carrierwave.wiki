@@ -259,9 +259,9 @@ h4. Install image manipulation libraries first, and then install their associate
 
 If you get an error such as "Attachment failed to be processed" ensure that you have installed the relevant image manipulation library before installing the associated gem.
 
-h4 Ruby 1.9 & ImageMagick
+h4. Ruby 1.9 & ImageMagick
 
-Read this "stack overflow page":http://stackoverflow.com/questions/2838307/why-is-this-rmagick-call-generating-a-segmentation-fault and try uninstalling any prexisting installations and deleting your cache.
+Read this "Stack Overflow page":http://stackoverflow.com/questions/2838307/why-is-this-rmagick-call-generating-a-segmentation-fault and try uninstalling any prexisting installations and deleting your cache.
 
 <pre><code>brew remove imagemagick
 brew --cache imagemagick

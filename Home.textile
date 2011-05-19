@@ -13,6 +13,8 @@ h4. Example applications
 
 h4. Add-ons
 
+"Datamapper support for CarrierWave":https://github.com/jnicklas/carrierwave-datamapper
+"Sequel support for CarrierWave":https://github.com/jnicklas/carrierwave-sequel
 "carrierwave_backgrounder":https://github.com/lardawge/carrierwave_backgrounder
 "CouchDB Support for Carrierwave":https://github.com/shenoudab/carriercouch
 "mm-carrierwave (Mongo Mapper)":http://rubygems.org/gems/mm-carrierwave

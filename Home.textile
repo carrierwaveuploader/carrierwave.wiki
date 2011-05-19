@@ -111,8 +111,19 @@ h4. Validating Uploads with Active Record
 
 Standard Active Model validations can be used to ensure a file is uploaded:
 
-<pre><code>mount_uploader :avatar, AvatarUploader
-validate_presence_of :avatar</code></pre>
+<pre><code>
+mount_uploader :avatar, AvatarUploader
+validate_presence_of :avatar
+</code></pre>
+
+or, when using the mount_on option
+
+<pre><code>
+mount_uploader :avatar, AvatarUploader, :on => :file_name
+validate_presence_of :avatar
+</code></pre>
+
+So, as you can see, we validate the presence of the uploaded file (not the underlying column on witch it's mounted). This works because the mounted uploader implements the "present?" method used by the validation API.
 
 CarrierWave also supplies additional validations, such as validating the integrity of an uploaded file and validating that the file was successfully processed:
 

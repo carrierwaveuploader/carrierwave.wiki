@@ -268,6 +268,22 @@ end</code></pre>
 
 Note that this technique does not work well with multiple versions. See "this Google Groups thread":https://groups.google.com/d/topic/carrierwave/PWb5OYNhiV8/discussion for a discussion with possible workarounds. You may consider creating a hash based on some attribute of your model that doesn't change, or creating a new attribute that is a random hash set on create that doesn't change and can be used to generate the filename. 
 
+h4. Conditional processing
+
+If you want to hold both images and regular files as attachments to a model, additional processing (i.e. creating a thumbnail) can be attached only to images.
+
+Here's the example code to create thumbnails when the uploaded file is an image:
+
+<pre><code>version :thumb, :if => :image? do
+  process :resize_to_limit => [200, 200]
+end
+
+protected
+
+def image?(new_file)
+  new_file.content_type.include? 'image'
+end</code></pre>
+
 h4. Tracking Dirty State
 
 If you want to track the "dirty?" state of the upload column you can check the state of the cache.  

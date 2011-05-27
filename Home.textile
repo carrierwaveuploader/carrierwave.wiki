@@ -38,34 +38,7 @@ In some situations, it might be necessary to execute code when a new file has be
   end
 end</pre></code>
 
-h4. Specify the image quality
-
-If you want to set the image quality, create a file _config/initializers/carrierwave.rb_ with the following content:
-
-<pre><code>module CarrierWave
-  module RMagick
-
-    def quality(percentage)
-      manipulate! do |img|
-        img.write(current_path){ self.quality = percentage } unless img.quality == percentage
-        img = yield(img) if block_given?
-        img
-      end
-    end
-
-  end
-end</code></pre>
-
-Now you can use the process _:quality_ in your uploaders:
-
-<pre><code>class AvatarUploader < CarrierWave::Uploader::Base
-  include CarrierWave::RMagick
-  
-  version :thumb do
-    process :resize_to_fit => [100, 100]
-    process :quality => 100 
-  end
-end</code></pre>
+[[How to: Specify the image quality]]
 
 h4. Random filenames
 

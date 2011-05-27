@@ -1,6 +1,7 @@
 Old s3 example:
 
-<pre><code>CarrierWave.configure do |config|
+```ruby
+CarrierWave.configure do |config|
   config.s3_access_key_id = 'xxx'
   config.s3_secret_access_key = 'yyy'
   config.s3_bucket = 'name_of_bucket'
@@ -12,11 +13,13 @@ end
 
 class AvatarUploader < CarrierWave::Uploader::Base
   storage :s3
-end</code></pre>
+end
+```
 
 New fog s3 example:
 
-<pre><code>CarrierWave.configure do |config|
+```ruby
+CarrierWave.configure do |config|
   config.fog_credentials = {
     :provider               => 'AWS',
     :aws_access_key_id      => 'xxx',
@@ -31,11 +34,13 @@ end
 
 class AvatarUploader < CarrierWave::Uploader::Base
   storage :fog
-end</code></pre>
+end
+```
 
 Old cloudfiles example:
 
-<pre><code>CarrierWave.configure do |config|
+```ruby
+CarrierWave.configure do |config|
   config.cloud_files_username = 'xxx'
   config.cloud_files_api_key = 'yyy'
   config.cloud_files_container = 'name_of_container'
@@ -44,11 +49,13 @@ end
 
 class AvatarUploader < CarrierWave::Uploader::Base
   storage :cloudfiles
-end</code></pre>
+end
+```
 
 New fog cloudfiles example:
 
-<pre><code>CarrierWave.configure do |config|
+```ruby
+CarrierWave.configure do |config|
   config.fog_credentials = {
     :provider           => 'Rackspace',
     :rackspace_username => 'xxxxxxxxx',
@@ -60,4 +67,5 @@ end
 
 class AvatarUploader < CarrierWave::Uploader::Base
   storage :fog
-end</code></pre>
+end
+```

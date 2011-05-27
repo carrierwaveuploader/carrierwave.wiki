@@ -25,7 +25,7 @@ These two validations are both on by default according to the CarrierWave config
 
 The validations use translated error messages and can be changed using i18n localization:
 
-```yaml
+```yml
 en:
   errors:
     messages:

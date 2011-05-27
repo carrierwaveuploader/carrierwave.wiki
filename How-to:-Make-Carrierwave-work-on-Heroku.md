@@ -18,7 +18,7 @@ CarrierWave.configure do |config|
 end
 ```
 
-Note that these techniques will disable the feature of making uploads work across form redisplays. Read the blog post "Using Carrierwave caching on Heroku":http://rickenharp.posterous.com/using-carrierwave-caching-on-heroku and review "this example application":https://github.com/trevorturk/carrierwave-heroku/compare/456b02...master for a technique that attempts to preserve this feature. In brief:
+Note that these techniques will disable the feature of making uploads work across form redisplays. Read the blog post [[Using Carrierwave caching on Heroku|http://rickenharp.posterous.com/using-carrierwave-caching-on-heroku]] and review [[this example application|https://github.com/trevorturk/carrierwave-heroku/compare/456b02...master]] for a technique that attempts to preserve this feature. In brief:
 
 ```ruby
 # config.ru
@@ -37,4 +37,4 @@ CarrierWave.configure do |config|
 end
 ```
 
-Note that this technique may not work if you have more than one "dyno" on Heroku that has a different "tmp" directory. See the "Heroku documentation":http://docs.heroku.com/constraints#read-only-filesystem for more detail.
+Note that this technique may not work if you have more than one "dyno" on Heroku that has a different "tmp" directory. See the [[Heroku documentation|http://docs.heroku.com/constraints#read-only-filesystem]] for more detail.

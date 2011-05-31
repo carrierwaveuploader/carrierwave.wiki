@@ -13,6 +13,7 @@ Please feel free to add more information, helpful links, how-tos, etc to this pa
 [[How to: Use random and UUID filenames]]
 [[How to: Do conditional processing]]
 [[How to: Use test fixtures]]
+[[How to: Delete cache garbage directories]]
 
 h4. Rails 2.3.x compatibility plugin
 

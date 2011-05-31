@@ -9,6 +9,7 @@ Please feel free to add more information, helpful links, how-tos, etc to this pa
 [[How to: Make Carrierwave work on Heroku]]
 [[How to: Store the uploaded file size and content type]]
 [[How to: Specify the image quality]]
+[[How to: Detect a new file in a mounted uploader]]
 
 h4. Rails 2.3.x compatibility plugin
 
@@ -23,20 +24,6 @@ Whereas other gems such as Paperclip allow you to sham mounted uploaders as Stri
 User.blueprint do
   avatar { Sham.image }
 end</code></pre>
-
-h4. Detecting a new file in a mounted uploader
-
-In some situations, it might be necessary to execute code when a new file has been assigned to a mounted uploader, before saving the model. 
-
-<pre><code>class User < ActiveRecord::Base
-  mount_uploader :avatar, AvatarUploader
-
-  def avatar=(obj)
-    super(obj)
-    # Put your callbacks here, e.g.
-    self.moderated = false  
-  end
-end</pre></code>
 
 h4. Random filenames
 

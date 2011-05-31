@@ -10,6 +10,7 @@ Please feel free to add more information, helpful links, how-tos, etc to this pa
 [[How to: Store the uploaded file size and content type]]
 [[How to: Specify the image quality]]
 [[How to: Detect a new file in a mounted uploader]]
+[[How to: Random and UUID filenames]]
 
 h4. Rails 2.3.x compatibility plugin
 
@@ -24,19 +25,6 @@ Whereas other gems such as Paperclip allow you to sham mounted uploaders as Stri
 User.blueprint do
   avatar { Sham.image }
 end</code></pre>
-
-h4. Random filenames
-
-Here's an example uploader that would allow a random filename in an app with ActiveSupport:
-
-<pre><code>class AvatarUploader < CarrierWave::Uploader::Base
-  def filename
-    @name ||= ActiveSupport::SecureRandom.hex
-    "#{@name}#{File.extname(original_filename).downcase}" if original_filename
-  end
-end</code></pre>
-
-Note that this technique does not work well with multiple versions. See "this Google Groups thread":https://groups.google.com/d/topic/carrierwave/PWb5OYNhiV8/discussion for a discussion with possible workarounds. You may consider creating a hash based on some attribute of your model that doesn't change, or creating a new attribute that is a random hash set on create that doesn't change and can be used to generate the filename. 
 
 h4. Conditional processing
 

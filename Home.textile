@@ -5,7 +5,7 @@ Please feel free to add more information, helpful links, how-tos, etc to this pa
 [[Resources Addons Samples etc.]]
 [[Getting help]]
 [[How to: Migrate to the new Fog storage provider]]  
-[[How to: Validating Uploads with Active Record]]  
+[[How to: Validate uploads with Active Record]]  
 [[How to: Make Carrierwave work on Heroku]]
 [[How to: Store the uploaded file size and content type]]
 [[How to: Specify the image quality]]

@@ -7,3 +7,6 @@ User.blueprint do
   avatar { Sham.image }
 end
 ```
+
+EDIT:  
+I belive StringIO's also work

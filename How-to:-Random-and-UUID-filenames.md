@@ -1,4 +1,4 @@
-h4. Random filenames
+#### Random filenames
 
 Here's an example uploader that would allow a random filename in an app with ActiveSupport:
 
@@ -13,7 +13,7 @@ end
 
 Note that this technique does not work well with multiple versions. See "this Google Groups thread":https://groups.google.com/d/topic/carrierwave/PWb5OYNhiV8/discussion for a discussion with possible workarounds. You may consider creating a hash based on some attribute of your model that doesn't change, or creating a new attribute that is a random hash set on create that doesn't change and can be used to generate the filename. 
 
-h4. UUID filenames
+#### UUID filenames
 
 Here's an example uploader that would allow a UUID filename in an app using "securerandom" from ruby 1.9.2:
 

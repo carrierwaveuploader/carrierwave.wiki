@@ -14,18 +14,11 @@ Please feel free to add more information, helpful links, how-tos, etc to this pa
 [[How to: Do conditional processing]]
 [[How to: Use test fixtures]]
 [[How to: Delete cache garbage directories]]
+[[How to:  Tracking Dirty State]]
 
 h4. Rails 2.3.x compatibility plugin
 
 CarrierWave is only compatible with Rails 3 and later as of version 0.5. If you want to use Rails 2, it is recommended that you use the latest gem in the 0.4.X series. You may also consider trying "this plugin":http://github.com/gbuesing/carrierwave_rails23_compat which allows CarrierWave to be used with a Rails 2.3 app.
-
-h4. Tracking Dirty State
-
-If you want to track the "dirty?" state of the upload column you can check the state of the cache.  
-
-<pre><code>@user.avatar.cached?.present? # means dirty?</pre></code>
-
-In this example, a column is said to be dirty if it has been changed but not yet saved to persistence. In our case a file was uploaded (cached) but not yet "saved" to configured storage (filesystem, s3 etc)
 
 h4. Uploading files from a string in Rails 3
 

@@ -22,3 +22,5 @@ class FileUploader < CarrierWave::Uploader::Base
   end
 end
 ```
+
+You can also periodically clean old cache dirs ( < 1 day ) by calling `CarrierWave.clean_cached_files!` daily by means of a rake task or a "rails runner".

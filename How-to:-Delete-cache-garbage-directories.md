@@ -24,3 +24,5 @@ end
 ```
 
 You can also periodically clean old cache dirs ( < 1 day ) by calling `CarrierWave.clean_cached_files!` daily by means of a rake task or a "rails runner".
+
+Carrierwave does not clean these dirs for you because they can vary according to your configuration.

@@ -14,6 +14,7 @@ h4. Add-ons
 "carriercouch: CouchDB support":https://github.com/shenoudab/carriercouch
 "mm-carrierwave: Mongo Mapper support":http://rubygems.org/gems/mm-carrierwave
 "carrierwave_backgrounder: Delayed Job support":https://github.com/lardawge/carrierwave_backgrounder
+"carrierwave-orm-mongoo: Mongoo support":http://rubygems.org/gems/carrierwave-orm-mongoo
 
 h4. Blog posts
 

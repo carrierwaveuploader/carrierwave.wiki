@@ -11,6 +11,7 @@ Please feel free to add more information, helpful links, how-tos, etc to this pa
 [[How to: Specify the image quality]]
 [[How to: Detect a new file in a mounted uploader]]
 [[How to: Use random and UUID filenames]]
+[[How to: Do conditional processing]]
 
 h4. Rails 2.3.x compatibility plugin
 

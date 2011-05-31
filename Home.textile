@@ -15,24 +15,11 @@ Please feel free to add more information, helpful links, how-tos, etc to this pa
 [[How to: Use test fixtures]]
 [[How to: Delete cache garbage directories]]
 [[How to:  Tracking Dirty State]]
+[[How to: Upload from a string in Rails 3]]
 
 h4. Rails 2.3.x compatibility plugin
 
 CarrierWave is only compatible with Rails 3 and later as of version 0.5. If you want to use Rails 2, it is recommended that you use the latest gem in the 0.4.X series. You may also consider trying "this plugin":http://github.com/gbuesing/carrierwave_rails23_compat which allows CarrierWave to be used with a Rails 2.3 app.
-
-h4. Uploading files from a string in Rails 3
-
-Rails 3 no longer provides a StringIO#original_filename method, so uploading files from a string doesn't work. For example, the following worked in Rails 2:
-
-<pre><code>StringIO.new("foobar").original_filename # => "stringio.txt"</code></pre>
-
-But in Rails 3, we see this error:
-
-<pre><code>StringIO.new("foobar").original_filename NoMethodError: undefined method original_filename for StringIO</code></pre>
-
-The quick and dirty solution is to add the following in an initializer: 
-
-<pre><code>StringIO.class_eval { def original_filename; "stringio.txt"; end }</code></pre>
 
 h4. Install image manipulation libraries first, and then install their associated gems
 

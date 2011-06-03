@@ -27,3 +27,4 @@ h4. Blog posts
 "CarrierWave and Ruby 1.9.2 and Other Tips":http://scottw.com/carrierwave-ruby-1-9-2
 "Saving Best Image Geometry":http://code.dblock.org/ShowPost.aspx?id=194
 "Mocking Fog when using it with Carrierwave":http://pivotallabs.com/users/mgehard/blog/articles/1655-mocking-fog-when-using-it-with-carrierwave
+"Extract Geolocation Image EXIF Data using RMagick on Heroku":http://hasmanyfollows.com/2011/06/03/extracting-geolocation-image-data-with-carrierwave-and-rmagick-on-heroku/

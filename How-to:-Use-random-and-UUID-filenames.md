@@ -18,6 +18,14 @@ class AvatarUploader < CarrierWave::Uploader::Base
    def filename
       @name ||= "#{secure_token}.#{file.extension}" if original_filename
    end
+   
+   private
+   
+     def secure_token
+       ivar = "@#{mounted_as}_secure_token"
+       token = model.instance_variable_get(ivar)
+       token ||= model.instance_variable_set(ivar, ActiveSupport::SecureRandom.hex(4))  
+     end
 end
 ```
 See "this Google Groups thread":https://groups.google.com/d/topic/carrierwave/PWb5OYNhiV8/discussion for a discussion on other possible workarounds. 

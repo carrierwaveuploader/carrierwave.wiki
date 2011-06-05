@@ -11,7 +11,16 @@ class AvatarUploader < CarrierWave::Uploader::Base
 end
 ```
 
-Note that this technique does not work well with multiple versions. See "this Google Groups thread":https://groups.google.com/d/topic/carrierwave/PWb5OYNhiV8/discussion for a discussion with possible workarounds. You may consider creating a hash based on some attribute of your model that doesn't change, or creating a new attribute that is a random hash set on create that doesn't change and can be used to generate the filename. 
+Note that this technique does not work well with multiple versions. The following example does work with multiple versions and is based on the secure token used for the upload:
+
+```ruby
+class AvatarUploader < CarrierWave::Uploader::Base
+   def filename
+      @name ||= "#{secure_token}.#{file.extension}" if original_filename
+   end
+end
+```
+See "this Google Groups thread":https://groups.google.com/d/topic/carrierwave/PWb5OYNhiV8/discussion for a discussion on other possible workarounds. 
 
 #### UUID filenames
 

@@ -18,6 +18,7 @@ Please feel free to add more information, helpful links, how-tos, etc to this pa
 [[How to:  Tracking Dirty State]]
 [[How to: Upload from a string in Rails 3]]
 [[How to: Make a fast lookup able storage directory structure]]
+[[How to: Validate attachment file size]]
 
 [[Important issues to consider]]
 

@@ -1,4 +1,4 @@
-You can use a Rails custom validator to verify your attachment meets specific size requirements.
+You can use a Rails custom validator to verify your attachment meets specific file size requirements.
 
 Grab a copy of the validator from [https://gist.github.com/1009861](https://gist.github.com/1009861) and save it to your `lib/` folder as `file_size_validator.rb`. Add the error translations to `config/locales/en.yml` or wherever is appropriate for your setup. Then do this in your parent model:
 

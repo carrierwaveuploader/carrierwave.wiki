@@ -26,3 +26,7 @@ end
 You can also periodically clean old cache dirs ( < 1 day ) by calling `CarrierWave.clean_cached_files!` daily by means of a rake task or a "rails runner".
 
 Carrierwave does not clean these dirs for you because they can vary according to your configuration.
+
+**Special Considerations**
+
+This method breaks uploaders that have more than one version defined. Your first version will be saved, but afterwards the cleanup code will run and remove the tmp file that is used to generate additional versions. In that case, you are better off creating a rake task that cleans out the tmp folders periodically.

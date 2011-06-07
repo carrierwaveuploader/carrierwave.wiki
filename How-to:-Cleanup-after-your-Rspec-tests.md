@@ -1,4 +1,4 @@
-If you are running tests that generate images, you can use an after(:all) callback in Rspec to do some cleaning up. The actual cleanup code will vary based on your setup, but here is an example:
+If you are running tests that generate attachments, you can use an after(:all) callback in Rspec to do some cleaning up. The actual cleanup code will vary based on your setup, but here is an example:
 
 ```ruby
 RSpec.configure do |config|

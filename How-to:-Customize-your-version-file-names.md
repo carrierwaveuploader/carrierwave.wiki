@@ -16,14 +16,13 @@ class LogoUploader < CarrierWave::Uploader::Base
   end 
   # ... 
 end
-``` 
+```
 
 and attach a file name `somefile.jpg`, you will end up with files named `original.jpg`, `original_small.png` and `original_icon.png` respectively.
 
 If you want to set a specific file name for each version, you cannot simply nest another `filename` method inside the version. Instead, you will need to override the `full_filename` method that is originally defined in the `CarrierWave::Uploader::Versions` module. An example would look like this:
 
-```
-ruby
+```ruby
   def filename 
     "original.#{model.logo.file.extension}" if original_filename 
   end 

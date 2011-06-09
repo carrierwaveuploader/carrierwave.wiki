@@ -15,15 +15,12 @@ Please feel free to add more information, helpful links, how-tos, etc to this pa
 [[How to: Do conditional processing]]
 [[How to: Use test fixtures]]
 [[How to: Delete cache garbage directories]]
-[[How to:  Tracking Dirty State]]
+[[How to: Tracking Dirty State]]
 [[How to: Upload from a string in Rails 3]]
 [[How to: Make a fast lookup able storage directory structure]]
 [[How to: Validate attachment file size]]
 [[How to: Cleanup after your Rspec tests]]
 [[How to: Customize your version file names]]
+[[How to: Use CarrierWave with Rails 2.3.x]]
 
 [[Important issues to consider]]
-
-h4. Rails 2.3.x compatibility plugin
-
-CarrierWave is only compatible with Rails 3 and later as of version 0.5. If you want to use Rails 2, it is recommended that you use the latest gem in the 0.4.X series. You may also consider trying "this plugin":http://github.com/gbuesing/carrierwave_rails23_compat which allows CarrierWave to be used with a Rails 2.3 app.

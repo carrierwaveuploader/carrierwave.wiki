@@ -43,6 +43,7 @@ h4. How-tos
 [[How to: Use random and UUID filenames]]
 [[How to: Do conditional processing]]
 [[How to: Use test fixtures]]
+[[How to: Test Fog based uploaders]]
 [[How to: Delete cache garbage directories]]
 [[How to: Tracking Dirty State]]
 [[How to: Upload from a string in Rails 3]]

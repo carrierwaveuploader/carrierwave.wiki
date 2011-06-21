@@ -4,7 +4,9 @@ Please feel free to add more information, helpful links, how-tos, etc. Thank you
 
 h4. Getting help
 
-If you have a question about CarrierWave, please search the Wiki and Google Group to see if your question has already been answered. If it has not been discussed previously, please post your question to the Google Group. Please review the [[Known issues]] wiki page for common problems that you may encounter. 
+If you have a question about CarrierWave, please search the Wiki and Google Group to see if your question has already been answered. If it has not been discussed previously, please post your question to the Google Group. 
+
+Please review the [[Known issues]] wiki page for common problems that you may encounter. 
 
 Before reporting an issue, please ensure you are using latest CarrierWave version. Check the History.txt file to see if your issue has already been solved but not yet released in the gem version. Search the existing GitHub Issues to make sure your issue hasn't already been discussed. If you think you've found a security bug, do NOT use the GitHub Issue tracker. Please send a private GitHub message to "jnicklas" instead.  
 

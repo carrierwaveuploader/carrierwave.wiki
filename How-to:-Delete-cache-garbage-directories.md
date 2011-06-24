@@ -30,3 +30,23 @@ Carrierwave does not clean these dirs for you because they can vary according to
 **Special Considerations**
 
 This method breaks uploaders that have more than one version defined. Your first version will be saved, but afterwards the cleanup code will run and remove the tmp file that is used to generate additional versions. In that case, you are better off creating a rake task that cleans out the tmp folders periodically.
+
+#### Garbage rack upload files in tmp dir
+
+If your /tmp dir gets full of rack tmp uplod garbage, you can delete these in a callback like so:
+
+```ruby
+class FileUploader < CarrierWave::Uploader::Base
+  after :store, :delete_old_tmp_file
+
+  # remember the tmp file
+  def cache!(new_file)
+    super
+    @old_tmp_file = new_file
+  end
+  
+  def delete_old_tmp_file(dummy)
+    @old_tmp_file.try :delete
+  end
+end
+```

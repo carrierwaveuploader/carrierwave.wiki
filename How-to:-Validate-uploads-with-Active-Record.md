@@ -2,14 +2,14 @@ Standard Active Model validations can be used to ensure a file is uploaded:
 
 ```ruby
 mount_uploader :avatar, AvatarUploader
-validate_presence_of :avatar
+validates_presence_of :avatar
 ```
 
 or, when using the mount_on option
 
 ```ruby
 mount_uploader :avatar, AvatarUploader, :on => :file_name
-validate_presence_of :avatar
+validates_presence_of :avatar
 ```
 
 So, as you can see, we validate the presence of the uploaded file (not the underlying column on witch it's mounted). This works because the mounted uploader implements the "present?" method used by the validation API.

@@ -28,3 +28,32 @@ class AvatarUploader < CarrierWave::Uploader::Base
   end
 end
 ```
+
+# Change quality with MiniMagick
+
+```ruby
+# put this in config/initializers/carrierwave.rb
+module CarrierWave
+  module MiniMagick
+    def quality(percentage)
+      manipulate! do |img|
+        img.quality(percentage)
+        img = yield(img) if block_given?
+        img
+      end
+    end
+  end
+end
+```
+
+```ruby
+class ImageUploader < CarrierWave::Uploader::Base
+  include CarrierWave::MiniMagick
+
+  process :quality => 85
+
+  version :medium do
+    process :quality => 85
+  end
+end
+```

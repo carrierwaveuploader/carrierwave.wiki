@@ -1,4 +1,4 @@
-If you are using Fog as your storage mechanism, you can simply tell Fog to mock out calls to the cloud storage provider:
+If you are using Fog as your storage mechanism, you can simply tell Fog to mock out calls to the cloud storage provider. Put the following in a file in spec/support or features/support:
 
 ```ruby
 Fog.mock!

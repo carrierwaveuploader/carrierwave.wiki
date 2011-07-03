@@ -33,6 +33,7 @@ h4. Add-ons
 "mm-carrierwave: Mongo Mapper support":http://rubygems.org/gems/mm-carrierwave
 "carrierwave_backgrounder: Delayed Job support":https://github.com/lardawge/carrierwave_backgrounder
 "carrierwave-orm-mongoo: Mongoo support":http://rubygems.org/gems/carrierwave-orm-mongoo
+"carrierwave-neo4j: Neo4j support":https://github.com/reu/carrierwave-neo4j
 
 h4. How-tos
 

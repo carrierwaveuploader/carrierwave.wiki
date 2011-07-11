@@ -1,4 +1,4 @@
-The tmp cache directory can fill up with empty dirs if it's not cleaned up. See issue [#338](https://github.com/jnicklas/carrierwave/issues/338#issuecomment-1261641).
+The tmp cache directory can fill up with empty dirs if it's not cleaned up. See issue [#338](https://github.com/jnicklas/carrierwave/issues/338#issuecomment-1261641) and [#393](https://github.com/jnicklas/carrierwave/pull/393).
 
 To fix this add some callbacks in your uploader like in the following example
 

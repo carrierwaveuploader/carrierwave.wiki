@@ -57,6 +57,7 @@ h4. How-tos
 [[How to: Use CarrierWave with Rails 2.3.x]]
 [[How to: Move version name to end of filename, instead of front]]
 [[How to: Silently ignore missing files on destroy or overwrite]]
+[[How to: Use CarrierWave with Devise]]
 
 h4. Blog posts
 

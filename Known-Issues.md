@@ -8,7 +8,7 @@ If you get an error such as "Attachment failed to be processed" ensure that you 
 
 #### Ruby 1.9 & ImageMagick
 
-Read this "Stack Overflow page":http://stackoverflow.com/questions/2838307/why-is-this-rmagick-call-generating-a-segmentation-fault and try uninstalling any prexisting installations and deleting your cache.
+Read this [Stack Overflow page](http://stackoverflow.com/questions/2838307/why-is-this-rmagick-call-generating-a-segmentation-fault) and try uninstalling any prexisting installations and deleting your cache.
 
 ```ruby
 brew remove imagemagick

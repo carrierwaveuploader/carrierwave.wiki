@@ -27,7 +27,7 @@ This looks something like:
 class User < ActiveRecord::Base
   mount_uploader :avatar, AvatarUploader
 
-  device :database_authenticatable, :registerable,
+  devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :trackable, :validatable
 
   # Setup accessible (or protected) attributes for your model

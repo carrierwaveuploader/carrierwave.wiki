@@ -43,7 +43,7 @@ h4. How-tos
 [[How to: Store the uploaded file size and content type]]
 [[How to: Specify the image quality]]
 [[How to: Detect a new file in a mounted uploader]]
-[[How to: Use random and UUID filenames]]
+[[How to: Random and unique filenames]]
 [[How to: Do conditional processing]]
 [[How to: Use test fixtures]]
 [[How to: Test Fog based uploaders]]

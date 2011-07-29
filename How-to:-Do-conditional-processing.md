@@ -16,7 +16,7 @@ def image?(new_file)
 end
 ```
 
-Just a mention, to avoid [double checking](https://github.com/jnicklas/carrierwave/issues/411) if it is needless in you case, you could make it like as:
+Just a mention, to avoid [double checking](https://github.com/jnicklas/carrierwave/issues/411) if it is needless in your case, you could make it like as:
 
 ```ruby
 def image?(new_file)

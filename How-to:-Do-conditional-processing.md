@@ -15,3 +15,13 @@ def image?(new_file)
   new_file.content_type.include? 'image'
 end
 ```
+
+Just a mention, to avoid [double checking](#411) if it is needless in you case, you could make it like as:
+
+```ruby
+def image?(new_file)
+  @is_image ||= new_file.content_type.include? 'image'
+end
+```
+
+

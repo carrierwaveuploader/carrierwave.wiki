@@ -9,7 +9,7 @@ class Asset < ActiveRecord::Base
   private
   
   def update_asset_attributes
-    if asset.present? && asset_changed?
+    if asset.present? && asset.changed?
       self.content_type = asset.file.content_type
       self.file_size = asset.file.size
     end

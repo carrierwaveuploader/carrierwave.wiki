@@ -16,11 +16,23 @@ def image?(new_file)
 end
 ```
 
-Just a mention, to avoid [double checking](https://github.com/jnicklas/carrierwave/issues/411) if it is needless in your case, you could make it like as:
+Just a mention, to avoid [multiple checking](https://github.com/jnicklas/carrierwave/issues/411) if it is needless in your case, you could make it like as:
+
+your_model.rb:
+
+```ruby
+attr_proccessor :is_thumbnable
+```
+
+your_uploader.rb:
 
 ```ruby
 def image?(new_file)
-  @is_image ||= new_file.content_type.include? 'image'
+  return model.is_thumbnable unless model.is_thumbnable.nil?
+  model.is_thumbnable = \
+    begin
+      #your condition goes here and it should return true or false, except nil
+    end
 end
 ```
 

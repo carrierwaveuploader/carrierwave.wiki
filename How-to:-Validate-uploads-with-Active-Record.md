@@ -12,7 +12,7 @@ mount_uploader :avatar, AvatarUploader, :on => :file_name
 validates_presence_of :avatar
 ```
 
-So, as you can see, we validate the presence of the uploaded file (not the underlying column on witch it's mounted). This works because the mounted uploader implements the "present?" method used by the validation API.
+So, as you can see, we validate the presence of the uploaded file (not the underlying column on which it's mounted). This works because the mounted uploader implements the "present?" method used by the validation API.
 
 CarrierWave also supplies additional validations, such as validating the integrity of an uploaded file and validating that the file was successfully processed:
 

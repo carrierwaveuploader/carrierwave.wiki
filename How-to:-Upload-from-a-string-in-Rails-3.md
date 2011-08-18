@@ -16,10 +16,10 @@ Quick and dirty solution:
 StringIO.class_eval { def original_filename; "stringiohaxx.png"; end }
 ```
 
-But, I'd much prefer not monkey patching the class in case another library is expecting it to behave as documented. To achieve this, I've most recently done something like the following in a config/initializers/dropbox.rb file.
+But, I'd much prefer not monkey patching the class in case another library is expecting it to behave as documented. To achieve this, I've most recently done something like the following in a config/initializers/stringiohax.rb file.
 
 ```ruby
-class DropboxStringIO < StringIO
+class AppSpecificStringIO < StringIO
   attr_accessor :filepath
 
   def initialize(*args)
@@ -41,7 +41,7 @@ class DropboxFile < ActiveRecord::Base
 
   def download(dropbox_session)
     file_as_string = dropbox_session.download(meta_path, :mode => :dropbox)
-    self.attachment = DropboxStringIO.new(meta_path, file_as_string)
+    self.attachment = AppSpecificStringIO.new(meta_path, file_as_string)
   end
 end
 ```

@@ -23,6 +23,7 @@ end
   * Optional: Add avatar validations
 
 This looks something like:
+
 ```ruby
 class User < ActiveRecord::Base
   mount_uploader :avatar, AvatarUploader

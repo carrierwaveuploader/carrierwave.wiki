@@ -40,8 +40,8 @@ class DropboxFile < ActiveRecord::Base
   mount_uploader :attachment, AttachmentUploader
 
   def download(dropbox_session)
-    file_as_string = dropbox_session.download(meta_path, :mode => :dropbox)
-    self.attachment = AppSpecificStringIO.new(meta_path, file_as_string)
+    file_as_string = dropbox_session.download(path)
+    self.attachment = AppSpecificStringIO.new(path, file_as_string)
   end
 end
 ```

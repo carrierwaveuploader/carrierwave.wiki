@@ -64,6 +64,7 @@ h4. How-tos
 [[How to: Use CarrierWave with Devise]]
 [[How to: Use Rackspace ServiceNet (snet) to transfer from CloudServer to CloudFiles]] 
 [[How to: Dynamically set storage type]]
+[[How to: Use Callbacks]]
 
 h4. Blog posts
 

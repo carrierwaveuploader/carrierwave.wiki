@@ -1,4 +1,4 @@
-# Callbacks 
+# How to: Use Callbacks
 
 Callbacks allow you to hook in your own code when a particular CarrierWave event occurs. 
 The following callbacks are available for use in CarrierWave:

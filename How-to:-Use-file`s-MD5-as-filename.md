@@ -1,6 +1,6 @@
 Inside your uploader class:
 
-`
+```
   def md5
     chunk = model.#your upload_field - need to make smarter...
     @md5 ||= Digest::MD5.hexdigest(chunk.read)
@@ -9,11 +9,10 @@ Inside your uploader class:
   def filename
     @name ||= "#{md5}#{File.extname(super)}" if super
   end
-
-`
+```
 Optionally, save the md5 in the DB too. Mongoid example:
 
-`
+```
 class Asset
   include Mongoid::Document
   ...
@@ -30,7 +29,6 @@ class Asset
       self.md5  = data.md5
     end
   end
-
-`
+```
 
 This is also good to ensure unique/remove duplicates.

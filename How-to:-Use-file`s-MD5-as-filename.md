@@ -18,7 +18,7 @@ class Asset
   ...
   field :md5
   mount_uploader :data, AssetUploader
-  validates :md5, :unique => true
+  validates_uniqueness_of :md5
 
   before_save :update_data_attributes
 

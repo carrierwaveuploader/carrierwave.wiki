@@ -45,3 +45,5 @@ class PhotoUploader < CarrierWave::Uploader::Base
   end
 end
 ```
+
+(Related: [[How to: Use a timestamp in file names]])

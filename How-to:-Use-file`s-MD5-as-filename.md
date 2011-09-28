@@ -31,4 +31,4 @@ class Asset
   end
 ```
 
-This is also good to ensure unique/remove duplicates.
+This is also good to ensure unique/remove duplicates. Just a note: Mongoid sets the slug in a before_save block, you might want to move it to validation to make this validation work.

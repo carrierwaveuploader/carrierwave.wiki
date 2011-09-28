@@ -47,6 +47,7 @@ h4. How-tos
 [[How to: Specify the image quality]]
 [[How to: Detect a new file in a mounted uploader]]
 [[How to: Create random and unique filenames for all versioned files]]
+[[How to: Use a timestamp in file names]]
 [[How to: Do conditional processing]]
 [[How to: Use test fixtures]]
 [[How to: Test Fog based uploaders]]

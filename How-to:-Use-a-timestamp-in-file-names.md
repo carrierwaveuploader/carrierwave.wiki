@@ -3,7 +3,12 @@ You can include a timestamp in filenames overriding the `filename` as you can re
 ```ruby
 class PhotoUploader < CarrierWave::Uploader::Base
   def filename
-     @name ||= "#{Time.now.to_i}-#{super}" if super.present?
+    @name ||= "#{timestamp}-#{super}.jpg" if original_filename.present? and super.present?
+  end
+
+  def timestamp
+    var = :"@#{mounted_as}_timestamp"
+    model.instance_variable_get(var) or model.instance_variable_set(var, Time.now.to_i)
   end
 end
 ```

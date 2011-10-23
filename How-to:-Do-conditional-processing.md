@@ -21,7 +21,7 @@ Just a mention, to avoid [multiple checking](https://github.com/jnicklas/carrier
 your_model.rb:
 
 ```ruby
-attr_proccessor :is_thumbnable
+attr_accessor :is_thumbnable
 ```
 
 your_uploader.rb:

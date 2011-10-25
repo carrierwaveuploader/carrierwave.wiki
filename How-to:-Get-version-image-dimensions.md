@@ -11,6 +11,6 @@ class LogoUploader < CarrierWave::Uploader::Base
   def get_version_dimensions
     width, height = `identify -format "%wx%h" #{file.path}`.split(/x/) 
   end
-# ...
+  # ...
 end
 ```

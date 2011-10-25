@@ -12,4 +12,4 @@ def get_version_dimensions(version)
   width, height = `identify -format "%wx%h" #{file.path}`.split(/x/) 
 end
 
-``
+```

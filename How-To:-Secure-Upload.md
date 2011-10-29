@@ -1,4 +1,4 @@
-Uploading files to their default directory in the Public folder can be dangerous if you're looking to restrict who can download the file. You will need to avoid uploading files to this Public directory at all cost. Instead, in the root of your folder, you can upload the file and it will by default not be accessible.
+Uploading files to their default directory in the Public folder can be dangerous if you're looking to restrict who can download the file. You will need to avoid uploading files to this Public directory at all cost. Instead, in the root of your folder, you can upload the file and it will by default not be accessible. We will be creating a `download` in the file controller. This way, you can use authorization (like cancan) to permit access to certain files using download.
 
 Change your document_uploader.rb (uploader file)
 

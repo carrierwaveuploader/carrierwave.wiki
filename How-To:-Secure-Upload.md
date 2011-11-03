@@ -6,10 +6,14 @@ Change your `document_uploader.rb` (uploader file)
 def store_dir
   "/PATH/RAILSAPPLICATION/uploads/#{model.id}"
 end
+
+def cache_dir
+  "/PATH/RAILSAPPLICATION/tmp/uploads/cache/#{model.id}"
+end
 ```
 
-Make sure that you have write access to this location.
-You can then upload your files like normal. However, when you go to recall the file, you will notice that the URL is the full path of that computer where the file is located. This just won't work! In this example, I am uploading a file to 
+Make sure that you have write access to those locations.
+You can then upload your files like normal. However, when you go to recall the file, you will notice that the URL is the full path of that computer where the file is located. This just won't work! In this example, I am uploading a file to
 
 `/uploads/fileid/filename.extension`
 

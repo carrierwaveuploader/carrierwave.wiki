@@ -27,16 +27,17 @@ h4. Example applications
 
 h4. Add-ons
 
-"carrierwave-datamapper: Datamapper support":https://github.com/jnicklas/carrierwave-datamapper
-"carrierwave-mongoid: Mongoid support":https://github.com/jnicklas/carrierwave-mongoid
-"carrierwave-sequel: Sequel support":https://github.com/jnicklas/carrierwave-sequel
-"carriercouch: CouchDB support":https://github.com/shenoudab/carriercouch
-"mm-carrierwave: Mongo Mapper support":http://rubygems.org/gems/mm-carrierwave
-"carrierwave_backgrounder: Delayed Job support":https://github.com/lardawge/carrierwave_backgrounder
-"carrierwave-orm-mongoo: Mongoo support":http://rubygems.org/gems/carrierwave-orm-mongoo
-"carrierwave-neo4j: Neo4j support":https://github.com/reu/carrierwave-neo4j
-"carrierwave-meta: File's metadata saving plugin for carrierwave":https://github.com/gzigzigzeo/carrierwave-meta
-"carrierwave_direct: Process your uploads in the background by uploading directly to S3":https://github.com/dwilkie/carrierwave_direct
+"carrierwave-datamapper":https://github.com/jnicklas/carrierwave-datamapper Datamapper support
+"carrierwave-mongoid":https://github.com/jnicklas/carrierwave-mongoid Mongoid and GridFS support
+"carrierwave-sequel":https://github.com/jnicklas/carrierwave-sequel Sequel support
+"carriercouch":https://github.com/shenoudab/carriercouch CouchDB support
+"mm-carrierwave":http://rubygems.org/gems/mm-carrierwave Mongo Mapper support
+"carrierwave_backgrounder":https://github.com/lardawge/carrierwave_backgrounder Delayed Job support
+"carrierwave-orm-mongoo":http://rubygems.org/gems/carrierwave-orm-mongoo Mongoo support
+"carrierwave-neo4j":https://github.com/reu/carrierwave-neo4j Neo4j support
+"carrierwave-meta":https://github.com/gzigzigzeo/carrierwave-meta File's metadata saving plugin for carrierwave
+"carrierwave_direct":https://github.com/dwilkie/carrierwave_direct Process your uploads in the background by uploading directly to S3
+"carrierwave-upyun":https://github.com/nowa/carrierwave-upyun Yupoo "UpYun":http://www.upyun.com storage for CarrierWave
 
 h4. How-tos
 [[How to: Secure Upload]]

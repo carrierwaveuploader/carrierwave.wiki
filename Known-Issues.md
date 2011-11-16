@@ -21,3 +21,27 @@ brew remove imagemagick
 brew --cache imagemagick
 brew install -f imagemagick --disable-openmp
 ```
+
+#### ActiveRecord callback ordering
+
+```ruby
+# If we have this model
+class MyModel < ActiveRecord::Base
+  mount_uploader :bam, BamUploader
+  ...
+  before_save :set_bam
+  ...
+  def set_bam
+    self.bam = File.open("bam") if need_to_set_bam?
+  end
+end
+
+# Then play
+m = MyModel.new
+m.save
+
+# Result
+m.bam # => nil
+```
+
+Looks like CarrierWave is doing its magic on before_save and our callback is executed after CarrierWave's. So if we do our business on after_validation, then all is happy.

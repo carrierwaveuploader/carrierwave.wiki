@@ -32,7 +32,7 @@ class MyModel < ActiveRecord::Base
   before_save :set_bam
   ...
   def set_bam
-    self.bam = File.open("bam") if need_to_set_bam?
+    self.bam = File.open("bam")
   end
 end
 

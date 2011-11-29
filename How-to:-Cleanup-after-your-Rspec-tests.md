@@ -29,3 +29,34 @@ class MyUploader < CarrierWave::Uploader::Base
   end
 end
 ```
+
+if you wanna separate uploader folders with only test environment, you can override uploader methods (:cache_dir, :store_dir). As a exmaple, you see following:
+
+```ruby
+# spec_helper.rb
+RSpec.configure do |config|
+  # ...
+
+  config.after(:all) do
+    if Rails.env.test? 
+      FileUtils.rm_rf(Dir["#{Rails.root}/spec/support/uploads"])
+    end 
+  end 
+end
+# put logic in this file or initalizer/carrierwave.rb
+if defined?(CarrierWave)
+  CarrierWave::Uploader::Base.descendants.each do |klass|
+    next if klass.anonymous?
+    klass.class_eval do
+      def cache_dir
+        "#{Rails.root}/spec/support/uploads/tmp"
+      end 
+               
+      def store_dir
+        "#{Rails.root}/spec/support/uploads/#{model.class.to_s.underscore}/#{mounted_as}/#{model.id}"
+      end 
+    end 
+  end 
+end
+```
+https://gist.github.com/1382625

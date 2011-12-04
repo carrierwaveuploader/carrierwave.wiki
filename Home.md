@@ -88,3 +88,4 @@ h4. Blog posts
 "Recreating a single version of an uploaded file":http://sleeplesscoding.blogspot.com/2011/09/recreate-single-version-of.html
 "Video Encoding with Uploadify, CarrierWave and Zencoder":http://www.nickdesteffen.com/blog/video-encoding-with-uploadify-carrierwave-and-zencoder
 "Directory partitioning in Carrierwave":http://trackingrails.com/posts/directory-partitioning-in-carrierwave
+"Video encoding processor for CarrierWave":http://trackingrails.com/posts/video-encoding-processor-for-carrierwave

@@ -22,6 +22,8 @@ class PhotoUploader < CarrierWave::Uploader::Base
 end
 ```
 
+**Note**: if you do ```recreate_versions!``` this method will encode the filename of the previously encoded name, which will result in a new name
+
 # Random filenames
 
 The following will generate [hexadecimal](http://en.wikipedia.org/wiki/Hexadecimal) filenames in the following format:

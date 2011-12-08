@@ -30,7 +30,7 @@ class MyUploader < CarrierWave::Uploader::Base
 end
 ```
 
-if you wanna separate uploader folders with only test environment, you can override uploader methods (:cache_dir, :store_dir). As a exmaple, you see following:
+if you wanna separate uploader folders with only test environment, you can override uploader methods (:cache_dir, :store_dir). As a example, you see following:
 
 ```ruby
 # spec_helper.rb
@@ -43,7 +43,7 @@ RSpec.configure do |config|
     end 
   end 
 end
-# put logic in this file or initalizer/carrierwave.rb
+# put logic in this file or initializer/carrierwave.rb
 if defined?(CarrierWave)
   CarrierWave::Uploader::Base.descendants.each do |klass|
     next if klass.anonymous?

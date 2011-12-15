@@ -9,7 +9,7 @@ class FileUploader < CarrierWave::Uploader::Base
   before :store, :remember_cache_id
   after :store, :delete_tmp_dir
 
-  # store! nil's the cache_id after it finishes so we need to remember it for deletition
+  # store! nil's the cache_id after it finishes so we need to remember it for deletion
   def remember_cache_id(new_file)
     @cache_id_was = cache_id
   end
@@ -33,7 +33,7 @@ This method breaks uploaders that have more than one version defined. Your first
 
 #### Garbage rack upload files in tmp dir
 
-If your /tmp dir gets full of rack tmp uplod garbage, you can delete these in a callback like so:
+If your /tmp dir gets full of rack tmp upload garbage, you can delete these in a callback like so:
 
 ```ruby
 class FileUploader < CarrierWave::Uploader::Base

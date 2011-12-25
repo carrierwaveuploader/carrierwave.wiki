@@ -12,6 +12,10 @@ See [[issue 337|https://github.com/jnicklas/carrierwave/issues/337]] for details
 
 If you get an error such as "Attachment failed to be processed" ensure that you have installed the relevant image manipulation library before installing the associated gem.
 
+#### Cannot convert multipage PDFs to JPG with RMagick
+
+See [[issue 517|https://github.com/jnicklas/carrierwave/issues/517]] for details. 
+
 #### Ruby 1.9 & ImageMagick
 
 Read this [Stack Overflow page](http://stackoverflow.com/questions/2838307/why-is-this-rmagick-call-generating-a-segmentation-fault) and try uninstalling any prexisting installations and deleting your cache.

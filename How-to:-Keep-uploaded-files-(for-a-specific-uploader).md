@@ -1,4 +1,4 @@
-To keep all uploaded files around use an initializer like this:
+To keep all uploaded files use an initializer like this:
 
 ```ruby
 CarrierWave.configure do |config|

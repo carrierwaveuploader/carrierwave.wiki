@@ -68,6 +68,7 @@ h4. How-tos
 [[How to: Dynamically set storage type]]
 [[How to: Use Callbacks]]
 [[How to: Get version image dimensions]]
+[[How to: Keep uploaded files around (for a specific uploader)]]
 
 h4. Blog posts
 

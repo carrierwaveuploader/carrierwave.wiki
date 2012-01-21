@@ -14,7 +14,7 @@ gem 'carrierwave', :require => %w(carrierwave carrierwave/orm/activerecord)
 
 Your uploaders will be automatically required if you put them in the `lib/` folder.
 
-Lastly, CarrierWave.root never gets set during the Padrino boot sequence, so you may see errors like this when using CarrierWave with Padrino:
+In versions of CarrierWave prior to 0.5.8, CarrierWave.root never gets set during the Padrino boot sequence, so you may see errors like this when using CarrierWave with Padrino:
 
  `TypeError: can't convert nil into String`
 
@@ -24,5 +24,6 @@ To avoid this, put the following code into your config/boot.rb file's Padrino.af
   CarrierWave.root = File.join(Padrino.root, "public")
 ```
 
+This has been fixed in trunk, but it's worth knowing about if you're running across this in an earlier version. 
 
 

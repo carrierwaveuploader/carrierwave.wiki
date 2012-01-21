@@ -1,0 +1,28 @@
+There are a few interesting things about using CarrierWave with Padrino which you'll need to know in order to get them to work together seamlessly. 
+
+First, you can require CarrierWave like this in your Padrino application's gem file:
+
+```ruby
+gem 'carrierwave', :require => 'carrierwave'
+```
+
+If you want to require a specific ORM to work with CarrierWave, you can put that in the Gemfile too:
+
+```ruby
+gem 'carrierwave', :require => %w(carrierwave carrierwave/orm/activerecord)
+```
+
+Your uploaders will be automatically required if you put them in the `lib/` folder.
+
+Lastly, CarrierWave.root never gets set during the Padrino boot sequence, so you may see errors like this when using CarrierWave with Padrino:
+
+ `TypeError: can't convert nil into String`
+
+To avoid this, put the following code into your config/boot.rb file's Padrino.after_load callback:
+
+```ruby
+  CarrierWave.root = File.join(Padrino.root, "public")
+```
+
+
+

@@ -69,6 +69,7 @@ h4. How-tos
 [[How to: Use Callbacks]]
 [[How to: Get version image dimensions]]
 [[How to: Keep uploaded files (for a specific uploader)]]
+[[How to: Make CarrierWave work with Padrino]]
 
 h4. Blog posts
 

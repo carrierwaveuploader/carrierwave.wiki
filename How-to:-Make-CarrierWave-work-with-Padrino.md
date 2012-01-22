@@ -18,7 +18,7 @@ In versions of CarrierWave prior to 0.5.8, CarrierWave.root never gets set durin
 
  `TypeError: can't convert nil into String`
 
-To avoid this, put the following code into your config/boot.rb file's Padrino.after_load callback:
+To avoid this, put the following code into your config/boot.rb file (or app/app.rb file):
 
 ```ruby
   CarrierWave.root = File.join(Padrino.root, "public")

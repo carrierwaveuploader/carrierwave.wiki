@@ -4,10 +4,6 @@ This is a list of known issues in CarrierWave. If you have the time and ability 
 
 As discussed in [[issue 249|https://github.com/jnicklas/carrierwave/issues/249]] and elsewhere, you may encounter problems when not using the _mount_on_ option in a mounted uploader. Due to bug/feature/unexpected behavior in ActiveRecord, when loading records from database using associations it might happen that ActiveRecord tries to assign String value to uploader column. If this happens you need to rename database column (for example use _file_identifier_ instead of _file_) and specify new name as _mount_on_ option when mounting uploader.
 
-#### The output of to_xml doesn't match the output of to_json
-
-See [[issue 337|https://github.com/jnicklas/carrierwave/issues/337]] for details.
-
 #### Install image manipulation libraries first, and then install their associated gems
 
 If you get an error such as "Attachment failed to be processed" ensure that you have installed the relevant image manipulation library before installing the associated gem.

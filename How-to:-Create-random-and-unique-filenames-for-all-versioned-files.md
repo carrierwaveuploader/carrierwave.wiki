@@ -48,4 +48,16 @@ class PhotoUploader < CarrierWave::Uploader::Base
 end
 ```
 
+## Note
+
+If you're using the methods described above, it might be a good idea to store tokens in a database column:
+
+```ruby
+  def secure_token(length = 16)
+    model.image_secure_token ||= SecureRandom.hex(length / 2)
+  end
+```
+
+Instance variables won't be persisted which means that if you're somehow manipulating existing images (e.g. cropping), they will be created under different filenames and not assigned to the model properly.
+
 (Related: [[How to: Use a timestamp in file names]])

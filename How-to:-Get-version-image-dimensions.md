@@ -16,3 +16,23 @@ class LogoUploader < CarrierWave::Uploader::Base
   # ...
 end
 ```
+
+If you have enabled RMagick, there's a more direct way to obtain the dimensions (without using the external "identify" program), as well as storing them in your model. As [found on this page](http://code.dblock.org/carrierwave-saving-best-image-geometry) via [Stack Overflow](http://stackoverflow.com/questions/8584365/retrieving-image-height-with-carrierwave):
+
+```ruby
+class ImageUploader < CarrierWave::Uploader::Base
+  include CarrierWave::RMagick
+  # ...
+  process :store_geometry
+  def store_geometry
+    if @file
+      img = ::Magick::Image::read(@file.file).first
+      if model
+        model.width = img.columns
+        model.height = img.rows
+      end
+    end
+  end
+  # ...
+end
+```

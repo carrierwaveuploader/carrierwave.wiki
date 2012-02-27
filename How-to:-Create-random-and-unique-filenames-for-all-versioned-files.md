@@ -22,7 +22,24 @@ class PhotoUploader < CarrierWave::Uploader::Base
 end
 ```
 
-**Note**: if you do ```recreate_versions!``` this method will encode the filename of the previously encoded name, which will result in a new name
+## Note
+
+if you do ```recreate_versions!``` this method will encode the filename of the previously encoded name, which will result in a new name. 
+If you want to keep the previously encoded name, there is a workaround:
+
+```ruby
+class AvatarUploader < CarrierWave::Uploader::Base
+  def filename
+    if original_filename
+      if model && model.read_attribute(:avatar).present?
+        model.read_attribute(:avatar)
+      else
+        # new filename
+      end
+    end
+  end
+end
+```
 
 # Random filenames
 

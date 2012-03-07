@@ -38,6 +38,7 @@ h4. Add-ons
 "carrierwave-meta":https://github.com/gzigzigzeo/carrierwave-meta File's metadata saving plugin for carrierwave
 "carrierwave_direct":https://github.com/dwilkie/carrierwave_direct Process your uploads in the background by uploading directly to S3
 "carrierwave-upyun":https://github.com/nowa/carrierwave-upyun Yupoo "UpYun":http://www.upyun.com storage for CarrierWave
+"carrierwave-riak":https://github.com/motske/carrierwave-riak Riak Support
 
 h4. How-tos
 [[How to: Secure Upload]]

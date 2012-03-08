@@ -1,5 +1,7 @@
 Both of the methods below are available from Ruby 1.8.7 onwards.
 
+> NOTE! `SecureRandom.uuid` is used just as an example. You should definitively use a truly unique id generator (not a random one) or have a uniqueness constraint in DB and retry a unique find.
+
 # Unique filenames
 
 The following will generate [UUID](http://en.wikipedia.org/wiki/Universally_unique_identifier) filenames in the following format:

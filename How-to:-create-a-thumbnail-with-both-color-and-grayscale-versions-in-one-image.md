@@ -1,4 +1,4 @@
-If you need both grayscale & color versions of an image (for CSS transitions or other tricks), you can put them in one file to save on browser requests. The following method is probably not the most optimal method out there, but it does the job.
+If you need both grayscale & color versions of an image (for CSS transitions or other tricks), you can put them in one file to save on browser requests. The following is probably not the most optimal method out there, but it does the job.
 
 ```ruby
 class ThumbnailUploader < CarrierWave::Uploader::Base

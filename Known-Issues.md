@@ -49,4 +49,4 @@ CarrierWave is doing part of its magic on before_save and our callback is execut
 #### Fog and Dots in Bucket Names
 
 To avoid having issues with SSL certificate errors when trying to display images on a webpage, do not use dots in bucket names. An example of a bad bucket name would be "my.s3.bucket", which would result in a url like "https://my.s3.bucket.s3-website-us-east-1.amazonaws.com".  This address would result in an invalid certificate error because Amazon's certificate is only valid for *.s3-website-us-east-1.amazonaws.com. So any bucket name with extra dots will not be valid. 
-See issue [Issue 531](https://github.com/jnicklas/carrierwave/issues/531) for my details.
+See issue [Issue 531](https://github.com/jnicklas/carrierwave/issues/531) for more details.

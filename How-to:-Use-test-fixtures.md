@@ -23,3 +23,13 @@ end
 ```
 
 AFAICT the curly braces are required to make FactoryGirl attach it lazily, i.e. whenever the factory is built.
+
+Attaching a file to a Fabrication object has to be done in an after_create block.
+
+```ruby
+# Fabrication example
+Fabricator(:brand) do
+  name "My Brand"
+  description "Foo"
+  after_create { |brand| brand.file = File.open(File.join(Rails.root,'spec','support','brands','logos','logo_image.jpg')) } # has to exist
+end

@@ -74,6 +74,7 @@ h4. How-tos
 [[How to: Make CarrierWave work with Padrino]]
 [[How to: Create a thumbnail with both color and grayscale versions in one image ]]
 [[How to: Store private/public uploads in different Cloud Files Containers with Fog]]
+[[How to: Recreate and reprocess your files stored on fog]]
 
 h4. Blog posts
 

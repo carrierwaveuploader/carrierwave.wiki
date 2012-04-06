@@ -75,6 +75,7 @@ h4. How-tos
 [[How to: Create a thumbnail with both color and grayscale versions in one image ]]
 [[How to: Store private/public uploads in different Cloud Files Containers with Fog]]
 [[How to: Recreate and reprocess your files stored on fog]]
+[[How to: Migrate from paperclip to carrierwave (example thor task)]]
 
 h4. Blog posts
 

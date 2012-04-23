@@ -3,7 +3,7 @@ I was finding it hard to figure out how to migrate from one model to another.  M
 ```ruby
 # Foo Model
 class Foo < ActiveRecord::Base
-  # has image column "test.jpg" and moving to Bar model
+  # has image column "test.jpg" and moving to Photo model
 end
 
 #Photo Model

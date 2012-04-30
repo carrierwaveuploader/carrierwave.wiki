@@ -19,7 +19,7 @@ If you'll use `content_type` method make sure to include the `MimeTypes` module:
 class AttachmentUploader < CarrierWave::Uploader::Base
   include CarrierWave::MimeTypes
 
-  # Call method from MimeTypes
+  # Call method
   process :set_content_type
 end
 ```

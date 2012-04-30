@@ -8,9 +8,19 @@ version :thumb, :if => :image? do
 end
 
 protected
+  def image?(new_file)
+    new_file.content_type.include? 'image'
+  end
+```
 
-def image?(new_file)
-  new_file.content_type.include? 'image'
+If you'll use `content_type` method make sure to include the `MimeTypes` module:
+
+```ruby
+class AttachmentUploader < CarrierWave::Uploader::Base
+  include CarrierWave::MimeTypes
+
+  # Call method from MimeTypes
+  process :set_content_type
 end
 ```
 
@@ -33,5 +43,4 @@ def image?(new_file)
     end
 end
 ```
-
 

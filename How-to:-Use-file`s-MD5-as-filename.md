@@ -1,6 +1,6 @@
 Inside your uploader class:
 
-```
+```ruby
   def md5
     chunk = model.#your upload_field - need to make smarter...
     @md5 ||= Digest::MD5.hexdigest(chunk.read)
@@ -12,7 +12,7 @@ Inside your uploader class:
 ```
 Optionally, save the md5 in the DB too. Mongoid example:
 
-```
+```ruby
 class Asset
   include Mongoid::Document
   ...

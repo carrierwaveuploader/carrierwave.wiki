@@ -40,6 +40,7 @@ h4. Add-ons
 "carrierwave-upyun":https://github.com/nowa/carrierwave-upyun Yupoo "UpYun":http://www.upyun.com storage for CarrierWave
 "carrierwave-aliyun":https://github.com/huacnlee/carrierwave-aliyun Aliyun OSS storage for  CarrierWave
 "carrierwave-riak":https://github.com/motske/carrierwave-riak Riak Support
+"carrierwave-processing":https://github.com/fxposter/carrierwave-processing Additional processing support for MiniMagick and RMagick
 
 h4. How-tos
 [[How to: Secure Upload]]

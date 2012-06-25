@@ -1,4 +1,9 @@
-If you need both grayscale & color versions of an image (for CSS transitions or other tricks), you can put them in one file to save on browser requests. The following is probably not the most optimal method out there, but it does the job.
+If you need both grayscale & color versions of an image (for CSS transitions or other tricks), you can put them in one file to save on browser requests. 
+
+The result will look something like this:
+
+![Result](http://f.cl.ly/items/032H3k0F0s1j0R3k0K1c/thumb.jpg)
+
 
 ```ruby
 class ThumbnailUploader < CarrierWave::Uploader::Base
@@ -41,7 +46,27 @@ class ThumbnailUploader < CarrierWave::Uploader::Base
   end
 end
 ```
+Using RMagick you can use this bit of code:
 
-The result will look something like this:
-
-![Result](http://f.cl.ly/items/032H3k0F0s1j0R3k0K1c/thumb.jpg)
+```ruby
+class AvatarUploader < CarrierWave::Uploader::Base
+  include CarrierWave::RMagick
+  
+  version :small do
+    process :resize_to_fill => [50, 50]
+    version :sprite do
+      process :make_sprite
+    end
+  end
+  
+  # Combine images to a sprite
+  def make_sprite
+    manipulate! do |img|
+      list = Magick::ImageList.new
+      list << img
+      list << img.quantize(256, Magick::GRAYColorspace)
+      img = list.append(true)
+    end
+  end
+end
+```

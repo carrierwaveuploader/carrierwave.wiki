@@ -4,7 +4,7 @@ If you have problems with a model with accept_nested_attributes_for, you should 
 class Plant < ActiveRecord::Base
   # validations, associations and so on...
   has_many :photos
-  accept_nested_attributes_for :photo, \
+  accepts_nested_attributes_for :photo, \
   :reject_if => proc {|attributes| attributes['filename'].blank? \
   && attributes['filename_cache'].blank?}
 end

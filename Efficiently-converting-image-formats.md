@@ -90,6 +90,9 @@ This code will strip all profiles except 'xmp' then add the 'sRGB.icc' profile.
         c.profile     "path/to/color_profiles/sRGB_v4_ICC_preference_displayclass.icc"
 ```
 
+* Full list of `mogrify` arguments - http://www.imagemagick.org/www/command-line-options.html
+* Notes on geometry which is used by many of the commands - http://www.imagemagick.org/www/command-line-processing.html#geometry
+
 ## Full example
 ```ruby
 class PhotoUploader < CarrierWave::Uploader::Base

@@ -78,6 +78,7 @@ h4. How-tos
 [[How to: Recreate and reprocess your files stored on fog]]
 [[How to: Migrate from paperclip to carrierwave (example thor task)]]
 [[How to: Making uploads work across form redisplays with accept_nested_attributes_for]]
+[[How to: Efficiently converting image formats]]
 
 h4. Blog posts
 

@@ -35,7 +35,9 @@ class ScreenshotUploader < CarrierWave::Uploader::Base
   storage :fog 
 
   # Configure uploads to be stored in a public Cloud Files container
-  fog_directory = 'my_public_container'
+  def fog_directory
+    'my_public_container'
+  end
 
   # Configure uploads to be delivered over Rackspace CDN
   fog_host = "c000000.cdn.rackspacecloud.com"

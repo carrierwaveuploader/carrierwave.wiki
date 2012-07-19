@@ -102,3 +102,4 @@ h4. Blog posts
 "Video encoding processor for CarrierWave":http://trackingrails.com/posts/video-encoding-processor-for-carrierwave
 "Multiply files upload with nested_attributes _Step-by-step tutorial_":https://github.com/itsNikolay/carrierwave_multiply_files_upload
 "Getting image data from a CarrierWave Uploader into RMagick, without @manipulate!@":http://pivotallabs.com/users/mrushakoff/blog/articles/2105-getting-image-data-from-a-carrierwave-uploader-into-rmagick
+"Processing images with CarrierWave":http://rubysource.com/processing-images-with-carrierwave/

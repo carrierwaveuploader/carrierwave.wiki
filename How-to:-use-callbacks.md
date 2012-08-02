@@ -1,7 +1,7 @@
 # How to: Use Callbacks
 
 Callbacks allow you to hook in your own code when a particular CarrierWave event occurs. 
-The following callbacks are available for use in CarrierWave:
+The following callbacks are available for use in CarrierWave uploaders:
 
 * :cache 
 * :retrieve_from_cache
@@ -12,10 +12,13 @@ The following callbacks are available for use in CarrierWave:
 ## Example
 
 ```ruby
-after :cache, :unlink_original
+class MyUploader < CarrierWave::Uploader::Base
+  #....
+  after :cache, :unlink_original
 
-def unlink_original(file)
-  return unless delete_original_file
-  file.delete if version_name.blank?
+  def unlink_original(file)
+    return unless delete_original_file
+    file.delete if version_name.blank?
+  end
 end
 ```

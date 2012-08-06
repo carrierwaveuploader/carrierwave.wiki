@@ -52,7 +52,13 @@ Assuming you have generated custom Devise views in the standard location, and th
 
 In Haml, this looks something like this: 
 
-`haml = form_for(resource, :as => resource_name, :url => registration_path(resource_name), :html => {:multipart => true}) do |f| -# ...other form fields f.label :avatar f.file_field :avatar f.hidden_field :avatar_cache`
+```haml
+= form_for(resource, :as => resource_name, :url => registration_path(resource_name), :html => {:multipart => true}) do |f| 
+  - # ...other form fields 
+  = f.label :avatar 
+    = f.file_field :avatar 
+    = f.hidden_field :avatar_cache
+```
 
 ## 4) Add avatar display and upload to the edit form (optional)
 Assuming you have generated custom Devise views in the standard location, and that you are using Haml, this file is something like `app/views/devise/registrations/edit.html.haml`. You need to:
@@ -65,4 +71,12 @@ Assuming you have generated custom Devise views in the standard location, and th
 
 In Haml, this looks something like this: 
 
-`haml = form_for(resource, :as => resource_name, :url => registration_path(resource_name), :html => {:method => :put, :multipart => true}) do |f| -# ...other form fields... = image_tag(current_user.avatar.url) if current_user.avatar.url.present? = f.file_field :avatar %br = f.check_box :remove_avatar = f.label :remove_avatar = f.hidden_field :avatar_cache`
+```haml
+= form_for(resource, :as => resource_name, :url => registration_path(resource_name), :html => {:method => :put, :multipart => true}) do |f| 
+  - # ...other form fields... 
+  = image_tag(current_user.avatar.url) if current_user.avatar.url.present? 
+  = f.file_field :avatar  
+  = f.check_box :remove_avatar 
+  = f.label :remove_avatar 
+  = f.hidden_field :avatar_cache
+```

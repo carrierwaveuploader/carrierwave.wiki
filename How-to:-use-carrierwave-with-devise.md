@@ -55,7 +55,7 @@ In Haml, this looks something like this:
 ```haml
 = form_for(resource, :as => resource_name, :url => registration_path(resource_name), :html => {:multipart => true}) do |f| 
   - # ...other form fields 
-  = f.label :avatar 
+  = f.label :avatar do
     = f.file_field :avatar 
     = f.hidden_field :avatar_cache
 ```
@@ -74,9 +74,10 @@ In Haml, this looks something like this:
 ```haml
 = form_for(resource, :as => resource_name, :url => registration_path(resource_name), :html => {:method => :put, :multipart => true}) do |f| 
   - # ...other form fields... 
-  = image_tag(current_user.avatar.url) if current_user.avatar.url.present? 
+  - if current_user.avatar.url.present?
+    = image_tag(current_user.avatar.url) 
+    = f.label :remove_avatar do
+      = f.check_box :remove_avatar 
   = f.file_field :avatar  
-  = f.check_box :remove_avatar 
-  = f.label :remove_avatar 
   = f.hidden_field :avatar_cache
 ```

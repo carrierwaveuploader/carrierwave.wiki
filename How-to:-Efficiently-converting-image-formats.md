@@ -1,6 +1,6 @@
-When uploading images, adding more that 1 process to a version can cause RMagick or MimiMagick to run multiple commands.  This leads to slower processing times and increased file sizes.
+When uploading images, adding more that 1 process to a version can cause RMagick or MiniMagick to run multiple commands. This leads to slower processing times and increased file sizes.
 
-MimiMagick has a solution for this.
+MiniMagick has a solution for this.
 
 https://github.com/probablycorey/mini_magick/blob/master/lib/mini_magick.rb#L346
 ```ruby

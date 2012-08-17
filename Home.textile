@@ -24,6 +24,7 @@ h4. Example applications
 
 "Rails 2.3.5 example by jnicklas":http://github.com/jnicklas/carrierwave-example-app
 "Carrierwave, DataMapper, & Sinatra starring in 'Imagine the Possibilities' by foysavas":https://gist.github.com/804502
+"Multiple file uploads with Ajax, Carrierwave, & Mongoid":https://github.com/huobazi/ajax-upload-with-carrierwave-mongoid
 
 h4. Add-ons
 
@@ -41,6 +42,7 @@ h4. Add-ons
 "carrierwave-aliyun":https://github.com/huacnlee/carrierwave-aliyun Aliyun OSS storage for  CarrierWave
 "carrierwave-riak":https://github.com/motske/carrierwave-riak Riak Support
 "carrierwave-processing":https://github.com/fxposter/carrierwave-processing Additional processing support for MiniMagick and RMagick
+"carriereave-qiniu":https://github.com/huobazi/carrierwave-qiniu "Qiniu":http://www.qiniutek.com/ storage support for CarrierWave
 
 h4. How-tos
 [[How to: Secure Upload]]

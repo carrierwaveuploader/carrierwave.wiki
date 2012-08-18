@@ -43,6 +43,7 @@ h4. Add-ons
 "carrierwave-riak":https://github.com/motske/carrierwave-riak Riak Support
 "carrierwave-processing":https://github.com/fxposter/carrierwave-processing Additional processing support for MiniMagick and RMagick
 "carrierwave-qiniu":https://github.com/huobazi/carrierwave-qiniu "Qiniu":http://www.qiniutek.com/ storage support for CarrierWave
+"carrierwave-ftp":https://github.com/luan/carrierwave-ftp FTP storage support
 
 h4. How-tos
 [[How to: Secure Upload]]

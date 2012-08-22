@@ -28,6 +28,7 @@ h4. Example applications
 
 h4. Add-ons
 
+"carrierwave-imagesorcery":https://github.com/WaYdotNET/carrierwave-imagesorcery ImageSorcery support
 "carrierwave-datamapper":https://github.com/jnicklas/carrierwave-datamapper Datamapper support
 "carrierwave-mongoid":https://github.com/jnicklas/carrierwave-mongoid Mongoid and GridFS support
 "carrierwave-sequel":https://github.com/jnicklas/carrierwave-sequel Sequel support

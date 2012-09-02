@@ -43,7 +43,7 @@ h4. Add-ons
 "carrierwave-aliyun":https://github.com/huacnlee/carrierwave-aliyun Aliyun OSS storage for  CarrierWave
 "carrierwave-riak":https://github.com/motske/carrierwave-riak Riak Support
 "carrierwave-processing":https://github.com/fxposter/carrierwave-processing Additional processing support for MiniMagick and RMagick
-"carrierwave-vips":https://github.com/eltiare/carrierwave-vips. Support of VIPS image processing library, fast and resource efficient alternative to RMagick.
+"carrierwave-vips":https://github.com/eltiare/carrierwave-vips Support for the VIPS image processing library, a fast and resource-efficient alternative to RMagick
 "carrierwave-qiniu":https://github.com/huobazi/carrierwave-qiniu "Qiniu":http://www.qiniutek.com/ storage support for CarrierWave
 "carrierwave-ftp":https://github.com/luan/carrierwave-ftp FTP storage support
 

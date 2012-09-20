@@ -34,7 +34,7 @@ h4. Add-ons
 "carrierwave-sequel":https://github.com/jnicklas/carrierwave-sequel Sequel support
 "carriercouch":https://github.com/shenoudab/carriercouch CouchDB support
 "mm-carrierwave":http://rubygems.org/gems/mm-carrierwave Mongo Mapper support
-"carrierwave_backgrounder":https://github.com/lardawge/carrierwave_backgrounder Delayed Job support
+"carrierwave_backgrounder":https://github.com/lardawge/carrierwave_backgrounder Background processing support with Delayed Job, Resque, GirlFriday, Qu or Sidekiq
 "carrierwave-orm-mongoo":http://rubygems.org/gems/carrierwave-orm-mongoo Mongoo support
 "carrierwave-neo4j":https://github.com/reu/carrierwave-neo4j Neo4j support
 "carrierwave-meta":https://github.com/gzigzigzeo/carrierwave-meta File's metadata saving plugin for carrierwave

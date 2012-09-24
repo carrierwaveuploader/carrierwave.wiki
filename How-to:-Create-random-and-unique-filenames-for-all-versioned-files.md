@@ -13,7 +13,7 @@ The following will generate [UUID](http://en.wikipedia.org/wiki/Universally_uniq
 ```ruby
 class PhotoUploader < CarrierWave::Uploader::Base
   def filename
-     @name ||= "#{secure_token}.#{file.extension}" if original_filename.present?
+     @filename ||= "#{secure_token}.#{file.extension}" if original_filename.present?
   end
 
   protected

@@ -12,6 +12,6 @@ class AvatarUploader < CarrierWave::Uploader::Base
     end
   end
 
-   storage set_storage
+  storage set_storage
 end
 ```

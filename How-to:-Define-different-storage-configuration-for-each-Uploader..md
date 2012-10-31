@@ -1,4 +1,4 @@
-It happens that an application needs to store uploaded files with carrierwave into two different storage repositories. This means the configuration needs to be done on a per uploader level dynamically instead of defining a single global configuration. The current code fragment defines an uploader with a global configuration override on the uploader level:
+It happens when an application needs to store uploaded files with carrierwave into two different storage repositories. This means the configuration needs to be done on a per uploader level dynamically instead of defining a single global configuration. The current code fragment defines an uploader with a global configuration override on the uploader level:
 
 ```ruby
 class AvatarUploader < CarrierWave::Uploader::Base

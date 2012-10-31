@@ -85,6 +85,7 @@ h4. How-tos
 [[How to: Migrate from paperclip to carrierwave (example thor task)]]
 [[How to: Making uploads work across form redisplays with accept_nested_attributes_for]]
 [[How to: Efficiently converting image formats]]
+[[How to: Define configuration settings per uploader]]
 
 h4. Blog posts
 

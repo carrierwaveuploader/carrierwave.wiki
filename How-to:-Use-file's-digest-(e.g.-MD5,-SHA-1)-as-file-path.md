@@ -43,7 +43,7 @@ class Avatar < ActiveRecord::Base
         image.file.present? &&
         image.file.respond_to?(:path) &&
         File.exists?(image.file.path)
-      digest_for(image.file.path)
+      DigestGenerator. digest_for_file_at(image.file.path)
     else # Reading image
       self[:digest]
     end
@@ -56,21 +56,29 @@ class Avatar < ActiveRecord::Base
   def update_digest
     self.digest = digest if image_changed?
   end
-
-  # REVIEW extract this into a module
-  # Create a hash based on file content
-  # I hope it is not too slow
-  # === Returns
-  #
-  # hash from file content, or empty string when there is no file
-  # (unlikely since this is called from a callback, means there is a file)
-  def digest_for(file_path)
-    # current_path is a path for cache with timestamp in the name, and won't change
-    digest = Digest::SHA1.new
-
-    result = digest.file(file_path).hexdigest
-    @hash ||= result
-  end
+end
 ```
 
-P.S. I know I should extract the `digest_for` method, I will update later
+`digest_generator.rb`:
+```ruby
+require 'digest'
+
+module DigestGenerator
+  ##
+  # Create a hash based on the file content at +file_path+
+  # I hope it is not too slow
+  #
+  # === Params
+  # +file_path+: the path for file, assumed exists
+  # +digest_klass+: Optional, the digest class your want to use
+  #
+  # === Returns
+  #
+  # digest from file content
+  def self.digest_for_file_at(file_path, digest_klass=Digest::SHA1)
+    digest = digest_klass.new
+
+    digest.file(file_path).hexdigest
+  end
+end
+```

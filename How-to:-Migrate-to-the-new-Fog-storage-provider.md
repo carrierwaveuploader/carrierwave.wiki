@@ -53,10 +53,10 @@ CarrierWave.configure do |config|
   config.fog_credentials = {
       :provider => 'AWS'
   }
-  config.fog_directory = "name_of_bucket" # required
-  config.fog_host       = 'https://assets.example.com'            # optional, defaults to nil
+  config.fog_directory  = "name_of_bucket" # required
   config.fog_public     = false                                   # optional, defaults to true
   config.fog_attributes = {'Cache-Control'=>'max-age=315576000'}  # optional, defaults to {}
+  config.asset_host      = 'https://assets.example.com'            # optional, defaults to nil
 end
 ```
 
@@ -85,7 +85,7 @@ CarrierWave.configure do |config|
     :rackspace_api_key  => 'yyyyyyyyy'
   }
   config.fog_directory = 'name_of_container'
-  config.fog_host = "c000000.cdn.rackspacecloud.com"
+  config.asset_host    = "c000000.cdn.rackspacecloud.com"
 end
 
 class AvatarUploader < CarrierWave::Uploader::Base
@@ -109,7 +109,7 @@ CarrierWave.configure do |config|
       :provider => 'Rackspace'
   }
   config.fog_directory = "name_of_container" # required
-config.fog_host = "c000000.cdn.rackspacecloud.com"
+  config.asset_host    = "c000000.cdn.rackspacecloud.com"
 end
 ```
 

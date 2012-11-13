@@ -27,7 +27,7 @@ CarrierWave.configure do |config|
     :region                 => 'us-east-1'
   }
   config.fog_directory  = 'name_of_bucket'
-  config.fog_host       = 'https://assets.example.com'
+  config.asset_host     = 'https://assets.example.com'
   config.fog_public     = true
   config.fog_attributes = {'Cache-Control' => 'max-age=315576000'}
 end

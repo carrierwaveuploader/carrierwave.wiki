@@ -26,7 +26,7 @@ Factory.define :brand do |f|
 end
 ```
 
-AFAICT the curly braces are required to make FactoryGirl attach it lazily, i.e. whenever the factory is built.
+As far as I can tell the curly braces are required to make FactoryGirl attach it lazily, i.e. whenever the factory is built.
 
 ## Fabrication
 

@@ -20,4 +20,4 @@ class AvatarUploader < CarrierWave::Uploader::Base
 end
 ```
 
-The sample above allows to override the globally defined fog-configuration for a single uploaded very easily. This allows the app to use a second AWS location for a specific type of files with carrierwave.
+The sample above allows to override the globally defined fog-configuration for a single uploader very easily. This allows the app to use a second AWS location for a specific type of files with carrierwave.

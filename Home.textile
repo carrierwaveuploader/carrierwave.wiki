@@ -48,6 +48,7 @@ h4. Add-ons
 "carrierwave-qiniu":https://github.com/huobazi/carrierwave-qiniu "Qiniu":http://www.qiniutek.com/ storage support for CarrierWave
 "carrierwave-ftp":https://github.com/luan/carrierwave-ftp FTP storage support
 "carrierwave-video-thumbnailer":https://github.com/evrone/carrierwave-video-thumbnailer Makes thumbnails for your videos
+"carrierwave-serializable":https://github.com/timsly/carrierwave-serializable Allows mount uploader to serialized field
 
 h4. How-tos
 [[How to: Secure Upload]]

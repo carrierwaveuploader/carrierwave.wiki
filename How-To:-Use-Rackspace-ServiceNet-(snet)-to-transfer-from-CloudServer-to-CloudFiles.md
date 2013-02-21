@@ -11,7 +11,7 @@ CarrierWave.configure do |config|
     :rackspace_servicenet => true
   }
   config.fog_directory = 'name_of_container'
-  config.fog_host = "c000000.cdn.rackspacecloud.com"
+  config.asset_host = "c000000.cdn.rackspacecloud.com"
 end
 ```
 
@@ -26,6 +26,6 @@ CarrierWave.configure do |config|
     :rackspace_servicenet => Rails.env.production?
   }
   config.fog_directory = 'name_of_container'
-  config.fog_host = "c000000.cdn.rackspacecloud.com"
+  config.asset_host = "c000000.cdn.rackspacecloud.com"
 end
 ```

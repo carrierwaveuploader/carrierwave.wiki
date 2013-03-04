@@ -50,12 +50,3 @@ CarrierWave is doing part of its magic on before_save and our callback is execut
 
 To avoid having issues with SSL certificate errors when trying to display images on a webpage, do not use dots in bucket names. An example of a bad bucket name would be "my.s3.bucket", which would result in a url like "https://my.s3.bucket.s3-website-us-east-1.amazonaws.com".  This address would result in an invalid certificate error because Amazon's certificate is only valid for *.s3-website-us-east-1.amazonaws.com. So any bucket name with extra dots will not be valid. 
 See issue [Issue 531](https://github.com/jnicklas/carrierwave/issues/531) for more details.
-
-#### remote_url, brackets, question marks and hashes
-
-CarrierWave does its best to interpret the urls it receives from `remote_url`, but this is not always possible. Many characters will be automatically uri encoded, if necessary. But unencoded question marks will always be interpreted as delimiting the query string, unencoded hash marks will always be interpreted as delimiting the hash, and unencoded brackets in the path will always fail. This is because:
-
-1. We can't just gsub brackets out, because they're ok in the query string.
-2. We aren't able to tell which part of the URL they occur in, because URI.parse doesn't work on invalid URLs. We'd have to write a URI.parse which is smarter than the one provided by Ruby.
-
-If there are characters other than brackets which are permitted in other parts of the URL, but not in the path, we can't automatically encode those either. For reference, see [RFC 3986](http://tools.ietf.org/html/rfc3986#page-23). In the terms used by RFC 3986, we can't automatically encode general delimiters (gen-delims) not specifically permitted as path characters (aka pchars).

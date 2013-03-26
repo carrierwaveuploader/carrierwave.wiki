@@ -50,6 +50,7 @@ h4. Add-ons
 "carrierwave-ftp":https://github.com/luan/carrierwave-ftp FTP storage support
 "carrierwave-video-thumbnailer":https://github.com/evrone/carrierwave-video-thumbnailer Makes thumbnails for your videos
 "carrierwave-serializable":https://github.com/timsly/carrierwave-serializable Allows mount uploader to serialized field
+"carrierwave-imageoptimizer":https://github.com/jtescher/carrierwave-imageoptimizer Image optimization support for .jpeg, .gif, and .png formats
 
 h4. How-tos
 [[How to: Secure Upload]]

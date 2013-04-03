@@ -22,7 +22,7 @@ Attaching a file to a FactoryGirl object is pretty much identical.
 Factory.define :brand do |f|
   f.name "My Brand"
   f.description "Foo"
-  f.logo { File.open(File.join(Rails.root, 'spec', 'support', 'brands', 'logos', 'logo_image.jpg')) }
+  f.logo { Rack::Test::UploadedFile.new(File.join(Rails.root, 'spec', 'support', 'brands', 'logos', 'logo_image.jpg')) }
 end
 ```
 

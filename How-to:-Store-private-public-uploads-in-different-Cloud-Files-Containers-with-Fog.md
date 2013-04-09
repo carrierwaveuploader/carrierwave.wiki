@@ -40,6 +40,8 @@ class ScreenshotUploader < CarrierWave::Uploader::Base
   end
 
   # Configure uploads to be delivered over Rackspace CDN
-  fog_host = "c000000.cdn.rackspacecloud.com"
+  def assets_host
+   "c000000.cdn.rackspacecloud.com"
+  end
 end
 ```

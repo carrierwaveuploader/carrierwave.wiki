@@ -13,7 +13,7 @@ class FileUploader < CarrierWave::Uploader::Base
 end
 ```
 
-In this example we use the first two letters of the filename to create directoryes that will partition our files.  
+In this example we use the first two letters of the filename to create directories that will partition our files.  
 This way we can have nice fast dictionary-like lookups.
 
 See also:  http://stackoverflow.com/questions/446358/storing-a-large-number-of-images

@@ -89,5 +89,5 @@ If you want to save the original filename for future reference you need to creat
   def save_original_filename(file)
     model.original_filename ||= file.original_filename if file.respond_to?(:original_filename)
   end
-````
+```
 (Related: [[How to: Use a timestamp in file names]])

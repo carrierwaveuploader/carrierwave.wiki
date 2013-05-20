@@ -56,6 +56,7 @@ h4. Add-ons
 "carrierwave-cascade":https://github.com/kjg/carrierwave-cascade Retrieve file from a secondary storage when the file is not in the primary storage.
 
 h4. How-tos
+[[How to: Easy Ajax file uploads with Remotipart]]
 [[How to: Secure Upload]]
 [[How to: Migrate to the new Fog storage provider]]  
 [[How to: Validate uploads with Active Record]]  

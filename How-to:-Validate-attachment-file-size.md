@@ -17,3 +17,29 @@ end
 
 Like validates_length_of, validates_file_size accepts :maximum, :minimum, :in [range], and 
 :is options.
+
+***
+
+A custom validator could also be used like this. 
+
+```ruby
+# app/models/user.rb 
+class User< ActiveRecord::Base 
+  attr_accessible :product_upload_limit
+  has_many :products
+end
+
+# app/models/brand.rb 
+class Product < ActiveRecord::Base 
+  mount_uploader :file, FileUploader
+  belongs_to :user
+  validate :file_size
+
+  def file_size
+    if file.file.size.to_f/(1000*1000) > user.product_upload_limit.to_f
+      errors.add(:file, "You cannot upload a file greater than #{upload_limit.to_f}MB")
+    end
+  end
+ end
+```
+Here, the upload limit varies from user to user & is saved in the user model.

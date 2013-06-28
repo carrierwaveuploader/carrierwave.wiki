@@ -1,6 +1,6 @@
 Both of the methods below are available from Ruby 1.8.7 onwards.
 
-> NOTE! `SecureRandom.uuid` is used just as an example. You should definitively use a truly unique id generator (not a random one) or have a uniqueness constraint in DB and retry a unique find.
+> Note: `SecureRandom.uuid` is just used as an example. While it is not truly unique, for most applications [it is save to assume that it is unique](http://stackoverflow.com/questions/2977593/is-it-safe-to-assume-a-guid-will-always-be-unique#answer-2977648).
 
 # Unique filenames
 
@@ -26,7 +26,12 @@ end
 
 ## Note
 
-if you do ```recreate_versions!``` this method will encode the filename of the previously encoded name, which will result in a new name. 
+If you do ```recreate_versions!``` this method will encode the filename of the previously encoded name, which will result in a new name.
+
+**The new name will not be stored in the database!**
+
+In order to save the newly generated filename you have to call ```save!``` on the model after ```recreate_versions!```.
+
 If you want to keep the previously encoded name, there is a workaround:
 
 ```ruby

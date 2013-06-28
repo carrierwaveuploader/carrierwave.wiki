@@ -1,5 +1,8 @@
 This is a list of known issues in CarrierWave. If you have the time and ability to help come up with a better solution for these issues, your contributions would be most welcome!
 
+#### recreate_versions! and unique random filenames
+When you generate unique filenames for your uploaded files you have to call ```save!``` on your model after ```recreate_versions!```. Otherwise your database and file system are running out of sync because ```recreate_versions!``` doesn't save the new filename to the database. You can read more about this behaviour in this [issue](https://github.com/carrierwaveuploader/carrierwave/issues/742) and [stackoverflow answer](http://stackoverflow.com/questions/8371234/recreate-versions-using-the-unique-filename-method-stated-in-the-wiki/12903595#12903595).
+
 #### Edge case problems when not using the mount_on option in mounted uploaders
 
 As discussed in [[issue 249|https://github.com/jnicklas/carrierwave/issues/249]] and elsewhere, you may encounter problems when not using the _mount_on_ option in a mounted uploader. Due to bug/feature/unexpected behavior in ActiveRecord, when loading records from database using associations it might happen that ActiveRecord tries to assign String value to uploader column. If this happens you need to rename database column (for example use _file_identifier_ instead of _file_) and specify new name as _mount_on_ option when mounting uploader.

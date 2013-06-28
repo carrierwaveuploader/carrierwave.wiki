@@ -13,8 +13,6 @@ class PhotoUploader < CarrierWave::Uploader::Base
 end
 ```
 
-**Note: This does not seem to be reliable. I'd strongly recommend saving the timestamp to the database and reading it from the model to generate the filename instead of using this method.**
-
 Don't forget to memoize the result in an instance variable or you might get different timestamps written to the database and the file store.
 
 (Related: [[How to: Create random and unique filenames for all versioned files]])

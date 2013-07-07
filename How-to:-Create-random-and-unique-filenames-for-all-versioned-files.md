@@ -84,6 +84,16 @@ If you're using the methods described above, it might be a good idea to store to
 
 Instance variables won't be persisted which means that if you're somehow manipulating existing images (e.g. cropping), they will be created under different filenames and not assigned to the model properly.
 
+If you want to have the secure token changed each time a new file is uploaded for an existing image (e.g. to bust browser image caching):
+
+```ruby
+  before :cache, :reset_secure_token
+
+  def reset_secure_token(file)
+    model.image_secure_token = nil
+  end
+```
+
 # Saving the Original Filename
 
 If you want to save the original filename for future reference you need to create a column in your ORM.  Then use the before :cache callback to put that name in your ORM.  It is important to use the before :cache callback because SanitizedFile will alter the file name.

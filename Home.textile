@@ -54,6 +54,7 @@ h4. Add-ons
 "carrierwave-imageoptimizer":https://github.com/jtescher/carrierwave-imageoptimizer Image optimization support for .jpeg, .gif, and .png formats
 "carrierwave-viewer":https://github.com/webgradus/carrierwave-viewer Preview .doc, .ppt and .pdf docs with GroupDocs.com
 "carrierwave-cascade":https://github.com/kjg/carrierwave-cascade Retrieve file from a secondary storage when the file is not in the primary storage.
+"carrierwave-webdav":https://github.com/qinix/carrierwave-webdav WebDAV storage for carrierwave
 
 h4. How-tos
 [[How to: Easy Ajax file uploads with Remotipart]]

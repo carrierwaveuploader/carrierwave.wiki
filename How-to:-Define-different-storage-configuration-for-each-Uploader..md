@@ -15,7 +15,7 @@ class AvatarUploader < CarrierWave::Uploader::Base
       :aws_access_key_id      => 'YOURAWSKEYID',     # required
       :aws_secret_access_key  => 'YOURAWSSECRET',    # required
     }
-    self.fog_bucket = "YOURBUCKET"
+    self.fog_directory = "YOURBUCKET"
   end
 end
 ```

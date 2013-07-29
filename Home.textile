@@ -97,6 +97,7 @@ h4. How-tos
 [[How to: Efficiently converting image formats]]
 [[How to: Define different storage configuration for each Uploader.]]
 [[How to: Ensure file uniqueness.]]
+[[How to: Prevent CarrierWave from locking the DB row of your object while it's processing the image attached to that object]]
 
 h4. Blog posts
 

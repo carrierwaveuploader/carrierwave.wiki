@@ -55,6 +55,7 @@ h4. Add-ons
 "carrierwave-viewer":https://github.com/webgradus/carrierwave-viewer Preview .doc, .ppt and .pdf docs with GroupDocs.com
 "carrierwave-cascade":https://github.com/kjg/carrierwave-cascade Retrieve file from a secondary storage when the file is not in the primary storage.
 "carrierwave-webdav":https://github.com/qinix/carrierwave-webdav WebDAV storage for carrierwave
+"carrierwave-dropbox":https://github.com/robin850/carrierwave-dropbox Dropbox storage for CarrierWave.
 
 h4. How-tos
 [[How to: Easy Ajax file uploads with Remotipart]]

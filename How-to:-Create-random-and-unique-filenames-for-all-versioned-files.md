@@ -1,6 +1,6 @@
 Both of the methods below are available from Ruby 1.8.7 onwards.
 
-> Note: `SecureRandom.uuid` is just used as an example. While it is not truly unique, for most applications [it is save to assume that it is unique](http://stackoverflow.com/questions/2977593/is-it-safe-to-assume-a-guid-will-always-be-unique#answer-2977648).
+> Note: `SecureRandom.uuid` is just used as an example. While it is not truly unique, for most applications [it is safe to assume that it is unique](http://stackoverflow.com/questions/2977593/is-it-safe-to-assume-a-guid-will-always-be-unique#answer-2977648).
 
 # Unique filenames
 

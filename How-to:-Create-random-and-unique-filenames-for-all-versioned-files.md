@@ -38,8 +38,8 @@ If you want to keep the previously encoded name, there is a workaround:
 class AvatarUploader < CarrierWave::Uploader::Base
   def filename
     if original_filename
-      if model && model.read_attribute(:avatar).present?
-        model.read_attribute(:avatar)
+      if model && model.read_attribute(mounted_as).present?
+        model.read_attribute(mounted_as)
       else
         # new filename
       end

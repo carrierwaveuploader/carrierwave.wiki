@@ -16,3 +16,23 @@ class Asset < ActiveRecord::Base
   end
 end
 ```
+
+Another way.
+
+Add your attributes into your model.(file_size and content_type).
+
+In your Uploader add this:
+```
+require 'carrierwave/processing/mime_types'
+class PictureUploader < CarrierWave::Uploader::Base
+ include CarrierWave::MimeTypes
+  
+  process :set_content_type
+  process :save_content_type_and_size_in_model
+
+  def save_content_type_and_size_in_model
+    model.content_type = file.content_type if file.content_type
+    model.file_size = file.size
+  end
+end
+```

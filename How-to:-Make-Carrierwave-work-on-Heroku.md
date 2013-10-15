@@ -1,6 +1,6 @@
 Heroku has a read-only filesystem, so uploads must be stored on S3 and cannot be cached in the _public_ directory. 
 
-You can work around this by setting the _cache_dir_ in your _Uploader_ classes to the _tmp_ directory:
+You can work around this by setting the `cache_dir` in your _Uploader_ classes to the _tmp_ directory:
 
 ```ruby
 class AvatarUploader < CarrierWave::Uploader::Base

@@ -10,7 +10,7 @@ class AvatarUploader < CarrierWave::Uploader::Base
 end
 ```
 
-You can also set the _cache_dir_ for all uploaders in an initializer:
+You can also set the `cache_dir` for all uploaders in an initializer:
 
 ```ruby
 CarrierWave.configure do |config|

@@ -28,7 +28,7 @@ class AppSpecificStringIO < StringIO
   end
 
   def original_filename
-    File.basename(filepath)
+    File.basename(@filepath)
   end
 end
 ```

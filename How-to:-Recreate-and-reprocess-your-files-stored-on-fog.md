@@ -15,7 +15,7 @@ YourModel.all.each do |ym|
     ym.your_uploader.recreate_versions! 
     ym.save! 
   rescue => e
-    puts  "ERROR: #{CLASS}: #{object.id} -> #{e.to_s}"
+    puts  "ERROR: YourModel: #{ym.id} -> #{e.to_s}"
   end
 end
 ```

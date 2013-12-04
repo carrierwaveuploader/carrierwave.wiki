@@ -56,6 +56,7 @@ h4. Add-ons
 "carrierwave-cascade":https://github.com/kjg/carrierwave-cascade Retrieve file from a secondary storage when the file is not in the primary storage.
 "carrierwave-webdav":https://github.com/qinix/carrierwave-webdav WebDAV storage for carrierwave
 "carrierwave-dropbox":https://github.com/robin850/carrierwave-dropbox Dropbox storage for CarrierWave.
+"carrierwave-mimetype-fu":https://github.com/deviantech/carrierwave-mimetype-fu Automatically check content_type on upload and set proper file extension
 
 h4. How-tos
 [[How to: Easy Ajax file uploads with Remotipart]]

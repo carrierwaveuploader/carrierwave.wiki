@@ -10,7 +10,7 @@ class User < ActiveRecord::Base
   
   # Override to silently ignore trying to remove missing
   # previous avatar when destroying a User.
-  def remove!
+  def remove_avatar!
     begin
       super
     rescue Fog::Storage::Rackspace::NotFound
@@ -24,6 +24,22 @@ class User < ActiveRecord::Base
       super
     rescue Fog::Storage::Rackspace::NotFound
       @previous_model_for_avatar = nil
+    end
+  end
+end
+```
+
+Or you can override it within `AvatarUploader`:
+
+```ruby
+class AvatarUploader < CarrierWave::Uploader::Base
+  
+  # Override to silently ignore trying to remove missing
+  # previous avatar.
+  def remove!
+    begin
+      super
+    rescue Fog::Storage::Rackspace::NotFound
     end
   end
 end

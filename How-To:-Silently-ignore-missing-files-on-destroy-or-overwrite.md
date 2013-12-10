@@ -10,7 +10,7 @@ class User < ActiveRecord::Base
   
   # Override to silently ignore trying to remove missing
   # previous avatar when destroying a User.
-  def remove_avatar!
+  def remove!
     begin
       super
     rescue Fog::Storage::Rackspace::NotFound

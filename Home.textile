@@ -57,7 +57,7 @@ h4. Add-ons
 "carrierwave-webdav":https://github.com/qinix/carrierwave-webdav WebDAV storage for carrierwave
 "carrierwave-dropbox":https://github.com/robin850/carrierwave-dropbox Dropbox storage for CarrierWave.
 "carrierwave-mimetype-fu":https://github.com/deviantech/carrierwave-mimetype-fu Automatically check content_type on upload and set proper file extension
-"carrierwave-encrypter-decrypter":https://rubygems.org/gems/carrierwave_encrypter_decrypter Secure your uploaded files on server
+"carrierwave-encrypter-decrypter":https://github.com/ankit8898/carrierwave_encrypter_decrypter Secure your uploaded files on server
 
 h4. How-tos
 [[How to: Easy Ajax file uploads with Remotipart]]

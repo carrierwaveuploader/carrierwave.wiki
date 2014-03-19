@@ -121,7 +121,7 @@ h4. Blog posts
 "Recreating a single version of an uploaded file":http://sleeplesscoding.blogspot.com/2011/09/recreate-single-version-of.html
 "Video Encoding with Uploadify, CarrierWave and Zencoder":http://www.nickdesteffen.com/blog/video-encoding-with-uploadify-carrierwave-and-zencoder
 "Directory partitioning in Carrierwave":http://trackingrails.com/posts/directory-partitioning-in-carrierwave
-"Video encoding processor for CarrierWave":http://trackingrails.com/posts/video-encoding-processor-for-carrierwave
+"Video encoding processor for CarrierWave":https://prograils.com/posts/video-encoding-processor-for-carrierwave
 "Multiply files upload with nested_attributes _Step-by-step tutorial_":https://github.com/itsNikolay/carrierwave_multiply_files_upload
 "Getting image data from a CarrierWave Uploader into RMagick, without @manipulate!@":http://pivotallabs.com/users/mrushakoff/blog/articles/2105-getting-image-data-from-a-carrierwave-uploader-into-rmagick
 "Processing images with CarrierWave":http://rubysource.com/processing-images-with-carrierwave/

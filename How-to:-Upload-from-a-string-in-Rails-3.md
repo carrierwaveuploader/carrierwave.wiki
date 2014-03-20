@@ -13,10 +13,13 @@ StringIO.new("foobar").original_filename NoMethodError: undefined method origina
 Quick and dirty solution:
 
 ```ruby
-StringIO.class_eval { def original_filename; "stringiohaxx.png"; end }
+s = StringIO.new("foobar")
+def s.original_filename; "foobar.png"; end
 ```
 
-But, I'd much prefer not monkey patching the class in case another library is expecting it to behave as documented. To achieve this, I've most recently done something like the following in a config/initializers/stringiohax.rb file.
+---
+
+Or do something like the following in a config/initializers/stringiohax.rb file.
 
 ```ruby
 class AppSpecificStringIO < StringIO

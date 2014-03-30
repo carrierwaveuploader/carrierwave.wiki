@@ -42,6 +42,24 @@ class User < ActiveRecord::Base
 end
 ```
 
+For Rails 4 with strong parameters:
+
+Instead of using an `attr_accessible`, include the attributes in the devise parameter sanitizer in the `ApplicationController`:
+
+```ruby
+class ApplicationController < ActionController::Base
+  before_filter :configure_permitted_parameters, if: :devise_controller?
+
+  protected
+
+  def configure_permitted_parameters
+    devise_parameter_sanitizer.for(:sign_up) { |u| u.permit(:username, :email, :password,
+      :password_confirmation, :remember_me, :avatar, :avatar_cache) }
+    devise_parameter_sanitizer.for(:account_update) { |u| u.permit(:username, :email, :password,
+      :password_confirmation, :current_password, :avatar, :avatar_cache) }
+  end
+end
+```
 ## 3) Add avatar upload to the sign up form (optional)
 
 Assuming you have generated custom Devise views in the standard location, and that you are using Haml, this file is something like `app/views/devise/registrations/new.html.haml`. You need to:

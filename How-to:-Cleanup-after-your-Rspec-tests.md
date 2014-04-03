@@ -11,6 +11,9 @@ RSpec.configure do |config|
       temp_path = tmp.logo.cache_dir
       FileUtils.rm_rf(Dir["#{Rails.root}/public/#{store_path}/[^.]*"])
       FileUtils.rm_rf(Dir["#{temp_path}/[^.]*"])
+      # if you want to delete everything under the CarrierWave root that you set in an initializer,
+      # you can do this:
+      # FileUtils.rm_rf(CarrierWave::Uploader::Base.root)
     end
   end
 end

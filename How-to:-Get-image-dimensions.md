@@ -1,4 +1,4 @@
-ImageMagick can tell you the dimensions (geometry/width and height) of an image.
+ImageMagick can tell you the dimensions (width and height) of an image.
 
 If you assign the dimensions to the model (that you've mounted the uploader to) in a custom processor, that will be saved along with the image path when you upload.
 

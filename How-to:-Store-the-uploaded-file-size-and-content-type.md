@@ -1,4 +1,4 @@
-*Are you looking for how to store the width and height? See: [[How to: Get version image dimensions]]*
+*Are you looking for how to store the width and height? See: [[How to: Get image dimensions]]*
 
 Simply add the relevant attributes to your model and introduce a before_save callback. In the example below, assume we have an assets table and a mounted AssetUploader.
 

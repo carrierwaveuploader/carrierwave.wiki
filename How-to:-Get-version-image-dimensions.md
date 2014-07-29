@@ -36,3 +36,26 @@ class ImageUploader < CarrierWave::Uploader::Base
   # ...
 end
 ```
+
+Or with MiniMagick:
+
+```ruby
+class ImageUploader < CarrierWave::Uploader::Base
+  include CarrierWave::MiniMagick
+
+  process :store_dimensions
+
+  private
+
+  def store_dimensions
+    return unless @file
+
+    width, height = ::MiniMagick::Image.open(@file.file)[:dimensions]
+
+    if model
+      model.width = width
+      model.height = height
+    end
+  end
+end
+```

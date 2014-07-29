@@ -8,7 +8,8 @@ If you assign the dimensions to the model (that you've mounted the uploader to) 
 class ImageUploader < CarrierWave::Uploader::Base 
   process :store_dimensions
 
-  # If you like, you can call this inside a version like this instead of at the top level.
+  # If you like, you can call this inside a version like this
+  # instead of at the top level.
   # That will store the dimensions for this version.
   version :show do
     process :resize_to_limit => [500, 500]

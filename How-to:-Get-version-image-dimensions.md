@@ -1,21 +1,27 @@
 ImageMagick can tell you the dimensions of an image.
 
+If you assign the dimensions to the model (that you've mounted the uploader to) in a custom processor, that will be saved along with the image path when you upload.
+
 ## Shelling out manually
 
 ```ruby
 class LogoUploader < CarrierWave::Uploader::Base 
-  # ... 
+  process :store_dimensions
+
+  # If you like, you can call this inside a version like this instead of at the top level.
+  # That will store the dimensions for this version.
   version :show do
-    # do the processing you need
     process :resize_to_limit => [500, 500]
-    # and, here comes the trick, use some processor to access the file generated
-    process :get_version_dimensions 
+    process :store_dimensions
   end
 
-  def get_version_dimensions
-    width, height = `identify -format "%wx%h" #{file.path}`.split(/x/) 
+  private
+
+  def store_dimensions
+    if file && model
+      model.width, model.height = `identify -format "%wx%h" #{file.path}`.split(/x/)
+    end
   end
-  # ...
 end
 ```
 
@@ -26,18 +32,18 @@ If you have enabled RMagick, there's a more direct way to obtain the dimensions 
 ```ruby
 class ImageUploader < CarrierWave::Uploader::Base
   include CarrierWave::RMagick
-  # ...
-  process :store_geometry
-  def store_geometry
-    if @file
-      img = ::Magick::Image::read(@file.file).first
-      if model
-        model.width = img.columns
-        model.height = img.rows
-      end
+
+  process :store_dimensions
+
+  private
+
+  def store_dimensions
+    if file && model
+      img = ::Magick::Image::read(file.file).first
+      model.width = img.columns
+      model.height = img.rows
     end
   end
-  # ...
 end
 ```
 
@@ -52,13 +58,8 @@ class ImageUploader < CarrierWave::Uploader::Base
   private
 
   def store_dimensions
-    return unless @file
-
-    width, height = ::MiniMagick::Image.open(@file.file)[:dimensions]
-
-    if model
-      model.width = width
-      model.height = height
+    if file && model
+      model.width, model.height = ::MiniMagick::Image.open(file.file)[:dimensions]
     end
   end
 end

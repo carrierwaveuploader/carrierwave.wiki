@@ -5,7 +5,7 @@ If you assign the dimensions to the model (that you've mounted the uploader to) 
 ## Shelling out manually
 
 ```ruby
-class LogoUploader < CarrierWave::Uploader::Base 
+class ImageUploader < CarrierWave::Uploader::Base 
   process :store_dimensions
 
   # If you like, you can call this inside a version like this instead of at the top level.

@@ -28,7 +28,7 @@ end
 
 ## RMagick
 
-If you have enabled RMagick, there's a more direct way to obtain the dimensions (without using the external "identify" program), as well as storing them in your model. As [found on this page](http://code.dblock.org/carrierwave-saving-best-image-geometry) via [Stack Overflow](http://stackoverflow.com/questions/8584365/retrieving-image-height-with-carrierwave):
+If you use the RMagick library, there's a nicer way to obtain the dimensions. As [found on this page](http://code.dblock.org/carrierwave-saving-best-image-geometry) via [Stack Overflow](http://stackoverflow.com/questions/8584365/retrieving-image-height-with-carrierwave):
 
 ```ruby
 class ImageUploader < CarrierWave::Uploader::Base
@@ -49,6 +49,8 @@ end
 ```
 
 ## MiniMagick
+
+The MiniMagick library also has convenience methods so you don't have to shell out.
 
 ```ruby
 class ImageUploader < CarrierWave::Uploader::Base

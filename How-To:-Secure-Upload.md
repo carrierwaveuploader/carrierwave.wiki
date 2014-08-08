@@ -2,7 +2,7 @@ Uploading files to their default directory in the Public folder can be dangerous
 
 There are two ways of getting to this result, choose which you find better, don't apply both:
 
-**1.** Change your `document_uploader.rb` (uploader file)
+**Option 1.** Change your `document_uploader.rb` (uploader file)
 
 ```ruby
 def store_dir
@@ -14,7 +14,7 @@ def cache_dir
 end
 ```
 
-**2.** Leave your `document_uploader.rb` unchanged and change the root directory of CarrierWave in the carrier wave initializer `config/initializers/carrierwave.rb`:
+**Option 2.** Leave your `document_uploader.rb` unchanged and change the root directory of CarrierWave in the carrier wave initializer `config/initializers/carrierwave.rb`:
 ```ruby
 CarrierWave.configure do |config|
   # These permissions will make dir and files available only to the user running

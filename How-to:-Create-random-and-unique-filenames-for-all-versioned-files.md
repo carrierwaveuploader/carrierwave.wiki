@@ -106,3 +106,22 @@ If you want to save the original filename for future reference you need to creat
   end
 ```
 (Related: [[How to: Use a timestamp in file names]])
+
+# Special Note about Directory Names
+
+When setting the name of your directory, it is very important to not use a special `SecureRandom` name because Carrierwave will not be able to delete, update and edit any of the images once they have been uploaded. 
+
+The stock recommendation is something like this:
+```ruby
+  def store_dir
+    "images/#{model.class.to_s.underscore}/#{mounted_as}/#{model.id}"
+  end
+```
+
+Do NOT attempt to do something like this:
+
+```ruby
+  def store_dir
+    "images/#{SecureRandom.uuid()}"
+  end
+```

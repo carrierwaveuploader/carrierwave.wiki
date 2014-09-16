@@ -1,3 +1,5 @@
+### NOTE (16/9/2014) - There are very many reasons why you probably shouldn't do the below.
+
 If you are use multiple databases in your Rails application, it's important to save files in different directories, for example named like subdomains. This is my example solution:
 
 **ApplicationController.rb**

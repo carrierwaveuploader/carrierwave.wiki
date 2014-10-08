@@ -3,7 +3,7 @@ You can include a timestamp in filenames overriding the `filename` as you can re
 ```ruby
 class PhotoUploader < CarrierWave::Uploader::Base
   def filename
-    @name ||= "#{timestamp}-#{super}.jpg" if original_filename.present? and super.present?
+    @name ||= "#{timestamp}-#{super}" if original_filename.present? and super.present?
   end
 
   def timestamp

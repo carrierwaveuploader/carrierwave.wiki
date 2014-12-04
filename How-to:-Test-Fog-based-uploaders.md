@@ -8,11 +8,12 @@ connection.directories.create(:key => 'my_bucket')
 ```
 
 Contents of fog_credentials.yml for AWS:
+
 ```ruby
 default:
-  aws_access_key_id: 'xxx'       # required
-  aws_secret_access_key: 'yyy'       # required
-  region: 'us-east-1'  # optional, defaults to 'us-east-1'
+  aws_access_key_id: 'xxx'     # required
+  aws_secret_access_key: 'yyy' # required
+  region: 'us-east-1'          # optional, defaults to 'us-east-1'
 ```
 
 See [[How to: migrate to the new fog storage provider]] for other Fog storage provider settings.

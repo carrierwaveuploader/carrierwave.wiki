@@ -3,14 +3,14 @@ I was finding it hard to figure out how to migrate from one model to another.  M
 ```ruby
 # Foo Model
 class Foo < ActiveRecord::Base
-  # has image column "test.jpg" and moving to Photo model
+  # has picture column "test.jpg" and moving to Photo model
 end
 
 #Photo Model
 class Photo < ActiveRecord::Base
 
   mount_uploader :image, ImageUploader
-  belongs_to :attachable, :polymorphic => true
+  belongs_to :attachable, polymorphic: true
 
 
   def attachable?
@@ -22,13 +22,14 @@ end
 # Using a Migration to move the image column to the Photo Model
 class MoveFooPhotosToPhotosModel < ActiveRecord::Migration
   def self.up
-    Foo.where("image IS NOT NULL").all.each{ |foo|
-      photo = Photo.create(:attachable => foo) 
-      photo.write_uploader(:image, foo.image) 
+    Foo.where.not(picture: nil).find_each do |foo|
+      photo = Photo.create(attachable: foo)
+      # adjust foo.picture url prefix to suit your needs
+      photo.image = File.new(File.join(Rails.root, '/public' + foo.picture.url))
       photo.save!
       # Haven't tried this but you should be able to do
       photo.image.recreate_versions!
-    }
+    end
   end
 
   def self.down

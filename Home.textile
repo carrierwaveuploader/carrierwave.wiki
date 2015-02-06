@@ -61,6 +61,7 @@ h4. Add-ons
 "newrelic-carrierwave":https://github.com/tehprofessor/newrelic-carrierwave Adds carrierwave instrumentation for NewRelic (supports RMagick, MiniMagick, and VIPS).
 "carrierwave-truevault":https://github.com/codemancode/carrierwave-truevault Adds "TrueVault":https://www.truevault.com storage for CarrierWave.
 "ianyamey/carrierwave-truevault":https://github.com/ianyamey/carrierwave-truevault An alternative TrueVault add-on, using RestClient.
+"carrierwave-data-uri":https://github.com/timsly/carrierwave-data-uri Plugin that allows create image from data uri
 
 h4. How-tos
 

@@ -62,6 +62,7 @@ h4. Add-ons
 "carrierwave-truevault":https://github.com/codemancode/carrierwave-truevault Adds "TrueVault":https://www.truevault.com storage for CarrierWave.
 "ianyamey/carrierwave-truevault":https://github.com/ianyamey/carrierwave-truevault An alternative TrueVault add-on, using RestClient.
 "carrierwave-data-uri":https://github.com/timsly/carrierwave-data-uri Plugin that allows create image from data uri
+"carrierwave-base64":https://github.com/lebedev-yury/carrierwave-base64 Another plugin that handles uploads from data uri encoded as base64
 
 h4. How-tos
 

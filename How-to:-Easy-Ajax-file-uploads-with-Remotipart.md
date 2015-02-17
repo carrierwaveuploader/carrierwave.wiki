@@ -1,6 +1,6 @@
 Sometimes you need to submit a form using the :remote => true flag (AJAX via rails jquery_ujs) that contain file uploads. You'll soon find that :remote and file uploads on a form doesn't work out of the box.
 
-Remotipart is a Ruby on Rails gem enabling AJAX file uploads with jQuery in Rails 3.0 and Rails 3.1 remote forms. This gem augments the native Rails jQuery remote form functionality enabling asynchronous file uploads with little to no modification to your application.
+Remotipart is a Ruby on Rails gem enabling AJAX file uploads with jQuery in Rails 3 and Rails 4 remote forms. This gem augments the native Rails jQuery remote form functionality enabling asynchronous file uploads with little to no modification to your application.
 
 [GitHub Repo](https://github.com/JangoSteve/remotipart)
 

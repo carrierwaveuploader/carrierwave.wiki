@@ -19,10 +19,12 @@ I belive StringIO's also work
 Attaching a file to a FactoryGirl object is pretty much identical. 
 
 ```ruby
-Factory.define :brand do |f|
-  f.name "My Brand"
-  f.description "Foo"
-  f.logo { Rack::Test::UploadedFile.new(File.join(Rails.root, 'spec', 'support', 'brands', 'logos', 'logo_image.jpg')) }
+FactoryGirl.define do
+  factory :brand do
+    name "My Brand"
+    description "Foo"
+    logo { Rack::Test::UploadedFile.new(File.join(Rails.root, 'spec', 'support', 'brands', 'logos', 'logo_image.jpg')) }
+  end
 end
 ```
 

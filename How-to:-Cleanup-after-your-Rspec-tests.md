@@ -19,7 +19,7 @@ RSpec.configure do |config|
 end
 ```
 
-**Please Note** - the above code assumes that the store_path and cache_dir paths are separated based on the Rails environment. DO NOT just copy and past that into your spec_helper file unless you understand and have accounted for that. Otherwise you may end up deleting production files too. As an example, you can configure your paths per environment as such:
+**Please Note** - the above code assumes that the store_path and cache_dir paths are separated based on the Rails environment. DO NOT just copy and paste that into your spec_helper file unless you understand and have accounted for that. Otherwise you may end up deleting production files too. As an example, you can configure your paths per environment as such:
 
 ```ruby
 class MyUploader < CarrierWave::Uploader::Base

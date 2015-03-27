@@ -30,6 +30,21 @@ end
 
 As far as I can tell the curly braces are required to make FactoryGirl attach it lazily, i.e. whenever the factory is built.
 
+If you only need it available for persisted factories (made with `create`), you can simply do:
+
+```ruby
+FactoryGirl.define do
+  factory :brand do
+    name "My Brand"
+    description "Foo"
+    after :create do |b|
+      b.update_column(:logo, "foo/bar/baz.png")
+    end
+  end
+end
+```
+
+
 ## Fabrication
 
 Attaching a file to a Fabrication object can be done in an after_create block:

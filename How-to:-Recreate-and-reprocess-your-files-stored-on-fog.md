@@ -7,7 +7,7 @@ Let's say you've made some changes to your versions and/or processing of these f
 With file storage this is simple but with fog it's a bit less straight-forward.  The magic incantation is:
 
 ```ruby
-YourModel.all.each do |ym| 
+YourModel.find_each do |ym| 
   begin
     ym.process_your_uploader_upload = true # only if you use carrierwave_backgrounder
     ym.your_uploader.cache_stored_file! 

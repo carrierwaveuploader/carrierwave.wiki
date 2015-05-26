@@ -4,7 +4,7 @@ Grab a copy of the validator from [https://gist.github.com/pioz/6b38e26c311d525f
 
 Then in your uploader you need to set an accessor attribute with the geometry of the image.
 
-```
+```ruby
 #app/uploaders/image_uploader.rb
 class ImageUploader <  CarrierWave::Uploader::Base
  

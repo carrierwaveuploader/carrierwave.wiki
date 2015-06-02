@@ -63,3 +63,5 @@ if defined?(CarrierWave)
 end
 ```
 https://gist.github.com/1382625
+
+If you don't want to mess with your uploaders' `store_dir`, you can also override `root` instead.

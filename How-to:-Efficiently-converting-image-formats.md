@@ -71,27 +71,26 @@ There is **another** catch with changing the format.  Using the `format` method 
 
 TLDR; use this
 ```ruby
-        c.push        '+profile'
-        c.+           "!xmp,*"
+        c.profile.+   "!xmp,*"
         c.profile     "path/to/color_profiles/sRGB_v4_ICC_preference_displayclass.icc"
 ```
+This code will strip all profiles except 'xmp' then add the 'sRGB.icc' profile.
 
 * Most of ImageMagick's args look like `-resize \"640x960\"`.
 * Adding a profile is done with `-profile`.
 * Removing a profile is done with `+profile`.  Not exactly intuitive, but it does the job.
 * MiniMagick uses method missing to create the args, so `c.rotate "90"` turns into `-rotate \"90\"`.
 
-To add an arg that starts with a '+', like the `+profile` arg, we need to use the `push` method followed by the `+` method.  The `+` method turns the previously pushed arg into a '+' arg and then adds the passed options to it.
+* Full list of `mogrify` arguments - http://www.imagemagick.org/www/command-line-options.html
+* Notes on geometry which is used by many of the commands - http://www.imagemagick.org/www/command-line-processing.html#geometry
 
-This code will strip all profiles except 'xmp' then add the 'sRGB.icc' profile.
+The code above assumes MiniMagick 4 or higher. To add an arg that starts with a '+', like the `+profile` arg, in MiniMagick 3.x we need to use the `push` method followed by the `+` method.  The `+` method turns the previously pushed arg into a '+' arg and then adds the passed options to it.
+
 ```ruby
         c.push        '+profile'
         c.+           "!xmp,*"
         c.profile     "path/to/color_profiles/sRGB_v4_ICC_preference_displayclass.icc"
 ```
-
-* Full list of `mogrify` arguments - http://www.imagemagick.org/www/command-line-options.html
-* Notes on geometry which is used by many of the commands - http://www.imagemagick.org/www/command-line-processing.html#geometry
 
 ## Full example
 ```ruby
@@ -128,8 +127,7 @@ private
         c.rotate      "#{options[:rotate]}" if options.has_key?(:rotate)
         c.resize      "#{options[:resolution]}>" if options.has_key?(:resolution)
         c.resize      "#{options[:resolution]}<" if options.has_key?(:resolution)
-        c.push        '+profile'
-        c.+           "!xmp,*"
+        c.profile.+   "!xmp,*"
         c.profile     "#{Rails.root}/lib/color_profiles/sRGB_v4_ICC_preference_displayclass.icc"
         c.colorspace  "sRGB"
       end

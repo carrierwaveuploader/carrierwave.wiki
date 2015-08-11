@@ -18,7 +18,7 @@ class MyUploader < CarrierWave::Uploader::Base
 
   def unlink_original(file)
     return unless delete_original_file
-    file.delete if version_name.blank?
+    File.delete if version_name.blank?
   end
 end
 ```

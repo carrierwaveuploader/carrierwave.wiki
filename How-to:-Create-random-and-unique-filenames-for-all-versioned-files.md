@@ -2,6 +2,8 @@ Both of the methods below are available from Ruby 1.8.7 onwards.
 
 > Note: `SecureRandom.uuid` is just used as an example. While it is not truly unique, for most applications [it is safe to assume that it is unique](http://stackoverflow.com/questions/2977593/is-it-safe-to-assume-a-guid-will-always-be-unique#answer-2977648).
 
+`SecureRandom.uuid` is not in [Ruby 1.8.7](http://apidock.com/ruby/SecureRandom/uuid/class) but `SecureRandom.hex` is and might suffice for your needs.
+
 # Unique filenames
 
 The following will generate [UUID](http://en.wikipedia.org/wiki/Universally_unique_identifier) filenames in the following format:

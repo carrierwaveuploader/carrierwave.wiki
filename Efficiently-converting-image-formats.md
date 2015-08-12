@@ -67,7 +67,7 @@ There is **another** catch with changing the format.  Using the `format` method 
   end
 ```
 
-### Striping out the useless color profiles
+### Stripping out the useless color profiles
 
 TLDR; use this
 ```ruby

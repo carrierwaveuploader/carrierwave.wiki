@@ -47,7 +47,12 @@ m.save
 m.bam # => nil
 ```
 
-CarrierWave is doing part of its magic on before_save and our callback is executed after CarrierWave's because its declared later. If we do our business on after_validation or if we declare the before_save callback before calling mount_uploader, then all is happy.
+CarrierWave is doing part of its magic on before_save and our callback is executed after CarrierWave's because its declared later. 
+
+There are 3 workarounds:
+* We do our business on after_validation
+* We declare the before_save callback before calling mount_uploader
+* Or we prepend our before_save with `before_save :set_bam, :prepend => true`
 
 #### Fog and Dots in Bucket Names
 

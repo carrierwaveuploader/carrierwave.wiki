@@ -9,7 +9,8 @@ gem 'carrierwave', :require => 'carrierwave'
 If you want to require a specific ORM to work with CarrierWave, you can put that in the Gemfile too:
 
 ```ruby
-gem 'carrierwave', :require => %w(carrierwave carrierwave/orm/activerecord)
+gem 'carrierwave', :require => 'carrierwave'
+gem 'carrierwave-sequel', :require => 'carrierwave/sequel'
 ```
 
 Your uploaders will be automatically required if you put them in the `lib/` folder.

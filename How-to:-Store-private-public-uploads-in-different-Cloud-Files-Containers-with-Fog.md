@@ -43,5 +43,10 @@ class ScreenshotUploader < CarrierWave::Uploader::Base
   def asset_host
    "c000000.cdn.rackspacecloud.com"
   end
+
+  # Configure fog to serve using public URL
+  def fog_public
+    true
+  end
 end
 ```

@@ -64,6 +64,7 @@ h4. Add-ons
 "carrierwave-sharefile":https://github.com/codemancode/carrierwave-sharefile Adds "ShareFile":https://sharefile.com storage for CarrierWave.
 "carrierwave-data-uri":https://github.com/timsly/carrierwave-data-uri Plugin that allows create image from data uri
 "carrierwave-base64":https://github.com/lebedev-yury/carrierwave-base64 Another plugin that handles uploads from data uri encoded as base64
+"carrierwave-bombshelter":https://github.com/DarthSim/carrierwave-bombshelter A plugin to protect your uploaders from "image bombs":https://www.bamsoftware.com/hacks/deflate.html (such as specifically crafted PNGs that will cause OOM errors when processed by ImageMagick)
 
 h4. How-tos
 

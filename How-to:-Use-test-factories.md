@@ -5,14 +5,13 @@ Whereas other gems such as Paperclip allow you to sham mounted uploaders as Stri
 Here is an example _blueprints.rb_ file:
 
 ```ruby
-Sham.image { File.open("#{Rails.root}/test/fixtures/files/rails.png") }
 User.blueprint do
-  avatar { Sham.image }
+  avatar { File.open("#{Rails.root}/test/fixtures/files/rails.png") }
 end
 ```
 
 EDIT:  
-I belive StringIO's also work
+I believe StringIO's also work.
 
 ## FactoryGirl
 

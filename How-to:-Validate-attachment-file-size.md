@@ -1,4 +1,10 @@
-You can use a pre-made ActiveModel validator such as the one provided by the [file_validators](https://github.com/musaffa/file_validators) gem.
+You can use a pre-made ActiveModel validator such as the one provided by the [file_validators](https://github.com/musaffa/file_validators) gem. First, add the gem to your Gemfile.
+
+Then, add the validation rule to your **model** (_not_ your Uploader class), like this (see the [documentation](https://github.com/musaffa/file_validators) for more options):
+
+```ruby
+  validates :avatar, file_size: { less_than: 2.gigabytes }
+```
 
 ***
 

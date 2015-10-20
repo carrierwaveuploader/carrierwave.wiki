@@ -1,0 +1,1 @@
+[video_thumbnailer](https://github.com/neenamathew/Video-Thumbnailer) A plugin that generate thumbnails for your videos.

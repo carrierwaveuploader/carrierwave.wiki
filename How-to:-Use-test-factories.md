@@ -52,7 +52,10 @@ Attaching a file to a Fabrication object can be done in an after_create block:
 Fabricator(:brand) do
   name "My Brand"
   description "Foo"
-  after_create { |brand| brand.file = File.open(File.join(Rails.root,'spec','support','brands','logos','logo_image.jpg')) } # has to exist
+  file do
+    # you'll get an error if the file doesn't exist
+    File.open(File.join(Rails.root, 'spec', 'support', 'logo_image.jpg'))
+  end
 end
 ```
 

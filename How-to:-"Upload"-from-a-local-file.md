@@ -13,8 +13,8 @@ If you are using multiple file uploads (e.g: using a Postgresql Array field), yo
 ```ruby
 restaurant = Restaurant.create!(name: "McDonald's")
 restaurant.logos = [
-  Pathname.new("/Users/n/Downloads/logo_1.jpg").open,
-  Pathname.new("/Users/n/Downloads/logo_2.jpg").open
+  Pathname.new("/path/to/file/logo_1.jpg").open,
+  Pathname.new("/path/to/file/logo_2.jpg").open
 ]
 restaurant.save!
 ```

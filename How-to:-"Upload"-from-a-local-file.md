@@ -7,3 +7,14 @@ restaurant = Restaurant.create!(name: "McDonald's")
 restaurant.logo = Rails.root.join("db/images/mcdonalds_logo.png").open
 restaurant.save!
 ```
+
+If you are using multiple file uploads (e.g: using a Postgresql Array field), you should be able to upload programmatically using:
+
+```ruby
+restaurant = Restaurant.create!(name: "McDonald's")
+restaurant.logos = [
+  Pathname.new("/Users/n/Downloads/logo_1.jpg").open,
+  Pathname.new("/Users/n/Downloads/logo_2.jpg").open
+]
+restaurant.save!
+```

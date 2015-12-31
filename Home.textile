@@ -25,6 +25,7 @@ h4. Example applications
 "Rails 2.3.5 example by jnicklas":http://github.com/jnicklas/carrierwave-example-app
 "Carrierwave, DataMapper, & Sinatra starring in 'Imagine the Possibilities' by foysavas":https://gist.github.com/804502
 "Multiple file uploads with Ajax, Carrierwave, & Mongoid":https://github.com/huobazi/ajax-upload-with-carrierwave-mongoid
+"Multiple Images Uploading With CarrierWave and PostgreSQL Array":https://github.com/bobintornado/sample-gallery-app-with-carrierwave
 
 h4. Add-ons
 

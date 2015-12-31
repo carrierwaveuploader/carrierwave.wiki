@@ -114,6 +114,7 @@ h4. How-tos
 [[How to: Prevent CarrierWave from locking the DB row of your object while it's processing the image attached to that object]]
 [[How to: Keep (not replace) files on nested edits]]
 [[How to: use with PaperTrail]]
+[[How to: Add more files and remove single file when using default multiple file uploads feature]]
 
 h4. Blog posts
 

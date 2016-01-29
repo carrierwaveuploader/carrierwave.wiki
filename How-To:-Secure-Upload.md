@@ -1,4 +1,4 @@
-Uploading files to their default directory in the Public folder can be dangerous if you're looking to restrict who can download the file. You will need to avoid uploading files to this Public directory at all cost. Instead, in the root of your folder, you can upload the file and it will by default not be accessible. We will be creating a `download` in the file controller. This way, you can use authorization (like cancan) to permit access to certain files using download.
+Uploading files to their default directory in the Public folder can be dangerous if you're looking to restrict who can download the file. You will need to avoid uploading files to this Public directory at all cost. Instead, you can upload the file to the root of your folder where it will be inaccessible by default. We will be creating a `download` in the file controller. This way, you can use authorization (like cancan) to permit access to certain files using download.
 
 There are two ways of getting to this result, choose which you find better, don't apply both:
 

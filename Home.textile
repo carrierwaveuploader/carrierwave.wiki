@@ -29,6 +29,7 @@ h4. Example applications
 
 h4. Add-ons
 
+"carrierwave-audio":https://github.com/TrevorHinesley/carrierwave-audio SoX audio file compression and watermarking
 "carrierwave-unoconv":https://github.com/crazymykl/carrierwave-unoconv LibreOffice conversion support via "unoconv":https://github.com/dagwieers/unoconv
 "carrierwave-imagesorcery":https://github.com/WaYdotNET/carrierwave-imagesorcery ImageSorcery support
 "carrierwave-datamapper":https://github.com/jnicklas/carrierwave-datamapper Datamapper support

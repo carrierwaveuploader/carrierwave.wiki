@@ -1,4 +1,4 @@
-When uploading images, adding more that 1 process to a version can cause RMagick or MiniMagick to run multiple commands. This leads to slower processing times and increased file sizes.
+When uploading images, adding more than 1 process to a version can cause RMagick or MiniMagick to run multiple commands. This leads to slower processing times and increased file sizes.
 
 MiniMagick has a solution for this.
 

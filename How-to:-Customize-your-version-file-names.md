@@ -4,7 +4,7 @@ In the current version of CarrierWave if you have an uploader defined like this:
 class LogoUploader < CarrierWave::Uploader::Base 
   # ... 
   def filename 
-    "original.#{model.logo.file.extension}" if original_filename 
+    "original_#{model.logo.file.extension}" if original_filename 
   end 
   version :small do 
     process :resize_to_fit => [190, 190] 

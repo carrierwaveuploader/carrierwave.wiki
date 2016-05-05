@@ -69,6 +69,7 @@ h4. Add-ons
 "carrierwave-base64":https://github.com/lebedev-yury/carrierwave-base64 Another plugin that handles uploads from data uri encoded as base64
 "carrierwave-bombshelter":https://github.com/DarthSim/carrierwave-bombshelter A plugin to protect your uploaders from "image bombs":https://www.bamsoftware.com/hacks/deflate.html (such as specifically crafted PNGs that will cause OOM errors when processed by ImageMagick)
 "carrierwave-jpegtran":https://github.com/dimko/carrierwave-jpegtran JPEG optimization using jpegtran or MozJPEG.
+"metaware/carrierwave-google-storage":https://github.com/metaware/carrierwave-google-storage Carrierwave Google Storage adapter that relies on the official `gcloud` library instead of Fog.
 
 h4. How-tos
 

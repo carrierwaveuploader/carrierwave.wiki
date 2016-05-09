@@ -16,6 +16,7 @@ CarrierWave.configure do |config|
 
   config.fog_directory = 'my_private_container'
   config.fog_public = false
+  config.fog_authenticated_url_expiration = 1.minute
 end
 ```
 

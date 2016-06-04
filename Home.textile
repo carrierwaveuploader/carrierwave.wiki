@@ -32,8 +32,6 @@ h4. Add-ons
 | Link | Description |
 | "carrierwave-audio":https://github.com/TrevorHinesley/carrierwave-audio | SoX audio file compression and watermarking |
 | "carrierwave-unoconv":https://github.com/crazymykl/carrierwave-unoconv | LibreOffice conversion support via "unoconv":https://github.com/dagwieers/unoconv |
-| "carrierwave-audio":https://github.com/TrevorHinesley/carrierwave-audio | SoX audio file compression and watermarking |
-| "carrierwave-unoconv":https://github.com/crazymykl/carrierwave-unoconv | LibreOffice conversion support via "unoconv":https://github.com/dagwieers/unoconv |
 | "carrierwave-imagesorcery":https://github.com/WaYdotNET/carrierwave-imagesorcery | ImageSorcery support |
 | "carrierwave-datamapper":https://github.com/jnicklas/carrierwave-datamapper | Datamapper support |
 | "carrierwave-mongoid":https://github.com/jnicklas/carrierwave-mongoid | Mongoid and GridFS support |

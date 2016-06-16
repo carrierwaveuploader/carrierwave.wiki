@@ -18,3 +18,13 @@ restaurant.logos = [
 ]
 restaurant.save!
 ```
+
+Load all `jpeg` match `Filename == id` from some local path
+```ruby
+@images = Dir.glob("some/local/path/*.jpeg")
+@images.each do |i|
+  id=File.basename(i).gsub('.jpeg','');
+  t=Product.where(id:id).first;
+  t.images=[Pathname.new(i).open];
+end
+```

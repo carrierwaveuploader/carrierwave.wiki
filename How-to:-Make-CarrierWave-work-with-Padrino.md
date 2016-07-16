@@ -1,9 +1,9 @@
 There are a few interesting things about using CarrierWave with Padrino which you'll need to know in order to get them to work together seamlessly. 
 
-First, you can require CarrierWave like this in your Padrino application's gem file:
+First, you can require CarrierWave like this in your Padrino application's gem file (please note that you will need to specify which ORM you intend to use. The example below uses Active Record):
 
 ```ruby
-gem 'carrierwave', :require => 'carrierwave'
+gem 'carrierwave', :require => ['carrierwave', 'carrierwave/orm/activerecord']
 ```
 
 If you want to require a specific ORM to work with CarrierWave, you can put that in the Gemfile too:

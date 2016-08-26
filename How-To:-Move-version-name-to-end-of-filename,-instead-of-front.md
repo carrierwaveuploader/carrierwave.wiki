@@ -14,40 +14,39 @@ class AvatarUploader < CarrierWave::Uploader::Base
 end
 ```
 
-An uploaded file named `foo.jpg` will get stored with the following versions:
+An uploaded file named `foo.jpg` will get stored as the following version filenames:
 
-  * foo.jpg
-  * square_foo.jpg
-  * square_large_foo.jpg
-  * square_small_foo.jpg
+* foo.jpg
+* square_foo.jpg
+* square_large_foo.jpg
+* square_small_foo.jpg
 
-These do not group nicely when sorted by filename. If you prefer to have the version name (e.g.: `square_large`) *suffixed* to the filename instead of prefixed, you can override the methods that generate these with a monkey-patch like this:
+These do not group nicely when sorted by filename. If you prefer to have the version name (e.g.: `square_large`) *suffixed* to the filename instead of prefixed, you can override the `full_filename` and `original_filename` methods in your uploader class as follows:
 
 ```ruby
-module CarrierWave
-  module Uploader
-    module Versions
-      def full_filename(for_file)
-        parent_name = super(for_file)
-        ext         = File.extname(parent_name)
-        base_name   = parent_name.chomp(ext)
-        [base_name, version_name].compact.join('_') + ext
-      end
+class AvatarUploader < CarrierWave::Uploader::Base
+  # ...
 
-      def full_original_filename
-        parent_name = super
-        ext         = File.extname(parent_name)
-        base_name   = parent_name.chomp(ext)
-        [base_name, version_name].compact.join('_') + ext
-      end
+  def full_filename(for_file)
+    if parent_name = super(for_file)
+      extension = File.extname(parent_name)
+      base_name = parent_name.chomp(extension)
+      [base_name, version_name].compact.join("_") + extension
     end
+  end
+
+  def full_original_filename
+    parent_name = super
+    extension = File.extname(parent_name)
+    base_name = parent_name.chomp(extension)
+    [base_name, version_name].compact.join("_") + extension
   end
 end
 ```
 
-This causes the following version filenames to be generated instead:
+Now the following version filenames will be generated:
 
-  * foo.jpg
-  * foo_square.jpg
-  * foo_square_large.jpg
-  * foo_square_small.jpg
+* foo.jpg
+* foo_square.jpg
+* foo_square_large.jpg
+* foo_square_small.jpg

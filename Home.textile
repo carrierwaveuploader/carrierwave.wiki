@@ -119,6 +119,7 @@ h4. How-tos
 [[How to: Keep (not replace) files on nested edits]]
 [[How to: use with PaperTrail]]
 [[How to: Add more files and remove single file when using default multiple file uploads feature]]
+[[How to: Secure uploaded file in S3 and make it only accessible by supplying secret token?]]
 
 h4. Blog posts
 

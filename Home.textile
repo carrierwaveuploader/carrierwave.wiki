@@ -42,7 +42,7 @@ h4. Add-ons
 | "carrierwave_backgrounder":https://github.com/lardawge/carrierwave_backgrounder | Background processing support with Delayed Job, Resque, GirlFriday, Qu or Sidekiq |
 | "carrierwave-orm-mongoo":http://rubygems.org/gems/carrierwave-orm-mongoo | Mongoo support |
 | "carrierwave-neo4j":https://github.com/reu/carrierwave-neo4j | Neo4j support |
-| "carrierwave-neo4j-data-uri":https://github.com/vishalgarg231/carrierwave-neo4j-data-uri | Neo4j support |
+| "carrierwave-neo4j-data-uri":https://github.com/vishalgarg231/carrierwave-neo4j-data-uri |Carrierwave Neo4j plugin that allows to create image from data uri |
 | "carrierwave-aws":https://github.com/sorentwo/carrierwave-aws | An aws-sdk based storage alternative to Fog |
 | "carrierwave-meta":https://github.com/gzigzigzeo/carrierwave-meta | File's metadata saving plugin for carrierwave |
 | "carrierwave_direct":https://github.com/dwilkie/carrierwave_direct | Process your uploads in the background by uploading directly to S3 |

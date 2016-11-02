@@ -126,7 +126,7 @@ h4. How-tos
 h4. Blog posts
 
 "Functional tests with Carrierwave":http://nicholshayes.co.uk/blog/?p=405
-"How to use Delayed Job to handle your Carrierwave processing":http://www.freezzo.com/2011/01/06/how-to-use-delayed-job-to-handle-your-carrierwave-processing/
+"How to use Delayed Job to handle your Carrierwave processing":http://www.freezzo.com/2011/01/06/how-to-use-delayed-job-to-handle-your-carrierwave-processing/ => 404
 "Migrating from attachment_fu to CarrierWave":http://ruby.simapse.com/2011/03/migrate-attachmentfu-to-carrierwave.html => 404
 "File Uploads with Rails 3, Plupload, and CarrierWave":http://neovintage.blogspot.com/2010/06/file-uploads-with-rails-3-plupload-and.html
 "Full Control over Changing (S3) Upload Path Name":http://code.dblock.org/ShowPost.aspx?id=187

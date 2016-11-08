@@ -145,4 +145,3 @@ h4. Blog posts
 "Processing images with CarrierWave":http://rubysource.com/processing-images-with-carrierwave/
 "Multiple Images Uploading With CarrierWave and PostgreSQL Array":http://bobintornado.github.io/rails/2015/12/29/Multiple-Images-Uploading-With-CarrierWave-and-PostgreSQL-Array.html
 "Rails 5 and CarrierWave":http://medium.com/@mauddev/rails-5-and-carrierwave-53960ec20c4b#.gp03scdf6
-Also checkout "CarrierWave on Hacker Notes":http://www.hackernotes.org/carrierwaveuploader/carrierwave

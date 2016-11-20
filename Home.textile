@@ -133,7 +133,7 @@ h4. Blog posts
 "Adding additional processing support to CarrierWave":http://blog.thefrontiergroup.com.au/2011/03/adding-additional-to-carrierwave/
 "CarrierWave and Ruby 1.9.2 and Other Tips":http://scottw.com/carrierwave-ruby-1-9-2 => 404
 "Saving Best Image Geometry":http://code.dblock.org/ShowPost.aspx?id=194
-"Mocking Fog when using it with Carrierwave":http://www.engineyard.com/blog/2011/mocking-fog-when-using-it-with-carrierwave/
+"Mocking Fog when using it with Carrierwave":http://www.engineyard.com/blog/2011/mocking-fog-when-using-it-with-carrierwave/ => 404
 "Extract Geolocation Image EXIF Data using RMagick on Heroku":http://hasmanyfollows.com/2011/06/03/extracting-geolocation-image-data-with-carrierwave-and-rmagick-on-heroku/
 "Custom RSpec be_square matcher for CarrierWave":http://sleeplesscoding.blogspot.com/2011/07/custom-rspec-besquare-matcher-for.html
 "A Gentle Introduction to CarrierWave":http://www.engineyard.com/blog/2011/a-gentle-introduction-to-carrierwave

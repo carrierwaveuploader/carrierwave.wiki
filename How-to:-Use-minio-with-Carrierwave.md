@@ -22,6 +22,6 @@ CarrierWave.configure do |config|
     endpoint:              'https://play.minio.io:9000', # Required, otherwise defauls to nil
     path_style:         true                             # Required
   }
-  config.fog_directory  = 'carrierwave'
+  config.fog_directory  = 'carrierwave'					 # Bucket name
 end
 ```

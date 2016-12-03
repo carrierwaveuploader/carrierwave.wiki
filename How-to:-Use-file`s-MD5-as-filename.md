@@ -19,7 +19,7 @@ class Asset
   mount_uploader :data, AssetUploader
   validates_uniqueness_of :md5
 
-  before_save :update_data_attributes
+  before_validation :update_data_attributes
 
   private
 

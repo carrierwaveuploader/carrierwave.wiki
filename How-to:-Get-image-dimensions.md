@@ -1,6 +1,8 @@
 ImageMagick can tell you the dimensions (width and height) of an image.
 
-If you assign the dimensions to the model (that you've mounted the uploader to) in a custom processor, that will be saved along with the image path when you upload.
+If you assign the dimensions to the model (that you've mounted the uploader to) in a custom processor, that will be saved along with the image path when you upload.  
+
+Note: This may be obvious for most people reading this, but you will need to set up a field in your model that corresponds with model.width & model.height.
 
 ## Shelling out manually
 

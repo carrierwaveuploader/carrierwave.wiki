@@ -2,7 +2,7 @@ When uploading images, adding more that 1 process to a version can cause RMagick
 
 MiniMagick has a solution for this.
 
-https://github.com/minimagick/minimagick/blob/master/lib/mini_magick/image.rb#L376
+https://github.com/minimagick/minimagick/blob/master/lib/mini_magick/image.rb#L380
 ```ruby
     # You can use multiple commands together using this method. Very easy to use!
     #

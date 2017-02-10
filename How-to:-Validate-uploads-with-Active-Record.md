@@ -8,7 +8,7 @@ validates_presence_of :avatar
 or, when using the mount_on option
 
 ```ruby
-mount_uploader :avatar, AvatarUploader, :on => :file_name
+mount_uploader :avatar, AvatarUploader, :mount_on => :file_name
 validates_presence_of :avatar
 ```
 

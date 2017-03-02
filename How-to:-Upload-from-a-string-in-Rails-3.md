@@ -45,3 +45,17 @@ class DropboxFile < ActiveRecord::Base
   end
 end
 ```
+
+Also, there is another quick solution, more clear. We can use Ruby's singleton method:
+
+```ruby
+def perform
+  io = StringIO.new("foobar")
+
+  def io.original_filename
+    "export.pdf"
+  end
+
+  Task.create(file: io)
+end
+```	

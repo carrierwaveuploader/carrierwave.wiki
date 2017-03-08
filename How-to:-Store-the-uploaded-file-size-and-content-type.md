@@ -26,12 +26,8 @@ Add your attributes into your model.(file_size and content_type).
 In your Uploader add this:
 
 ```ruby
-require 'carrierwave/processing/mime_types'
-
 class PictureUploader < CarrierWave::Uploader::Base
- include CarrierWave::MimeTypes
-  
-  process :set_content_type
+
   process :save_content_type_and_size_in_model
 
   def save_content_type_and_size_in_model

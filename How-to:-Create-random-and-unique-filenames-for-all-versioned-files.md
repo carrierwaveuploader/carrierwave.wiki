@@ -26,6 +26,26 @@ class PhotoUploader < CarrierWave::Uploader::Base
 end
 ```
 
+Here is a proposition for when you upload multiple files for one instance:
+
+```ruby
+def filename
+  "#{secure_token}.#{file.extension}" if original_filename.present?
+end
+
+def secure_token
+  media_secure_token_var = :"@#{mounted_as}_secure_token"
+  media_original_filename_var = :"@#{mounted_as}_original_filename"
+ 
+  unless model.instance_variable_get(media_original_filename_var) == original_filename
+    model.instance_variable_set(media_original_filename_var, original_filename)
+    model.instance_variable_set(media_secure_token_var, SecureRandom.uuid)
+  end
+
+  model.instance_variable_get(media_secure_token_var)
+end
+```
+
 ## Note
 
 If you do ```recreate_versions!``` this method will encode the filename of the previously encoded name, which will result in a new name.

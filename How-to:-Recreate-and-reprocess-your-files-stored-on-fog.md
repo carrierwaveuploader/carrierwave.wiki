@@ -12,7 +12,7 @@ YourModel.find_each do |ym|
     ym.process_your_uploader_upload = true # only if you use carrierwave_backgrounder
     ym.your_uploader.cache_stored_file! 
     ym.your_uploader.retrieve_from_cache!(ym.your_uploader.cache_name) 
-    ym.your_uploader.recreate_versions! 
+    ym.your_uploader.recreate_versions!(:version1, :version2) 
     ym.save! 
   rescue => e
     puts  "ERROR: YourModel: #{ym.id} -> #{e.to_s}"
@@ -24,4 +24,8 @@ The trick here is that when you call retrieve_from_cache!, your_uploader.file be
 
 Also with `carrierwave_backgrounder` you need to set `process_#{uploader}_upload` flag to `true`, otherwise it won't generate versions.
 
+### If processing lots of files and using too much tmp you can call:
+```ruby
+CarrierWave.clean_cached_files!
+```
 Good luck!

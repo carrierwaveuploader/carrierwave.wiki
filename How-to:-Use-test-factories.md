@@ -22,7 +22,7 @@ FactoryGirl.define do
   factory :brand do
     name "My Brand"
     description "Foo"
-    logo { Rack::Test::UploadedFile.new(File.join(Rails.root, 'spec', 'support', 'brands', 'logos', 'logo_image.jpg')) }
+    logo { Rack::Test::UploadedFile.new(File.join(Rails.root, 'spec', 'support', 'brands', 'logos', 'logo_image.jpg'), 'image/jpg') }
   end
 end
 ```

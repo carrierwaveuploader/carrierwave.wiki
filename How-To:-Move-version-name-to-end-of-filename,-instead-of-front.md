@@ -31,6 +31,7 @@ class AvatarUploader < CarrierWave::Uploader::Base
     if parent_name = super(for_file)
       extension = File.extname(parent_name)
       base_name = parent_name.chomp(extension)
+      base_name = base_name.partition('_').last if version_name.present?
       [base_name, version_name].compact.join("_") + extension
     end
   end
@@ -39,6 +40,7 @@ class AvatarUploader < CarrierWave::Uploader::Base
     parent_name = super
     extension = File.extname(parent_name)
     base_name = parent_name.chomp(extension)
+    base_name = base_name.partition('_').last if version_name.present?
     [base_name, version_name].compact.join("_") + extension
   end
 end

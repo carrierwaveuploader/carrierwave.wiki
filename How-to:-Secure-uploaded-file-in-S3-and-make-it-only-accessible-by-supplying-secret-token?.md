@@ -1,6 +1,6 @@
 Just put 2 additional methods like so:
 
-```
+```ruby
 class ExampleUploader < CarrierWave::Uploader::Base
 
   # the rest of uploader

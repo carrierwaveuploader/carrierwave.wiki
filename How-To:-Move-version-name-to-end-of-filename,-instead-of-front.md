@@ -32,7 +32,7 @@ class AvatarUploader < CarrierWave::Uploader::Base
       extension = File.extname(parent_name)
       base_name = parent_name.chomp(extension)
       if version_name
-        base_name = base_name.reverse.chomp(version_name.to_s.reverse).reverse.from(1)
+        base_name = base_name[version_name.size.succ..-1]
       end
       [base_name, version_name].compact.join("_") + extension
     end
@@ -43,7 +43,7 @@ class AvatarUploader < CarrierWave::Uploader::Base
     extension = File.extname(parent_name)
     base_name = parent_name.chomp(extension)
     if version_name
-      base_name = base_name.reverse.chomp(version_name.to_s.reverse).reverse.from(1)
+      base_name = base_name[version_name.size.succ..-1]
     end
     [base_name, version_name].compact.join("_") + extension
   end

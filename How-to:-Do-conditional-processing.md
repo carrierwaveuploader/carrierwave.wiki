@@ -17,7 +17,8 @@ If you'll use `content_type` method make sure to include the `MimeTypes` module:
 
 ```ruby
 class AttachmentUploader < CarrierWave::Uploader::Base
-  include CarrierWave::MimeTypes
+  # include CarrierWave::MimeTypes
+  # ^ Include MimeTypes for CarrierWave versions < 1.0.0
 
   # Call method
   process :set_content_type
@@ -43,4 +44,3 @@ def image?(new_file)
     end
 end
 ```
-

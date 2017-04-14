@@ -4,7 +4,8 @@ If you need to save content type in your model, you could use this:
 require 'carrierwave/processing/mime_types'
 
 class MyUploader < CarrierWave::Uploader::Base
-  include CarrierWave::MimeTypes
+  # include CarrierWave::MimeTypes
+  # ^ Include MimeTypes for CarrierWave versions < 1.0.0
 
   process :save_content_type_in_model
 

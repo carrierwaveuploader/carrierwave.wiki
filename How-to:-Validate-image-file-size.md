@@ -1,4 +1,4 @@
-CarrierWave supports this by defining a `size_range` method inside your uploader class. The method should return a `Range` for minimum/maximum allowed file size **in bytes**. For example, to allow a size of greater than or equal to 1 byte and less than or equal to 10 MB, you'd do:
+CarrierWave supports this since version 1.0.0.beta (2016-09-08) by defining a `size_range` method inside your uploader class. The method should return a `Range` for minimum/maximum allowed file size **in bytes**. For example, to allow a size of greater than or equal to 1 byte and less than or equal to 10 MB, you'd do:
 
 ```ruby
 def size_range

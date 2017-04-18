@@ -1,3 +1,17 @@
+CarrierWave supports this by defining a `size_range` method inside your uploader class. The method should return a `Range` for minimum/maximum allowed file size **in bytes**. For example, to allow a size of greater than or equal to 1 byte and less than or equal to 10 MB, you'd do:
+
+```ruby
+def size_range
+  1..10.megabytes
+end
+```
+
+Note that error messages are displayed in bytes. Also, the validation runs not only for the uploaded image, but for all versions as well (most probably a bug).
+
+Implementation PR: https://github.com/carrierwaveuploader/carrierwave/pull/1026
+
+***
+
 You can use a pre-made ActiveModel validator such as the one provided by the [file_validators](https://github.com/musaffa/file_validators) gem. First, add the gem to your Gemfile.
 
 Then, add the validation rule to your **model** (_not_ your Uploader class), like this (see the [documentation](https://github.com/musaffa/file_validators) for more options):

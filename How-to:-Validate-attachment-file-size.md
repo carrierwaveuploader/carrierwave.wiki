@@ -1,0 +1,1 @@
+Moved to [[How to: Validate image file size]]

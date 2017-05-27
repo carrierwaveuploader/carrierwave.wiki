@@ -81,8 +81,8 @@ This code will strip all profiles except 'xmp' then add the 'sRGB.icc' profile.
 * Removing a profile is done with `+profile`.  Not exactly intuitive, but it does the job.
 * MiniMagick uses method missing to create the args, so `c.rotate "90"` turns into `-rotate \"90\"`.
 
-* Full list of `mogrify` arguments - http://www.imagemagick.org/www/command-line-options.html
-* Notes on geometry which is used by many of the commands - http://www.imagemagick.org/www/command-line-processing.html#geometry
+* Full list of `mogrify` arguments - https://www.imagemagick.org/script/command-line-options.php
+* Notes on geometry which is used by many of the commands - https://www.imagemagick.org/script/command-line-options.php#geometry
 
 The code above assumes MiniMagick 4 or higher. To add an arg that starts with a '+', like the `+profile` arg, in MiniMagick 3.x we need to use the `push` method followed by the `+` method.  The `+` method turns the previously pushed arg into a '+' arg and then adds the passed options to it.
 

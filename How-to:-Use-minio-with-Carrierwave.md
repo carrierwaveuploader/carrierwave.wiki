@@ -25,3 +25,5 @@ CarrierWave.configure do |config|
   config.fog_directory  = 'carrierwave'					 # Bucket name
 end
 ```
+
+You might need to check https://github.com/minio/minio/issues/2326 to fix the 'Provided header does not match what was computed.' error.

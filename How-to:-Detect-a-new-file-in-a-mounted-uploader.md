@@ -11,3 +11,5 @@ class User < ActiveRecord::Base
   end
 end
 ```
+
+ps: Does not seem to work 

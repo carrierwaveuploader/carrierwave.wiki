@@ -1,5 +1,3 @@
-THIS ENTIRE SOLUTION IS NOT WORKING, ANYONE HAVE AN IDEA????
-
 In the current version of CarrierWave if you have an uploader defined like this:
 
 ```ruby

@@ -73,6 +73,7 @@ h4. Add-ons
 | "carrierwave-bombshelter":https://github.com/DarthSim/carrierwave-bombshelter | A plugin to protect your uploaders from "image bombs":https://www.bamsoftware.com/hacks/deflate.html (such as specifically crafted PNGs that will cause OOM errors when processed by ImageMagick) |
 | "carrierwave-jpegtran":https://github.com/dimko/carrierwave-jpegtran | JPEG optimization using jpegtran or MozJPEG. |
 | "metaware/carrierwave-google-storage":https://github.com/metaware/carrierwave-google-storage | Carrierwave Google Storage adapter that relies on the official `gcloud` library instead of Fog. |
+| "carrierwave-attachmentscanner":https://github.com/attachmentscanner/carrierwave-attachmentscanner | Scan Carrierwave uploads for viruses and malware (third party service). |
 
 h4. How-tos
 

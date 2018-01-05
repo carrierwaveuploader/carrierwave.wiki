@@ -57,8 +57,8 @@ When you run your test, in the middle of it all you'll see the path:
 
 So ignore the path parts before "uploads" and copy the picture file to the given location:
 
-    mkdir -p test/fixtures/files/uploads/staff_user/picture/762146111
-    cp mike.jpg test/fixtures/files/uploads/staff_user/picture/762146111/mike.jpg
+    mkdir -p test/fixtures/files/uploads/user/picture/762146111
+    cp mike.jpg test/fixtures/files/uploads/user/picture/762146111/mike.jpg
 
 With that accomplished, your test data will now have mike.jpg available to the test fixture data.  Be aware that if you have a test that removes this record or this picture the file will no longer be available in subsequent tests.  I recommend that if you have a test that is destructive of CarrierWave data you create a disposable record.
 

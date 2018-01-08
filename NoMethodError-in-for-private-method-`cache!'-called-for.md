@@ -1,0 +1,2 @@
+I am following this tutorial to clean up the directory temp : [link](https://github.com/carrierwaveuploader/carrierwave/wiki/How-to:-Delete-cache-garbage-directories)
+, but I am getting no method error when upload: > private method `cache!' called for 

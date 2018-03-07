@@ -74,6 +74,8 @@ h4. Add-ons
 | "carrierwave-jpegtran":https://github.com/dimko/carrierwave-jpegtran | JPEG optimization using jpegtran or MozJPEG. |
 | "metaware/carrierwave-google-storage":https://github.com/metaware/carrierwave-google-storage | Carrierwave Google Storage adapter that relies on the official `gcloud` library instead of Fog. |
 | "carrierwave-attachmentscanner":https://github.com/attachmentscanner/carrierwave-attachmentscanner | Scan Carrierwave uploads for viruses and malware (third party service). |
+| "carrierwave-i18n":https://github.com/carrierwaveuploader/carrierwave-i18n | Provides additional locales for CarrierWave, the classier solution for file uploads for Rails. |
+
 
 h4. How-tos
 

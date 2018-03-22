@@ -15,7 +15,7 @@ class FileUploader < CarrierWave::Uploader::Base
   # Replace "-resize 1200" with your settings
   def process_original(new_file)
     if version_name.nil?
-      system("mogrify -resize 1200 #{file.file}")
+      system("mogrify -resize '1200\>' #{file.file}")
     end
   end
 end

@@ -13,12 +13,12 @@ end
 EDIT:  
 I believe StringIO's also work.
 
-## FactoryGirl
+## FactoryBot
 
-Attaching a file to a FactoryGirl object is pretty much identical. 
+Attaching a file to a FactoryBot object is pretty much identical. 
 
 ```ruby
-FactoryGirl.define do
+FactoryBot.define do
   factory :brand do
     name "My Brand"
     description "Foo"
@@ -27,12 +27,12 @@ FactoryGirl.define do
 end
 ```
 
-As far as I can tell the curly braces are required to make FactoryGirl attach it lazily, i.e. whenever the factory is built.
+As far as I can tell the curly braces are required to make FactoryBot attach it lazily, i.e. whenever the factory is built.
 
 If you only need it available for persisted factories (made with `create`), you can simply do:
 
 ```ruby
-FactoryGirl.define do
+FactoryBot.define do
   factory :brand do
     name "My Brand"
     description "Foo"

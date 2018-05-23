@@ -43,3 +43,22 @@ If you want to set a specific file name for each version, you cannot simply nest
 ```
 
 Given the original example, the result of this code will be a file named `original.jpg`, plus the version files `small.png` and `icon.png`
+
+If you want to save the version file into a different directory, you will need to override the store_dir method for the version file.  An example would look like this:
+
+```ruby
+  def filename 
+    "original.#{model.logo.file.extension}" if original_filename 
+  end 
+  version :small do 
+    process :resize_to_limit => [190,190] 
+    process :convert => 'png' 
+    def store_dir (for_file = model.logo.file)
+      "uploads/smallPngs"
+    end
+    def full_filename (for_file = model.logo.file) 
+      "small.png" 
+    end 
+  end 
+```
+This will result in a file /public/uploads/smallPngs/small.png (rails 5).  

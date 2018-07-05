@@ -54,7 +54,7 @@ Fabricator(:brand) do
   description "Foo"
   file do
     # you'll get an error if the file doesn't exist
-    File.open(File.join(Rails.root, 'spec', 'support', 'logo_image.jpg'))
+    Rails.root.join('spec/support/logo_image.jpg').open
   end
 end
 ```
@@ -67,8 +67,8 @@ Fabricator(:brand) do
   description "Foo"
   file {
     ActionDispatch::Http::UploadedFile.new(
-      :tempfile => File.new(Rails.root.join("spec/fixtures/assets/example.jpg")),
-      :filename => File.basename(File.new(Rails.root.join("spec/fixtures/assets/example.jpg")))
+      tempfile: File.new(Rails.root.join("spec/fixtures/assets/example.jpg")),
+      filename: File.basename(File.new(Rails.root.join("spec/fixtures/assets/example.jpg")))
     )
   }
 end

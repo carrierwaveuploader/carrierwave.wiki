@@ -20,7 +20,7 @@ class ImageUploader <  CarrierWave::Uploader::Base
  
   def set_geometry
     manipulate! do |image|
-      @geometry = [image.columns, image.rows]
+      @geometry = image.dimensions
       image
     end
   end

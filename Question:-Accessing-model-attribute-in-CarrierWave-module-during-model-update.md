@@ -1,4 +1,4 @@
-I am trying to get access a model attribute within a CarrierWave uploader class during a model update.
+I am trying to access a model attribute within a CarrierWave uploader class during a model update.
 
 As I update the model, CarrierWave runs some processes to resize and create versions of the original image.
 

@@ -81,10 +81,14 @@ class ImagesController < ApplicationController
   end
 
   def remove_image_at_index(index)
-    remain_images = @gallery.images # copy the array
-    deleted_image = remain_images.delete_at(index) # delete the target image
-    deleted_image.try(:remove!) # delete image from S3
-    @gallery.images = remain_images # re-assign back
+     remain_images = @gallery.images
+     if index == 0 && @gallery.images.size == 1
+       @gallery.remove_images!
+     else
+       deleted_image = remain_images.delete_at(index) 
+       deleted_image.try(:remove!)
+       @gallery.images = remain_images
+     end
   end
 
   def images_params

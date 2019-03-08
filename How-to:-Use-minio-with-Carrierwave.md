@@ -23,6 +23,7 @@ CarrierWave.configure do |config|
     path_style:         true                             # Required
   }
   config.fog_directory  = 'carrierwave'					 # Bucket name
+  config.storage = :fog
 end
 ```
 

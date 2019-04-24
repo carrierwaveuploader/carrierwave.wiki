@@ -144,7 +144,22 @@ The stock recommendation is something like this:
   end
 ```
 
-Do NOT attempt to do something like this:
+Or if you don't want to go the sometimes tedious `filename` way:
+
+```ruby
+  def store_dir
+    "uploads/#{model.class.to_s.underscore}/#{mounted_as}/#{unguessable_reproducible_id}"
+  end
+
+  private
+
+  def unguessable_reproducible_id
+    secret = [ENV['CARRIERWAVE_SALT'], model.id].join('/')
+    Digest::SHA256.hexdigest(secret)
+  end
+```
+
+But do NOT attempt to do something like this:
 
 ```ruby
   def store_dir

@@ -39,8 +39,12 @@ If your /tmp dir gets full of rack tmp upload garbage, you can delete these in a
 class FileUploader < CarrierWave::Uploader::Base
   after :store, :delete_old_tmp_file
 
+  def sanitized_file
+    super
+  end
+
   # remember the tmp file
-  def cache!(new_file)
+  def cache!(new_file = sanitized_file)
     super
     @old_tmp_file = new_file
   end

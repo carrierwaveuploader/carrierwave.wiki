@@ -4,7 +4,7 @@ For instance, do this inside `seed.rb` to create a `Restaurant` instance with a 
 
 ```ruby
 restaurant = Restaurant.create!(name: "McDonald's")
-restaurant.logo = Rails.root.join("db/images/mcdonalds_logo.png").open
+restaurant.logo = Pathname.new(Rails.root.join("db/images/mcdonalds_logo.png")).open
 restaurant.save!
 ```
 

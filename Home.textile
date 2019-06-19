@@ -126,6 +126,7 @@ h4. How-tos
 [[How to: Add more files and remove single file when using default multiple file uploads feature]]
 [[How to: Secure uploaded file in S3 and make it only accessible by supplying secret token?]]
 [[How to: Use minio with Carrierwave]]
+[[How to: Add, remove and reorder images using multiple file upload]]
 
 h4. Blog posts
 

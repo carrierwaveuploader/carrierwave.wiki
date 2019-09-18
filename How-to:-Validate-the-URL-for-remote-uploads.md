@@ -74,14 +74,16 @@ describe User do
 end
 ```
 
-Here is an example using [factory_girl](https://github.com/thoughtbot/factory_girl) and the [FFaker](https://github.com/emmanueloga/ffaker) gem:
+Here is an example using [factory_bot](https://github.com/thoughtbot/factory_bot) and the [FFaker](https://github.com/emmanueloga/ffaker) gem:
 
 ```ruby
 # spec/factories.rb
-Factory.define :user do |f|
-  f.username { Faker::Internet.user_name }
-  f.remote_avatar_url { Faker::Internet.http_url }
+FactoryBot.define do
+  factory :user do |f|
+    f.username { Faker::Internet.user_name }
+    f.remote_avatar_url { Faker::Internet.http_url }
   
-  f.after_build { |f| FakeWeb.register_uri(:get, f.remote_avatar_url, :body => "OK") }
+    f.after_build { |f| FakeWeb.register_uri(:get, f.remote_avatar_url, :body => "OK") }
+  end
 end
 ```

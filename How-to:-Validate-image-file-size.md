@@ -2,7 +2,7 @@ CarrierWave supports this since version 1.0.0.beta (2016-09-08) by defining a `s
 
 ```ruby
 def size_range
-  1..10.megabytes
+  1.megabytes..10.megabytes
 end
 ```
 

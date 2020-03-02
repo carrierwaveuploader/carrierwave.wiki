@@ -135,7 +135,6 @@ h4. Blog posts
 "Migrating from attachment_fu to CarrierWave":http://ruby.simapse.com/2011/03/migrate-attachmentfu-to-carrierwave.html => 404
 "File Uploads with Rails 3, Plupload, and CarrierWave":http://neovintage.blogspot.com/2010/06/file-uploads-with-rails-3-plupload-and.html
 "Full Control over Changing (S3) Upload Path Name":http://code.dblock.org/ShowPost.aspx?id=187
-"Adding additional processing support to CarrierWave":http://blog.thefrontiergroup.com.au/2011/03/adding-additional-to-carrierwave/
 "CarrierWave and Ruby 1.9.2 and Other Tips":http://scottw.com/carrierwave-ruby-1-9-2 => 404
 "Saving Best Image Geometry":http://code.dblock.org/ShowPost.aspx?id=194
 "Mocking Fog when using it with Carrierwave":http://www.engineyard.com/blog/2011/mocking-fog-when-using-it-with-carrierwave/ => 404

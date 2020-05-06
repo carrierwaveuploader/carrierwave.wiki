@@ -2,7 +2,12 @@ minio is an Amazon S3 compatible object storage.
 
 see:  [https://minio.io/](https://minio.io/) 
 
-Use gems “fog-aws” and “carrierwave”
+In your Gemfile:
+
+```ruby
+gem 'carrierwave'
+gem 'fog-aws'
+```
 
 Set default configuration as mentioned below, if you wish to use different buckets/servers in
 different environments please set configuration in config/environments/ files

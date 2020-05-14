@@ -127,6 +127,7 @@ h4. How-tos
 [[How to: Secure uploaded file in S3 and make it only accessible by supplying secret token?]]
 [[How to: Use minio with Carrierwave]]
 [[How to: Add, remove and reorder images using multiple file upload]]
+[[How to: Set the content type using the UNIX file utility]]
 
 h4. Blog posts
 

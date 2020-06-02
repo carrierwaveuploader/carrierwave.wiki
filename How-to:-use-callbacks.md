@@ -43,7 +43,7 @@ class MyUploader < CarrierWave::Uploader::Base
   end
    
   def callback_method file
-   puts self.version_name
+    puts self.version_name
   end
 end
 ```

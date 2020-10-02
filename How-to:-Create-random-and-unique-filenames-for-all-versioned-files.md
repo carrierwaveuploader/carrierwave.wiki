@@ -82,7 +82,7 @@ The following will generate [hexadecimal](http://en.wikipedia.org/wiki/Hexadecim
 
 `someversion_43527f5b0d.jpg`
 
-The length of the random filename is determined by the paramater to `secure_token()` within the `filename` method. The shorter the filename, the more chance of duplicates occurring. Unless you have a specific need for shorter filenames, it is recommended to use unique filenames instead (see above).
+The length of the random filename is determined by the parameter to `secure_token()` within the `filename` method. The shorter the filename, the more chance of duplicates occurring. Unless you have a specific need for shorter filenames, it is recommended to use unique filenames instead (see above).
 
 ```ruby
 class PhotoUploader < CarrierWave::Uploader::Base

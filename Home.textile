@@ -76,6 +76,7 @@ h4. Add-ons
 | "carrierwave-attachmentscanner":https://github.com/attachmentscanner/carrierwave-attachmentscanner | Scan Carrierwave uploads for viruses and malware (third party service). |
 | "carrierwave-i18n":https://github.com/carrierwaveuploader/carrierwave-i18n | Provides additional locales for CarrierWave, the classier solution for file uploads for Rails. |
 | "carrierwave-color":https://github.com/sunny/carrierwave-color | Store the dominant color of images. |
+| "carrierwave-cloudflare":https://github.com/resume-io/carrierwave-cloudflare | Integrates Carrierwave with Cloudflare Image Resizing. |
 
 h4. How-tos
 

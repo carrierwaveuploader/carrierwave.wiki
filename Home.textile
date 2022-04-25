@@ -31,52 +31,52 @@ h4. Example applications
 h4. Add-ons
 
 | Link | Description |
-| "carrierwave-audio":https://github.com/TrevorHinesley/carrierwave-audio | SoX audio file compression and watermarking |
-| "carrierwave-unoconv":https://github.com/crazymykl/carrierwave-unoconv | LibreOffice conversion support via "unoconv":https://github.com/dagwieers/unoconv |
-| "carrierwave-imagesorcery":https://github.com/WaYdotNET/carrierwave-imagesorcery | ImageSorcery support |
-| "carrierwave-datamapper":https://github.com/jnicklas/carrierwave-datamapper | Datamapper support |
-| "carrierwave-mongoid":https://github.com/jnicklas/carrierwave-mongoid | Mongoid and GridFS support |
-| "carrierwave-sequel":https://github.com/jnicklas/carrierwave-sequel | Sequel support |
 | "carriercouch":https://github.com/shenoudab/carriercouch | CouchDB support |
-| "mm-carrierwave":http://rubygems.org/gems/mm-carrierwave | Mongo Mapper support |
-| "carrierwave_backgrounder":https://github.com/lardawge/carrierwave_backgrounder | Background processing support with Delayed Job, Resque, GirlFriday, Qu or Sidekiq |
-| "carrierwave-orm-mongoo":http://rubygems.org/gems/carrierwave-orm-mongoo | Mongoo support |
-| "carrierwave-neo4j":https://github.com/reu/carrierwave-neo4j | Neo4j support |
-| "carrierwave-neo4j-data-uri":https://github.com/vishalgarg231/carrierwave-neo4j-data-uri |Carrierwave Neo4j plugin that allows to create image from data uri |
-| "carrierwave-aws":https://github.com/sorentwo/carrierwave-aws | An aws-sdk based storage alternative to Fog |
-| "carrierwave-meta":https://github.com/gzigzigzeo/carrierwave-meta | File's metadata saving plugin for carrierwave |
-| "carrierwave_direct":https://github.com/dwilkie/carrierwave_direct | Process your uploads in the background by uploading directly to S3 |
-| "carrierwave-upyun":https://github.com/nowa/carrierwave-upyun | Yupoo "UpYun":http://www.upyun.com storage for CarrierWave |
 | "carrierwave-aliyun":https://github.com/huacnlee/carrierwave-aliyun | Aliyun OSS storage for  CarrierWave |
-| "carrierwave-riak":https://github.com/motske/carrierwave-riak | Riak Support |
-| "carrierwave-processing":https://github.com/fxposter/carrierwave-processing | Additional processing support for MiniMagick and RMagick |
-| "carrierwave-vips":https://github.com/eltiare/carrierwave-vips | Support for the VIPS image processing library, a fast and resource-efficient alternative to RMagick |
-| "carrierwave-daltonize":https://github.com/gingerlime/carrierwave-daltonize | Adds daltonize processing to carrierwave (using carrierwave-vips) |
-| "carrierwave-qiniu":https://github.com/huobazi/carrierwave-qiniu | "Qiniu":http://www.qiniutek.com/ storage support for CarrierWave |
-| "video_thumbnailer":https://github.com/neenamathew/Video-Thumbnailer | A plugin that generate thumbnail for the videos uploaded in the application. |
-| "carrierwave-ftp":https://github.com/luan/carrierwave-ftp | FTP storage support |
-| "carrierwave-video-thumbnailer":https://github.com/evrone/carrierwave-video-thumbnailer | Makes thumbnails for your videos |
-| "carrierwave-serializable":https://github.com/timsly/carrierwave-serializable | Allows mount uploader to serialized field |
-| "carrierwave-imageoptimizer":https://github.com/jtescher/carrierwave-imageoptimizer | Image optimization support for .jpeg, .gif, and .png formats |
-| "carrierwave-viewer":https://github.com/webgradus/carrierwave-viewer | Preview .doc, .ppt and .pdf docs with GroupDocs.com |
-| "carrierwave-cascade":https://github.com/kjg/carrierwave-cascade | Retrieve file from a secondary storage when the file is not in the primary storage. |
-| "carrierwave-webdav":https://github.com/qinix/carrierwave-webdav | WebDAV storage for carrierwave |
-| "carrierwave-dropbox":https://github.com/robin850/carrierwave-dropbox | Dropbox storage for CarrierWave. |
-| "carrierwave-mimetype-fu":https://github.com/deviantech/carrierwave-mimetype-fu | Automatically check content_type on upload and set proper file extension |
-| "carrierwave-encrypter-decrypter":https://github.com/ankit8898/carrierwave_encrypter_decrypter | Secure your uploaded files on server |
-| "newrelic-carrierwave":https://github.com/tehprofessor/newrelic-carrierwave | Adds carrierwave instrumentation for NewRelic (supports RMagick, MiniMagick, and VIPS). |
-| "carrierwave-truevault":https://github.com/codemancode/carrierwave-truevault | Adds "TrueVault":https://www.truevault.com storage for CarrierWave. |
-| "ianyamey/carrierwave-truevault":https://github.com/ianyamey/carrierwave-truevault | An alternative TrueVault add-on, using RestClient. |
-| "carrierwave-sharefile":https://github.com/codemancode/carrierwave-sharefile | Adds "ShareFile":https://sharefile.com storage for CarrierWave. |
-| "carrierwave-data-uri":https://github.com/timsly/carrierwave-data-uri | Plugin that allows create image from data uri |
+| "carrierwave-attachmentscanner":https://github.com/attachmentscanner/carrierwave-attachmentscanner | Scan Carrierwave uploads for viruses and malware (third party service). |
+| "carrierwave-audio":https://github.com/TrevorHinesley/carrierwave-audio | SoX audio file compression and watermarking |
+| "carrierwave-aws":https://github.com/sorentwo/carrierwave-aws | An aws-sdk based storage alternative to Fog |
 | "carrierwave-base64":https://github.com/lebedev-yury/carrierwave-base64 | Another plugin that handles uploads from data uri encoded as base64 |
 | "carrierwave-bombshelter":https://github.com/DarthSim/carrierwave-bombshelter | A plugin to protect your uploaders from "image bombs":https://www.bamsoftware.com/hacks/deflate.html (such as specifically crafted PNGs that will cause OOM errors when processed by ImageMagick) |
-| "carrierwave-jpegtran":https://github.com/dimko/carrierwave-jpegtran | JPEG optimization using jpegtran or MozJPEG. |
-| "metaware/carrierwave-google-storage":https://github.com/metaware/carrierwave-google-storage | Carrierwave Google Storage adapter that relies on the official `gcloud` library instead of Fog. |
-| "carrierwave-attachmentscanner":https://github.com/attachmentscanner/carrierwave-attachmentscanner | Scan Carrierwave uploads for viruses and malware (third party service). |
-| "carrierwave-i18n":https://github.com/carrierwaveuploader/carrierwave-i18n | Provides additional locales for CarrierWave, the classier solution for file uploads for Rails. |
-| "carrierwave-color":https://github.com/sunny/carrierwave-color | Store the dominant color of images. |
+| "carrierwave-cascade":https://github.com/kjg/carrierwave-cascade | Retrieve file from a secondary storage when the file is not in the primary storage. |
 | "carrierwave-cloudflare":https://github.com/resume-io/carrierwave-cloudflare | Integrates Carrierwave with Cloudflare Image Resizing. |
+| "carrierwave-color":https://github.com/sunny/carrierwave-color | Store the dominant color of images. |
+| "carrierwave-daltonize":https://github.com/gingerlime/carrierwave-daltonize | Adds daltonize processing to carrierwave (using carrierwave-vips) |
+| "carrierwave-data-uri":https://github.com/timsly/carrierwave-data-uri | Plugin that allows create image from data uri |
+| "carrierwave-datamapper":https://github.com/jnicklas/carrierwave-datamapper | Datamapper support |
+| "carrierwave-dropbox":https://github.com/robin850/carrierwave-dropbox | Dropbox storage for CarrierWave. |
+| "carrierwave-encrypter-decrypter":https://github.com/ankit8898/carrierwave_encrypter_decrypter | Secure your uploaded files on server |
+| "carrierwave-ftp":https://github.com/luan/carrierwave-ftp | FTP storage support |
+| "carrierwave-i18n":https://github.com/carrierwaveuploader/carrierwave-i18n | Provides additional locales for CarrierWave, the classier solution for file uploads for Rails. |
+| "carrierwave-imageoptimizer":https://github.com/jtescher/carrierwave-imageoptimizer | Image optimization support for .jpeg, .gif, and .png formats |
+| "carrierwave-imagesorcery":https://github.com/WaYdotNET/carrierwave-imagesorcery | ImageSorcery support |
+| "carrierwave-jpegtran":https://github.com/dimko/carrierwave-jpegtran | JPEG optimization using jpegtran or MozJPEG. |
+| "carrierwave-meta":https://github.com/gzigzigzeo/carrierwave-meta | File's metadata saving plugin for carrierwave |
+| "carrierwave-mimetype-fu":https://github.com/deviantech/carrierwave-mimetype-fu | Automatically check content_type on upload and set proper file extension |
+| "carrierwave-mongoid":https://github.com/jnicklas/carrierwave-mongoid | Mongoid and GridFS support |
+| "carrierwave-neo4j":https://github.com/reu/carrierwave-neo4j | Neo4j support |
+| "carrierwave-neo4j-data-uri":https://github.com/vishalgarg231/carrierwave-neo4j-data-uri |Carrierwave Neo4j plugin that allows to create image from data uri |
+| "carrierwave-orm-mongoo":http://rubygems.org/gems/carrierwave-orm-mongoo | Mongoo support |
+| "carrierwave-processing":https://github.com/fxposter/carrierwave-processing | Additional processing support for MiniMagick and RMagick |
+| "carrierwave-qiniu":https://github.com/huobazi/carrierwave-qiniu | "Qiniu":http://www.qiniutek.com/ storage support for CarrierWave |
+| "carrierwave-riak":https://github.com/motske/carrierwave-riak | Riak Support |
+| "carrierwave-sequel":https://github.com/jnicklas/carrierwave-sequel | Sequel support |
+| "carrierwave-serializable":https://github.com/timsly/carrierwave-serializable | Allows mount uploader to serialized field |
+| "carrierwave-sharefile":https://github.com/codemancode/carrierwave-sharefile | Adds "ShareFile":https://sharefile.com storage for CarrierWave. |
+| "carrierwave-truevault":https://github.com/codemancode/carrierwave-truevault | Adds "TrueVault":https://www.truevault.com storage for CarrierWave. |
+| "carrierwave-unoconv":https://github.com/crazymykl/carrierwave-unoconv | LibreOffice conversion support via "unoconv":https://github.com/dagwieers/unoconv |
+| "carrierwave-upyun":https://github.com/nowa/carrierwave-upyun | Yupoo "UpYun":http://www.upyun.com storage for CarrierWave |
+| "carrierwave-video-thumbnailer":https://github.com/evrone/carrierwave-video-thumbnailer | Makes thumbnails for your videos |
+| "carrierwave-viewer":https://github.com/webgradus/carrierwave-viewer | Preview .doc, .ppt and .pdf docs with GroupDocs.com |
+| "carrierwave-vips":https://github.com/eltiare/carrierwave-vips | Support for the VIPS image processing library, a fast and resource-efficient alternative to RMagick |
+| "carrierwave-webdav":https://github.com/qinix/carrierwave-webdav | WebDAV storage for carrierwave |
+| "carrierwave_backgrounder":https://github.com/lardawge/carrierwave_backgrounder | Background processing support with Delayed Job, Resque, GirlFriday, Qu or Sidekiq |
+| "carrierwave_direct":https://github.com/dwilkie/carrierwave_direct | Process your uploads in the background by uploading directly to S3 |
+| "ianyamey/carrierwave-truevault":https://github.com/ianyamey/carrierwave-truevault | An alternative TrueVault add-on, using RestClient. |
+| "metaware/carrierwave-google-storage":https://github.com/metaware/carrierwave-google-storage | Carrierwave Google Storage adapter that relies on the official `gcloud` library instead of Fog. |
+| "mm-carrierwave":http://rubygems.org/gems/mm-carrierwave | Mongo Mapper support |
+| "newrelic-carrierwave":https://github.com/tehprofessor/newrelic-carrierwave | Adds carrierwave instrumentation for NewRelic (supports RMagick, MiniMagick, and VIPS). |
+| "video_thumbnailer":https://github.com/neenamathew/Video-Thumbnailer | A plugin that generate thumbnail for the videos uploaded in the application. |
 
 h4. How-tos
 

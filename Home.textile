@@ -41,6 +41,7 @@ h4. Add-ons
 | "carrierwave-cascade":https://github.com/kjg/carrierwave-cascade | Retrieve file from a secondary storage when the file is not in the primary storage. |
 | "carrierwave-cloudflare":https://github.com/resume-io/carrierwave-cloudflare | Integrates Carrierwave with Cloudflare Image Resizing. |
 | "carrierwave-color":https://github.com/sunny/carrierwave-color | Store the dominant color of images. |
+| "carrierwave-colore":https://github.com/ifad/carrierwave-colore | CarrierWave adapter for the Colore document storage system. |
 | "carrierwave-daltonize":https://github.com/gingerlime/carrierwave-daltonize | Adds daltonize processing to carrierwave (using carrierwave-vips) |
 | "carrierwave-data-uri":https://github.com/timsly/carrierwave-data-uri | Plugin that allows create image from data uri |
 | "carrierwave-datamapper":https://github.com/jnicklas/carrierwave-datamapper | Datamapper support |
@@ -48,6 +49,7 @@ h4. Add-ons
 | "carrierwave-encrypter-decrypter":https://github.com/ankit8898/carrierwave_encrypter_decrypter | Secure your uploaded files on server |
 | "carrierwave-ftp":https://github.com/luan/carrierwave-ftp | FTP storage support |
 | "carrierwave-i18n":https://github.com/carrierwaveuploader/carrierwave-i18n | Provides additional locales for CarrierWave, the classier solution for file uploads for Rails. |
+| "carrierwave-imageoptim":https://github.com/nifuramu/carrierwave-imageoptim | This gem allows you to optimize CarrierWave images using the image_optim gem. |
 | "carrierwave-imageoptimizer":https://github.com/jtescher/carrierwave-imageoptimizer | Image optimization support for .jpeg, .gif, and .png formats |
 | "carrierwave-imagesorcery":https://github.com/WaYdotNET/carrierwave-imagesorcery | ImageSorcery support |
 | "carrierwave-jpegtran":https://github.com/dimko/carrierwave-jpegtran | JPEG optimization using jpegtran or MozJPEG. |

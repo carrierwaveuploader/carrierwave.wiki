@@ -7,6 +7,8 @@ module CarrierWave
     def quality(percentage)
       manipulate! do |img|
         img.write(current_path){ self.quality = percentage } unless img.quality == percentage
+        # for RMagic >= 5 use
+        # img.write(current_path) { |options| options.quality = percentage } unless img.quality == percentage
         img = yield(img) if block_given?
         img
       end

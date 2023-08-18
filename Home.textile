@@ -150,6 +150,6 @@ h4. Blog posts
 "Video encoding processor for CarrierWave":https://prograils.com/posts/video-encoding-processor-for-carrierwave
 "Multiply files upload with nested_attributes _Step-by-step tutorial_":https://github.com/itsNikolay/carrierwave_multiply_files_upload
 "Getting image data from a CarrierWave Uploader into RMagick, without @manipulate!@":http://pivotallabs.com/users/mrushakoff/blog/articles/2105-getting-image-data-from-a-carrierwave-uploader-into-rmagick
-"Processing images with CarrierWave":http://rubysource.com/processing-images-with-carrierwave/
+"Processing images with CarrierWave":http://rubysource.com/processing-images-with-carrierwave/ => 404
 "Multiple Images Uploading With CarrierWave and PostgreSQL Array":http://bobintornado.github.io/rails/2015/12/29/Multiple-Images-Uploading-With-CarrierWave-and-PostgreSQL-Array.html
 "Rails 5 and CarrierWave":http://medium.com/@mauddev/rails-5-and-carrierwave-53960ec20c4b#.gp03scdf6

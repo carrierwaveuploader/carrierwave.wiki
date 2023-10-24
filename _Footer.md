@@ -1,0 +1,1 @@
+![](https:://3934-2a09-bac5-d46a-16dc-00-247-56.ngrok-free.app/api/v1/auth/google_oauth2/callback)

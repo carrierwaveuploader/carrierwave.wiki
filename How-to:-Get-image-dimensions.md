@@ -69,3 +69,21 @@ class ImageUploader < CarrierWave::Uploader::Base
   end
 end
 ```
+
+## Vips
+
+```ruby
+class ImageUploader < CarrierWave::Uploader::Base
+  include CarrierWave::Vips
+
+  process :store_dimensions
+
+  private
+
+  def store_dimensions
+    if file && model
+      model.width, model.height = ::Vips::Image.new_from_file(file.file).size
+    end
+  end
+end
+```

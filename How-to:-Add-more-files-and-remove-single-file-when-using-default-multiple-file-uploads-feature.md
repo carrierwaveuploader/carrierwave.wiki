@@ -75,7 +75,8 @@ class ImagesController < ApplicationController
   end
 
   def add_more_images(new_images)
-    images = @gallery.images 
+    images = @gallery.images
+    # If you don't want to re-upload existing files, you should use `@gallery.images = images.map(&:identifier) + new_images` instead of the following statement
     images += new_images
     @gallery.images = images
   end
@@ -87,6 +88,7 @@ class ImagesController < ApplicationController
      else
        deleted_image = remain_images.delete_at(index) 
        deleted_image.try(:remove!)
+       # Also，you need to use `@gallery.images = remain_images.map(&:identifier)` to prevents re-uploading existing files
        @gallery.images = remain_images
      end
   end

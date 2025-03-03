@@ -15,7 +15,7 @@ The following will generate [UUID](http://en.wikipedia.org/wiki/Universally_uniq
 ```ruby
 class PhotoUploader < CarrierWave::Uploader::Base
   def filename
-    "#{secure_token}.#{file.extension}" if original_filename.present?
+    "#{secure_token}.#{file.extension}"
   end
 
   protected
@@ -31,7 +31,7 @@ Here is a proposition for when you upload multiple files for one instance:
 ```ruby
 
   def filename
-    "#{secure_token}.#{file.extension}" if original_filename.present?
+    "#{secure_token}.#{file.extension}"
   end
 
   def secure_token
@@ -87,7 +87,7 @@ The length of the random filename is determined by the parameter to `secure_toke
 ```ruby
 class PhotoUploader < CarrierWave::Uploader::Base
   def filename
-     "#{secure_token(10)}.#{file.extension}" if original_filename.present?
+     "#{secure_token(10)}.#{file.extension}"
   end
 
   protected

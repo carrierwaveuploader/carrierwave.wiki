@@ -26,29 +26,35 @@ class PhotoUploader < CarrierWave::Uploader::Base
 end
 ```
 
-Here is a proposition for when you upload multiple files for one instance:
+> `#filename` can be called again after the file has been stored (e.g. during `recreate_versions!`), at which point `original_filename` is `nil`. Keep the method free of any `if original_filename` guard, and don't read `original_filename` in its body — take the extension from `file.extension` (as above) and keep the token stable across calls (a `model` instance variable within one request, or a DB column across requests).
+
+For `mount_uploaders` (multiple files), capture the original-name → token map in a `before :cache` hook while `original_filename` is still available, and never call `original_filename` after storage:
 
 ```ruby
+  before :cache, :assign_secure_token
 
   def filename
-    "#{secure_token}.#{file.extension}"
+    "#{secure_token}.#{file.extension}" if secure_token
+  end
+
+  protected
+
+  def token_map
+    var = :"@#{mounted_as}_secure_tokens"
+    model.instance_variable_get(var) || model.instance_variable_set(var, {})
+  end
+
+  def assign_secure_token(file)
+    return unless file.respond_to?(:original_filename) && file.original_filename
+    token_map[file.original_filename] ||= SecureRandom.uuid
   end
 
   def secure_token
-    media_original_filenames_var = :"@#{mounted_as}_original_filenames"
-
-    unless model.instance_variable_get(media_original_filenames_var)
-      model.instance_variable_set(media_original_filenames_var, {})
-    end
-
-    unless model.instance_variable_get(media_original_filenames_var).map{|k,v| k }.include? original_filename.to_sym
-      new_value = model.instance_variable_get(media_original_filenames_var).merge({"#{original_filename}": SecureRandom.uuid})
-      model.instance_variable_set(media_original_filenames_var, new_value)
-    end
-
-    model.instance_variable_get(media_original_filenames_var)[original_filename.to_sym]
+    token_map[original_filename] if original_filename
   end
 ```
+
+For names that must survive `recreate_versions!`, store `token_map` in a serialized DB column instead of a `model` instance variable.
 
 ## Note
 
@@ -58,18 +64,24 @@ If you do ```recreate_versions!``` this method will encode the filename of the p
 
 In order to save the newly generated filename you have to call ```save!``` on the model after ```recreate_versions!```.
 
-If you want to keep the previously encoded name, there is a workaround:
+To keep the same name across `recreate_versions!`, persist the token to a database column (see [Random filenames](#random-filenames) below) rather than regenerating it. Do **not** guard `#filename` with `if original_filename`: that was required before CarrierWave 3.0, but `original_filename` is now cleared once the file is stored, so the guard makes `#filename` return `nil` afterwards — which breaks retrieval / `recreate_versions!` and triggers a warning. See [#2708](https://github.com/carrierwaveuploader/carrierwave/issues/2708).
 
 ```ruby
 class AvatarUploader < CarrierWave::Uploader::Base
   def filename
-    if original_filename
-      if model && model.read_attribute(mounted_as).present?
-        model.read_attribute(mounted_as)
-      else
-        # new filename
-      end
-    end
+    # `mounted_as` column holds the identifier once stored; reuse it so the
+    # name stays stable across `recreate_versions!`.
+    stored = model.read_attribute(mounted_as)
+    return stored if stored.present?
+
+    "#{secure_token}.#{file.extension}"
+  end
+
+  protected
+
+  def secure_token
+    var = :"@#{mounted_as}_secure_token"
+    model.instance_variable_get(var) || model.instance_variable_set(var, SecureRandom.uuid)
   end
 end
 ```

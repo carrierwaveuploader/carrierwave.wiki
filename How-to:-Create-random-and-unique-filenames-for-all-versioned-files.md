@@ -134,15 +134,19 @@ If you want to have the secure token changed each time a new file is uploaded fo
 
 # Saving the Original Filename
 
-If you want to save the original filename for future reference you need to create a column in your ORM.  Then use the before :cache callback to put that name in your ORM.  It is important to use the before :cache callback because SanitizedFile will alter the file name.
+If you want the name the user uploaded, for display or for a `Content-Disposition` header, create a column for it and capture the name by overriding `cache!`. `before :cache` is too late: the name has already been sanitized by the time any callback runs, so a callback only ever sees the sanitized one.
 
 ```ruby
   # in `class PhotoUploader`
-  before :cache, :save_original_filename
-  def save_original_filename(file)
-    model.original_filename ||= file.original_filename if file.respond_to?(:original_filename)
+  def cache!(new_file = file)
+    model.original_filename ||= new_file.original_filename if new_file.respond_to?(:original_filename)
+    super
   end
 ```
+
+Only an upload carries a name of its own, so nothing is captured when the file comes back from the cache — which is what a form redisplayed after a validation error does. Carry your own column through the form alongside the `*_cache` field to keep it.
+
+The value is whatever the client sent. Keep it as text to display, and don't use it as a path or put it into a header as it is.
 (Related: [[How to: Use a timestamp in file names]])
 
 # Special Note about Directory Names
